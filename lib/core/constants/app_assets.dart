@@ -4,6 +4,10 @@ class Assets {
   /// Assets for svgsAddToCart
   /// assets/svgs/add_to_cart.svg
   static const String svgsAddToCart = "assets/svgs/add_to_cart.svg";
+    static const String icon = "assets/svg/icon.svg";
+        static const String forbes = "assets/svg/forbes.svg";
+
+
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

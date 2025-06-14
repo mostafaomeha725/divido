@@ -1,4 +1,5 @@
 import 'package:chucker_flutter/chucker_flutter.dart';
+import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -23,12 +24,12 @@ final routes = GoRouter(
     SentryNavigatorObserver(),
   ],
   routes: [
-    // GoRoute(
-    //   path: Routes.splashScreen,
-    //   builder: (context, state) {
-    //     return SplashScreen();
-    //   },
-    // ),
+    GoRoute(
+      path: Routes.splashScreen,
+      builder: (context, state) {
+        return SplashScreen();
+      },
+    ),
     // GoRoute(
     //   path: Routes.securityViolationScreen,
     //   builder: (context, state) {
