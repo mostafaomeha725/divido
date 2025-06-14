@@ -18,11 +18,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: Size(375, 812),
+      designSize: Size(420, 910),
       minTextAdapt: true,
       splitScreenMode: true,
       useInheritedMediaQuery: true,
-      
+
       builder: (context, child) {
         return MultiBlocProvider(
           providers: providers,
@@ -34,11 +34,10 @@ class MyApp extends StatelessWidget {
             builder: (context, state) {
               return MaterialApp.router(
                 key: ValueKey(sl<PreferencesStorage>().getCurrentLanguage()),
-                title: 'WatanSooq',
+                title: 'Divido',
                 routerConfig: routes,
                 debugShowCheckedModeBanner: false,
                 themeMode: ThemeMode.light,
-                darkTheme: darkTheme,
                 theme: lightTheme,
                 locale: Locale(sl<PreferencesStorage>().getCurrentLanguage()),
                 supportedLocales: S.delegate.supportedLocales,

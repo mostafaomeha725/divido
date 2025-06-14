@@ -65,7 +65,7 @@ class _AppImageState extends State<AppImage> {
           return Container(
             color: Colors.black,
             padding: EdgeInsets.all(5.h),
-            child: const AppAsset(assetName: 'watansooq'),
+            child: const AppAsset(assetName: 'divido'),
           );
         },
       ),

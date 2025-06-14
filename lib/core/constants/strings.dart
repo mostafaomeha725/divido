@@ -1,7 +1,6 @@
 class AppStrings {
   static const String baseUrl =
-      'https://optima-software-solutions.com/watansoq/api/';
-  static const String webSocketBaseUrl = 'wss://dev.exab-watansooq.com';
+      'https://optima-software-solutions.com/divido/api/';
   static const String perPage = '10';
   static const String googlePlayUrl = '';
   static const String appStoreUrl = '';

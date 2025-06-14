@@ -237,7 +237,7 @@ class SsevurityVailoationScreenState extends State<SecurityViolationScreen> {
 
   void contactUs() {
     try {
-      UrlLauncherUtil.launchEmail('support@watansooq.sa');
+      UrlLauncherUtil.launchEmail('support@divido.com');
     } catch (e) {
       safePrint(e);
     }
