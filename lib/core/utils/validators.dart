@@ -1,0 +1,57 @@
+
+class Validators {
+  static bool isValidEmail(String email) {
+    return RegExp(
+            r'^[a-zA-Z]\w*([_.-]\w*)?@[a-zA-Z\d]+([.-][a-zA-Z\d]+)*\.[a-zA-Z]{2,}$')
+        .hasMatch(email);
+  }
+
+  static bool isNotValidEmail(String email) => !isValidEmail(email);
+
+  static bool isValidPassword(String password) {
+    return RegExp(
+            r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9].*?[0-9])(?=.*?[!@#\$&*~]).{8,}$')
+        .hasMatch(password);
+  }
+
+  static bool isNotValidPassword(String password) => !isValidPassword(password);
+
+  // static bool isNotValidPhone(String phone) {
+  //   // if (phone.length < 8 || phone.length > 12) {
+  //   //   return true;
+  //   // }
+
+  //   return RegExp("(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9].*[0-9])(?=.*[^a-zA-Z0-9]).{8,}")
+  //       .hasMatch(phone);
+  // }
+
+
+
+
+  static bool isPhoneNumberValid(String phoneNumber, String countryCode) {
+    switch (countryCode) {
+      case '+966': // Saudi (Done)
+        return RegExp(r'^(50|53|54|55|56|57|58|59)[0-9]{7}$')
+            .hasMatch(phoneNumber);
+      case '+971': // Emirates (Done)
+        return RegExp(r'^((?:[1-9]|0(?=[1-9]))[0-9]{8})$')
+            .hasMatch(phoneNumber);
+      case '+965': // Kuwait (Done)
+        return RegExp(r'^(5|6|9)[0-9]{7}$').hasMatch(phoneNumber);
+      case '+974': // Qatar (Done)
+        return RegExp(
+            r'^(33|44|55|66|77|88|99)[0-9]{6}$')
+            .hasMatch(phoneNumber);
+      case '+973': // Bahrain (Done)
+        return RegExp(r'^(3|4|6|8|9)[0-9]{7}$').hasMatch(phoneNumber);
+      case '+962': // Jordan
+      // 789434343
+      // 795454545
+        return RegExp(r'^(7[789]\d{7})$').hasMatch(phoneNumber);
+      case '+20': // Egypt
+        return RegExp(r'^(10|11|12|15)[0-9]{8}$').hasMatch(phoneNumber);
+      default:
+        return false;
+    }
+  }
+}

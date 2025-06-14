@@ -141,3 +141,5 @@ flutter:
         - asset: assets/fonts/Tajawal-Black.ttf
           weight: 900
 
+flutter_intl:
+  enabled: true

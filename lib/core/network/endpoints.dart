@@ -1,0 +1,17 @@
+class EndPoints {
+  static const String apiSecret = 'kJ5kHX2vCfiy0zc2mWulKgZy0TFo6pTF';
+
+  /// Auth endpoints
+  static const String register = 'register';
+
+  static const String login = 'login';
+
+  static const String sendOtp = 'send-otp';
+
+  static const String verifyOtp = 'verify-otp';
+
+  static const String mainDepartments = 'mainDepartments';
+  static const String subDepartments = 'subDepartments';
+  static const String subDepartmentsAds = 'subDepartmentAds';
+
+}
