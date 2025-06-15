@@ -1,4 +1,5 @@
 import 'package:chucker_flutter/chucker_flutter.dart';
+import 'package:divido/features/splash/presentation/screen/on_boarding_screen.dart';
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -28,6 +29,18 @@ final routes = GoRouter(
       path: Routes.splashScreen,
       builder: (context, state) {
         return SplashScreen();
+      },
+    ),
+     GoRoute(
+      path: Routes.onboardingScreen,
+      builder: (context, state) {
+        return OnBoardingScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.loginScreen,
+      builder: (context, state) {
+        return OnBoardingScreen();
       },
     ),
     // GoRoute(

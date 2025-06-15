@@ -6,6 +6,12 @@ class Assets {
   static const String svgsAddToCart = "assets/svgs/add_to_cart.svg";
     static const String icon = "assets/svg/icon.svg";
         static const String forbes = "assets/svg/forbes.svg";
+      static const String onboardingone =   'assets/svg/onboardingone.svg';
+            static const String onboardingtwo =   'assets/svg/onboardingtwo.svg';
+      static const String onboardingthree =   'assets/svg/onboardingthree.svg';
+      static const String onboardingfour =   'assets/svg/onboardingfour.svg';
+      static const String onboardingfive =   'assets/svg/onboardingfive.svg';
+
 
 
 

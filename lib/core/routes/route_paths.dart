@@ -1,5 +1,6 @@
 class Routes {
   static const splashScreen = '/splash';
+  static const onboardingScreen = '/onboarding-Screen';
 
   static const mainScreen = '/main_screen';
   static const homeScreen = '/home';
