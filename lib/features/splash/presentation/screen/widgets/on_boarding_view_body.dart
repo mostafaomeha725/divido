@@ -1,12 +1,11 @@
-
-
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/splash/presentation/screen/widgets/onboarding_page.dart';
 import 'package:divido/features/splash/presentation/screen/widgets/page_indicator.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:divido/generated/l10n.dart';
 
 class OnBoardingViewBody extends StatelessWidget {
   final PageController pageController = PageController();
@@ -15,40 +14,79 @@ class OnBoardingViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Directionality(
-      textDirection: TextDirection.rtl, 
+      textDirection: TextDirection.rtl,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Stack(
           children: [
             PageView(
               controller: pageController,
-              reverse: true, 
+              reverse: true,
               children: [
-                OnboardingPage("",issubtitle: false ,image: Assets.onboardingone,title: 'Own Real Estate, One Share at a Time.',),
-                OnboardingPage("Just tap, choose, and invest.",image: Assets.onboardingtwo,title: ' No banks. Minimal paperwork.',),
-                OnboardingPage("Invest in real estate with a low entry point & exit anytime.",image: Assets.onboardingthree,title: 'Start with Just  25K EGP',),
-                OnboardingPage("Earn rental income & your property share grows in value monthly.",image: Assets.onboardingfour,title: 'Track Your Monthly Returns',),
-                OnboardingPage("Trusted by leading real estate experts & everyday investors building wealth.",image: Assets.onboardingfive,title: 'Let’s Build Wealth Together ',),
+                OnboardingPage(
+                  "",
+                  issubtitle: false,
+                  image: Assets.onboardingOne,
+                  title: S.of(context).ownRealEstateTitle,
+                ),
+                OnboardingPage(
+                  S.of(context).justTapSubtitle,
+                  image: Assets.onboardingTwo,
+                  title: S.of(context).noBanksTitle,
+                ),
+                OnboardingPage(
+                  S.of(context).investLowEntrySubtitle,
+                  image: Assets.onboardingThree,
+                  title: S.of(context).startWith25kTitle,
+                ),
+                OnboardingPage(
+                  S.of(context).earnRentalSubtitle,
+                  image: Assets.onboardingFour,
+                  title: S.of(context).trackReturnsTitle,
+                ),
+                OnboardingPage(
+                  S.of(context).trustedByExpertsSubtitle,
+                  image: Assets.onboardingFive,
+                  title: S.of(context).buildWealthTitle,
+                ),
               ],
             ),
-           PageIndicator(pageController: pageController),
+            PageIndicator(pageController: pageController),
             Positioned(
-              bottom: 60,
-              left: 20,
-              right: 20,
-              child: Column(children: [
-             AppButton(text: 'Sign up',textSize: 18 ,textWeight: FontWeight.w500 ,color: Color(0xffFF7000),onPressed: () {
-              
-            },),
-            SizedBox(height: 16,),
-              AppButton(textColor: Colors.black, text: 'Login', textSize: 20 ,textWeight: FontWeight.w500,color: Color.fromARGB(255, 179, 175, 175),onPressed: () {
-              
-            },),
-            SizedBox(height: 24,),
-            AppText('Continue as guest',alignment: AlignmentDirectional.center,style: TextStyle(fontSize: 14,fontWeight: FontWeight.w400,    decoration: TextDecoration.underline, ),)
-              ],)
+              bottom: 60.h,
+              left: 20.w,
+              right: 20.w,
+              child: Column(
+                children: [
+                  AppButton(
+                    text: S.of(context).signUp,
+                    textSize: 18.sp,
+                    textWeight: FontWeight.w500,
+                    color: const Color(0xffFF7000),
+                    onPressed: () {},
+                  ),
+                  SizedBox(height: 16.h),
+                  AppButton(
+                    text: S.of(context).login,
+                    textSize: 20.sp,
+                    textWeight: FontWeight.w500,
+                    textColor: Colors.black,
+                    color: const Color.fromARGB(255, 179, 175, 175),
+                    onPressed: () {},
+                  ),
+                  SizedBox(height: 24.h),
+                  AppText(
+                    S.of(context).continueAsGuest,
+                    alignment: AlignmentDirectional.center,
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w400,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -56,4 +94,3 @@ class OnBoardingViewBody extends StatelessWidget {
     );
   }
 }
-

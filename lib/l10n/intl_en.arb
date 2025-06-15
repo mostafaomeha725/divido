@@ -1,6 +1,19 @@
 {
-  "choose_image_source": "اختر مصدر الصورة",
-  "gallery": "المعرض",
-  "camera": "الكاميرا",
-  "cancel": "إلغاء"
+  "choose_image_source": "Choose image source",
+  "gallery": "Gallery",
+  "camera": "Camera",
+  "cancel": "Cancel",
+    "trustedBy": "Trusted by",
+  "ownRealEstateTitle": "Own Real Estate, One Share at a Time.",
+  "justTapSubtitle": "Just tap, choose, and invest.",
+  "noBanksTitle": "No banks. Minimal paperwork.",
+  "investLowEntrySubtitle": "Invest in real estate with a low entry point & exit anytime.",
+  "startWith25kTitle": "Start with Just 25K EGP",
+  "earnRentalSubtitle": "Earn rental income & your property share grows in value monthly.",
+  "trackReturnsTitle": "Track Your Monthly Returns",
+  "trustedByExpertsSubtitle": "Trusted by leading real estate experts & everyday investors building wealth.",
+  "buildWealthTitle": "Let’s Build Wealth Together",
+  "signUp": "Sign up",
+  "login": "Login",
+  "continueAsGuest": "Continue as guest"
 }

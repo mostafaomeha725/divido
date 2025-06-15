@@ -1,6 +1,7 @@
 
 import 'dart:ui';
 
+import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -62,11 +63,7 @@ class OnboardingPage extends StatelessWidget {
                 alignment: AlignmentDirectional.center,
                 maxLines: 3,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: 'Inter',
-                ),
+                style: font24w800
               ),
               const SizedBox(height: 12),
               issubtitle
@@ -75,12 +72,7 @@ class OnboardingPage extends StatelessWidget {
                       alignment: AlignmentDirectional.center,
                       maxLines: 3,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        fontFamily: 'Inter',
-                        color: Color(0xFF8E8C84),
-                      ),
+                      style:font14w500.copyWith(color:Color(0xFF8E8C84), )
                     )
                   : const SizedBox(),
             ],
@@ -90,3 +82,4 @@ class OnboardingPage extends StatelessWidget {
     );
   }
 }
+  

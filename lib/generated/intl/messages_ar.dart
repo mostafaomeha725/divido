@@ -22,10 +22,42 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "camera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
-        "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
-        "choose_image_source":
-            MessageLookupByLibrary.simpleMessage("اختر مصدر الصورة"),
-        "gallery": MessageLookupByLibrary.simpleMessage("المعرض")
-      };
+    "buildWealthTitle": MessageLookupByLibrary.simpleMessage(
+      "دعنا نبني الثروة معًا",
+    ),
+    "camera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
+    "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+    "choose_image_source": MessageLookupByLibrary.simpleMessage(
+      "اختر مصدر الصورة",
+    ),
+    
+    "continueAsGuest": MessageLookupByLibrary.simpleMessage("المتابعة كضيف"),
+    "earnRentalSubtitle": MessageLookupByLibrary.simpleMessage(
+      "اكسب دخلًا من الإيجار وتزداد قيمة حصتك شهريًا.",
+    ),
+    "gallery": MessageLookupByLibrary.simpleMessage("المعرض"),
+    "investLowEntrySubtitle": MessageLookupByLibrary.simpleMessage(
+      "استثمر في العقارات بمبلغ دخول منخفض ويمكنك الخروج في أي وقت.",
+    ),
+    "justTapSubtitle": MessageLookupByLibrary.simpleMessage(
+      "فقط اضغط، اختر واستثمر.",
+    ),
+    "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+    "noBanksTitle": MessageLookupByLibrary.simpleMessage(
+      "بدون بنوك. أوراق بسيطة.",
+    ),
+    "ownRealEstateTitle": MessageLookupByLibrary.simpleMessage(
+      "امتلك عقارات، حصة واحدة في كل مرة.",
+    ),
+    "signUp": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
+    "startWith25kTitle": MessageLookupByLibrary.simpleMessage(
+      "ابدأ بـ 25 ألف جنيه فقط",
+    ),
+    "trackReturnsTitle": MessageLookupByLibrary.simpleMessage(
+      "تابع عوائدك الشهرية",
+    ),
+    "trustedByExpertsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "موثوق من خبراء العقارات والمستثمرين لبناء الثروة.",
+    ),
+  };
 }

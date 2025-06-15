@@ -89,6 +89,135 @@ class S {
       args: [],
     );
   }
+ String get trustedBy {
+  return Intl.message(
+    "موثوق به",
+    name: "trustedBy", // <-- عدّل هنا
+    desc: '',
+    args: [],
+  );
+}
+
+  String get ownRealEstateTitle {
+    return Intl.message(
+      'امتلك عقارات، حصة واحدة في كل مرة.',
+      name: 'ownRealEstateTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فقط اضغط، اختر واستثمر.`
+  String get justTapSubtitle {
+    return Intl.message(
+      'فقط اضغط، اختر واستثمر.',
+      name: 'justTapSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بدون بنوك. أوراق بسيطة.`
+  String get noBanksTitle {
+    return Intl.message(
+      'بدون بنوك. أوراق بسيطة.',
+      name: 'noBanksTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `استثمر في العقارات بمبلغ دخول منخفض ويمكنك الخروج في أي وقت.`
+  String get investLowEntrySubtitle {
+    return Intl.message(
+      'استثمر في العقارات بمبلغ دخول منخفض ويمكنك الخروج في أي وقت.',
+      name: 'investLowEntrySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ابدأ بـ 25 ألف جنيه فقط`
+  String get startWith25kTitle {
+    return Intl.message(
+      'ابدأ بـ 25 ألف جنيه فقط',
+      name: 'startWith25kTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اكسب دخلًا من الإيجار وتزداد قيمة حصتك شهريًا.`
+  String get earnRentalSubtitle {
+    return Intl.message(
+      'اكسب دخلًا من الإيجار وتزداد قيمة حصتك شهريًا.',
+      name: 'earnRentalSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تابع عوائدك الشهرية`
+  String get trackReturnsTitle {
+    return Intl.message(
+      'تابع عوائدك الشهرية',
+      name: 'trackReturnsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `موثوق من خبراء العقارات والمستثمرين لبناء الثروة.`
+  String get trustedByExpertsSubtitle {
+    return Intl.message(
+      'موثوق من خبراء العقارات والمستثمرين لبناء الثروة.',
+      name: 'trustedByExpertsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دعنا نبني الثروة معًا`
+  String get buildWealthTitle {
+    return Intl.message(
+      'دعنا نبني الثروة معًا',
+      name: 'buildWealthTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إنشاء حساب`
+  String get signUp {
+    return Intl.message(
+      'إنشاء حساب',
+      name: 'signUp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تسجيل الدخول`
+  String get login {
+    return Intl.message(
+      'تسجيل الدخول',
+      name: 'login',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المتابعة كضيف`
+  String get continueAsGuest {
+    return Intl.message(
+      'المتابعة كضيف',
+      name: 'continueAsGuest',
+      desc: '',
+      args: [],
+    );
+  }
+  
+  
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -22,10 +22,43 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "camera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
-        "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
-        "choose_image_source":
-            MessageLookupByLibrary.simpleMessage("اختر مصدر الصورة"),
-        "gallery": MessageLookupByLibrary.simpleMessage("المعرض")
-      };
+    "buildWealthTitle": MessageLookupByLibrary.simpleMessage(
+      "Let’s Build Wealth Together",
+    ),
+    "camera": MessageLookupByLibrary.simpleMessage("Camera"),
+    "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "choose_image_source": MessageLookupByLibrary.simpleMessage(
+      "Choose image source",
+    ),
+    "continueAsGuest": MessageLookupByLibrary.simpleMessage(
+      "Continue as guest",
+    ),
+    "earnRentalSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Earn rental income & your property share grows in value monthly.",
+    ),
+    "gallery": MessageLookupByLibrary.simpleMessage("Gallery"),
+    "investLowEntrySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Invest in real estate with a low entry point & exit anytime.",
+    ),
+    "justTapSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Just tap, choose, and invest.",
+    ),
+    "login": MessageLookupByLibrary.simpleMessage("Login"),
+    "noBanksTitle": MessageLookupByLibrary.simpleMessage(
+      "No banks. Minimal paperwork.",
+    ),
+    "ownRealEstateTitle": MessageLookupByLibrary.simpleMessage(
+      "Own Real Estate, One Share at a Time.",
+    ),
+    "signUp": MessageLookupByLibrary.simpleMessage("Sign up"),
+    "startWith25kTitle": MessageLookupByLibrary.simpleMessage(
+      "Start with Just 25K EGP",
+    ),
+    "trackReturnsTitle": MessageLookupByLibrary.simpleMessage(
+      "Track Your Monthly Returns",
+    ),
+    "trustedByExpertsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Trusted by leading real estate experts & everyday investors building wealth.",
+    ),
+  };
 }

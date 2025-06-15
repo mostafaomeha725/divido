@@ -4,13 +4,14 @@ class Assets {
   /// Assets for svgsAddToCart
   /// assets/svgs/add_to_cart.svg
   static const String svgsAddToCart = "assets/svgs/add_to_cart.svg";
-    static const String icon = "assets/svg/icon.svg";
-        static const String forbes = "assets/svg/forbes.svg";
-      static const String onboardingone =   'assets/svg/onboardingone.svg';
-            static const String onboardingtwo =   'assets/svg/onboardingtwo.svg';
-      static const String onboardingthree =   'assets/svg/onboardingthree.svg';
-      static const String onboardingfour =   'assets/svg/onboardingfour.svg';
-      static const String onboardingfive =   'assets/svg/onboardingfive.svg';
+    /// Assets for svgSplash
+  static const String icon = "assets/svg/icon.svg";
+  static const String forbes = "assets/svg/forbes.svg";
+  static const String onboardingOne = "assets/svg/onboardingone.svg";
+  static const String onboardingTwo = "assets/svg/onboardingtwo.svg";
+  static const String onboardingThree = "assets/svg/onboardingthree.svg";
+  static const String onboardingFour = "assets/svg/onboardingfour.svg";
+  static const String onboardingFive = "assets/svg/onboardingfive.svg";
 
 
 
