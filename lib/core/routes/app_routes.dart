@@ -1,4 +1,10 @@
 import 'package:chucker_flutter/chucker_flutter.dart';
+import 'package:divido/features/auth/presentation/screen/forget_password_screen.dart';
+import 'package:divido/features/auth/presentation/screen/login_screen.dart';
+import 'package:divido/features/auth/presentation/screen/otp_screen.dart';
+import 'package:divido/features/auth/presentation/screen/register_screen.dart';
+import 'package:divido/features/auth/presentation/screen/reset_otp_screen.dart';
+import 'package:divido/features/auth/presentation/screen/reset_password_screen.dart';
 import 'package:divido/features/splash/presentation/screen/on_boarding_screen.dart';
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -9,11 +15,9 @@ import '/core/env.dart';
 import 'route_observer.dart';
 import 'route_paths.dart';
 
-GlobalKey<NavigatorState>? navigatorKey =
-GlobalKey<NavigatorState>();
+GlobalKey<NavigatorState>? navigatorKey = GlobalKey<NavigatorState>();
 
-final CustomGoRouterObserver customGoRouterObserver =
-CustomGoRouterObserver();
+final CustomGoRouterObserver customGoRouterObserver = CustomGoRouterObserver();
 
 final routes = GoRouter(
   initialLocation: Routes.splashScreen,
@@ -31,7 +35,7 @@ final routes = GoRouter(
         return SplashScreen();
       },
     ),
-     GoRoute(
+    GoRoute(
       path: Routes.onboardingScreen,
       builder: (context, state) {
         return OnBoardingScreen();
@@ -40,9 +44,40 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.loginScreen,
       builder: (context, state) {
-        return OnBoardingScreen();
+        return LoginScreen();
       },
     ),
+    GoRoute(
+      path: Routes.registerScreen,
+      builder: (context, state) {
+        return RegisterScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.forgetPassowrdScreen,
+      builder: (context, state) {
+        return ForgetPasswordScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.resetPasswordScreen,
+      builder: (context, state) {
+        return ResetPasswordScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.otpScreen,
+      builder: (context, state) {
+        return OtpScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.resetotpScreen,
+      builder: (context, state) {
+        return ResetOtpScreen();
+      },
+    ),
+
     // GoRoute(
     //   path: Routes.securityViolationScreen,
     //   builder: (context, state) {
@@ -101,6 +136,5 @@ final routes = GoRouter(
     //     );
     //   },
     // ),
-
   ],
 );

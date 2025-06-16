@@ -1,17 +1,18 @@
+import 'package:divido/generated/l10n.dart';
 
 class Validators {
   static bool isValidEmail(String email) {
     return RegExp(
-            r'^[a-zA-Z]\w*([_.-]\w*)?@[a-zA-Z\d]+([.-][a-zA-Z\d]+)*\.[a-zA-Z]{2,}$')
-        .hasMatch(email);
+      r'^[a-zA-Z]\w*([_.-]\w*)?@[a-zA-Z\d]+([.-][a-zA-Z\d]+)*\.[a-zA-Z]{2,}$',
+    ).hasMatch(email);
   }
 
   static bool isNotValidEmail(String email) => !isValidEmail(email);
 
   static bool isValidPassword(String password) {
     return RegExp(
-            r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9].*?[0-9])(?=.*?[!@#\$&*~]).{8,}$')
-        .hasMatch(password);
+      r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9].*?[0-9])(?=.*?[!@#\$&*~]).{8,}$',
+    ).hasMatch(password);
   }
 
   static bool isNotValidPassword(String password) => !isValidPassword(password);
@@ -25,28 +26,27 @@ class Validators {
   //       .hasMatch(phone);
   // }
 
-
-
-
   static bool isPhoneNumberValid(String phoneNumber, String countryCode) {
     switch (countryCode) {
       case '+966': // Saudi (Done)
-        return RegExp(r'^(50|53|54|55|56|57|58|59)[0-9]{7}$')
-            .hasMatch(phoneNumber);
+        return RegExp(
+          r'^(50|53|54|55|56|57|58|59)[0-9]{7}$',
+        ).hasMatch(phoneNumber);
       case '+971': // Emirates (Done)
-        return RegExp(r'^((?:[1-9]|0(?=[1-9]))[0-9]{8})$')
-            .hasMatch(phoneNumber);
+        return RegExp(
+          r'^((?:[1-9]|0(?=[1-9]))[0-9]{8})$',
+        ).hasMatch(phoneNumber);
       case '+965': // Kuwait (Done)
         return RegExp(r'^(5|6|9)[0-9]{7}$').hasMatch(phoneNumber);
       case '+974': // Qatar (Done)
         return RegExp(
-            r'^(33|44|55|66|77|88|99)[0-9]{6}$')
-            .hasMatch(phoneNumber);
+          r'^(33|44|55|66|77|88|99)[0-9]{6}$',
+        ).hasMatch(phoneNumber);
       case '+973': // Bahrain (Done)
         return RegExp(r'^(3|4|6|8|9)[0-9]{7}$').hasMatch(phoneNumber);
       case '+962': // Jordan
-      // 789434343
-      // 795454545
+        // 789434343
+        // 795454545
         return RegExp(r'^(7[789]\d{7})$').hasMatch(phoneNumber);
       case '+20': // Egypt
         return RegExp(r'^(10|11|12|15)[0-9]{8}$').hasMatch(phoneNumber);
@@ -54,4 +54,40 @@ class Validators {
         return false;
     }
   }
+
+  static List<String> getPasswordValidationErrors(String password) {
+    List<String> errors = [];
+
+    if (password.length < 8) {
+      errors.add(PasswordConditions.minLength);
+    }
+
+    if (!RegExp(r'[A-Z]').hasMatch(password)) {
+      errors.add(PasswordConditions.upperCase);
+    }
+
+    if (!RegExp(r'[a-z]').hasMatch(password)) {
+      errors.add(PasswordConditions.lowerCase);
+    }
+
+    if (!RegExp(r'[0-9!@#\$&*~]').hasMatch(password)) {
+      errors.add(PasswordConditions.numberOrSymbol);
+    }
+
+    return errors;
+  }
+}
+
+class PasswordConditions {
+  static String minLength = S().atLeast8Characters;
+  static String upperCase = S().atLeastOneUpperCase;
+  static String lowerCase = S().atLeastOneLowerCase;
+  static String numberOrSymbol = S().atLeastNumberOrSymbol;
+
+  static List<String> getAllConditions() => [
+    minLength,
+    upperCase,
+    lowerCase,
+    numberOrSymbol,
+  ];
 }

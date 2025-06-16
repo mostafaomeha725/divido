@@ -21,13 +21,7 @@ class _AdaptiveCheckboxState extends State<AdaptiveCheckbox> {
   @override
   Widget build(BuildContext context) {
     return Platform.isIOS
-        ? CupertinoCheckbox(
-            value: widget.value,
-            onChanged: widget.onChanged,
-          )
-        : Checkbox(
-            value: widget.value,
-            onChanged: widget.onChanged,
-          );
+        ? CupertinoCheckbox(value: widget.value, onChanged: widget.onChanged)
+        : Checkbox(value: widget.value, onChanged: widget.onChanged);
   }
 }

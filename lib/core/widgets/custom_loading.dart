@@ -12,7 +12,10 @@ class CustomLoading {
         height: 1.sh,
         width: 1.sw,
         child: Center(
-          child: SpinKitDoubleBounce(color: AppLightColors.primary, size: 40.sh),
+          child: SpinKitDoubleBounce(
+            color: AppLightColors.primary,
+            size: 40.sh,
+          ),
         ),
       ),
     );

@@ -24,16 +24,22 @@ class AppDateTime {
 
   static String timestampToFormatted(String timestamp) {
     initializeDateFormatting("en", "");
-    return DateFormat("yyyy-MM-dd HH:mm a", "en")
-        .format(DateTime.parse(timestamp));
+    return DateFormat(
+      "yyyy-MM-dd HH:mm a",
+      "en",
+    ).format(DateTime.parse(timestamp));
   }
 
-    static String formatDuration(int seconds) {
+  static String formatDuration(int seconds) {
     Duration duration = Duration(seconds: seconds);
-    String twoDigitMinutes =
-        '${duration.inMinutes.remainder(60)}'.padLeft(2, '0');
-    String twoDigitSeconds =
-        '${duration.inSeconds.remainder(60)}'.padLeft(2, '0');
+    String twoDigitMinutes = '${duration.inMinutes.remainder(60)}'.padLeft(
+      2,
+      '0',
+    );
+    String twoDigitSeconds = '${duration.inSeconds.remainder(60)}'.padLeft(
+      2,
+      '0',
+    );
     return '$twoDigitMinutes:$twoDigitSeconds';
   }
 }

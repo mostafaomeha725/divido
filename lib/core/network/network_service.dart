@@ -65,12 +65,11 @@ class NetworkService {
     try {
       var response = await dio.post(
         endPoint,
-        data:
-            data == null
-                ? null
-                : isRaw
-                ? data
-                : FormData.fromMap(data),
+        data: data == null
+            ? null
+            : isRaw
+            ? data
+            : FormData.fromMap(data),
         queryParameters: queryParameters,
       );
 
@@ -114,12 +113,11 @@ class NetworkService {
     try {
       var response = await dio.post(
         endPoint,
-        data:
-            data == null
-                ? null
-                : isRaw
-                ? data
-                : FormData.fromMap(data),
+        data: data == null
+            ? null
+            : isRaw
+            ? data
+            : FormData.fromMap(data),
         queryParameters: queryParameters,
       );
 
@@ -230,12 +228,11 @@ class NetworkService {
       var response = await dio.patch(
         endPoint,
         queryParameters: queryParameters,
-        data:
-            data == null
-                ? null
-                : isRaw
-                ? data
-                : FormData.fromMap(data),
+        data: data == null
+            ? null
+            : isRaw
+            ? data
+            : FormData.fromMap(data),
       );
       return Right(response.data);
     } on SocketException {

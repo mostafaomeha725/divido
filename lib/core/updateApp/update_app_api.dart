@@ -1,23 +1,22 @@
 import 'dart:io';
 
-
 import '/core/updateApp/update_app_dialog.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'update_app_model.dart';
 
 void checkIsUpdateAvailable() async {
-//   showLoading();
+  //   showLoading();
 
-//   final response = await MyDio.getData(endPoint: EndPoints.updateApp);
+  //   final response = await MyDio.getData(endPoint: EndPoints.updateApp);
 
-//   hideLoading();
+  //   hideLoading();
 
-//   response.fold((l) {}, (json) {
-//     final UpdateAppModelData data = UpdateAppModel.fromJson(json).data;
+  //   response.fold((l) {}, (json) {
+  //     final UpdateAppModelData data = UpdateAppModel.fromJson(json).data;
 
-    // _checkOS(data);
-//   });
+  // _checkOS(data);
+  //   });
 }
 
 void _checkOS(UpdateAppModelData data) {

@@ -36,10 +36,13 @@ class UrlLauncherUtil {
     }
   }
 
-  static Future<void> launchWhatsApp(
-      {required String phone, required String message}) async {
-    final Uri whatsappUri =
-        Uri.parse("https://wa.me/$phone?text=${Uri.encodeComponent(message)}");
+  static Future<void> launchWhatsApp({
+    required String phone,
+    required String message,
+  }) async {
+    final Uri whatsappUri = Uri.parse(
+      "https://wa.me/$phone?text=${Uri.encodeComponent(message)}",
+    );
 
     bool canLaunchWhatsApp = await canLaunchUrl(whatsappUri);
     safePrint('Can launch WhatsApp: $canLaunchWhatsApp'); // Debug line

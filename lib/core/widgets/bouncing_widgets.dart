@@ -89,10 +89,7 @@ class BounceItState extends State<BounceIt>
         hoverColor: Colors.transparent,
         highlightColor: Colors.transparent,
         splashColor: Colors.transparent,
-        child: Transform.scale(
-          scale: _scale,
-          child: widget.child,
-        ),
+        child: Transform.scale(scale: _scale, child: widget.child),
       ),
     );
   }

@@ -1,16 +1,5 @@
-// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
-// This is a library that provides messages for a en locale. All the
-// messages from the main program should be duplicated here with the same
-// function name.
+// imports...
 
-// Ignore issues from commonly used lints in this file.
-// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
-// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
-// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
-// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
-// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
-
-import 'package:intl/intl.dart';
 import 'package:intl/message_lookup_by_library.dart';
 
 final messages = new MessageLookup();
@@ -60,5 +49,81 @@ class MessageLookup extends MessageLookupByLibrary {
     "trustedByExpertsSubtitle": MessageLookupByLibrary.simpleMessage(
       "Trusted by leading real estate experts & everyday investors building wealth.",
     ),
+    "welcomeBack": MessageLookupByLibrary.simpleMessage("Welcome back!"),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
+    "password": MessageLookupByLibrary.simpleMessage("Password"),
+    "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+    "dontHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "Don’t have an account?",
+    ),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Continue with Google",
+    ),
+    "continueWithFacebook": MessageLookupByLibrary.simpleMessage(
+      "Continue with Facebook",
+    ),
+    "or": MessageLookupByLibrary.simpleMessage("or"),
+    "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
+    "startOwningRealEstate": MessageLookupByLibrary.simpleMessage(
+      "Start owning real estate today.",
+    ),
+    "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
+    "email": MessageLookupByLibrary.simpleMessage("Email"),
+    "thisFieldIsRequired": MessageLookupByLibrary.simpleMessage(
+      "This field is required",
+    ),
+    "eightCharacters": MessageLookupByLibrary.simpleMessage("8+ characters"),
+    "oneUpperLower": MessageLookupByLibrary.simpleMessage(
+      "1 upper-case & 1 lower-case",
+    ),
+    "oneNumberOrSymbol": MessageLookupByLibrary.simpleMessage(
+      "1 number or symbol",
+    ),
+    "alreadyhaveaccount": MessageLookupByLibrary.simpleMessage(
+      "Already have an account?",
+    ),
+    "enterPhoneNumberToReset": MessageLookupByLibrary.simpleMessage(
+      "Enter your phone number to get a reset code.",
+    ),
+    "sendCode": MessageLookupByLibrary.simpleMessage("Send Code"),
+    "atLeast8Characters": MessageLookupByLibrary.simpleMessage(
+      "At least 8 characters",
+    ),
+    "atLeastOneUpperCase": MessageLookupByLibrary.simpleMessage(
+      "At least one upper-case letter",
+    ),
+    "atLeastOneLowerCase": MessageLookupByLibrary.simpleMessage(
+      "At least one lower-case letter",
+    ),
+    "atLeastOneNumberOrSymbol": MessageLookupByLibrary.simpleMessage(
+      "At least one number or symbol",
+    ),
+    "codeVerification": MessageLookupByLibrary.simpleMessage(
+      "Code Verification",
+    ),
+    "weSentCodeTo": MessageLookupByLibrary.simpleMessage(
+      "We have sent a verification code to",
+    ),
+    "resendCode": MessageLookupByLibrary.simpleMessage("Resend Code"),
+    "createNewPassword": MessageLookupByLibrary.simpleMessage(
+      "Create New Password",
+    ),
+    "enterStrongPassword": MessageLookupByLibrary.simpleMessage(
+      "Enter a strong Password.",
+    ),
+    "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
+    "confirmNewPassword": MessageLookupByLibrary.simpleMessage(
+      "Confirm New Password",
+    ),
+    "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+    "didntReceiveCode": MessageLookupByLibrary.simpleMessage(
+      "Didn't receive Code?",
+    ),
+    "youCanResendIn": MessageLookupByLibrary.simpleMessage(
+      "You can resend code in",
+    ),
+    "verify": MessageLookupByLibrary.simpleMessage("Verify"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
+    "english": MessageLookupByLibrary.simpleMessage("English"),
   };
 }
