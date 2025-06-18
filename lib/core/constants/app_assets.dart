@@ -14,9 +14,28 @@ class Assets {
   static const String onboardingFour = "assets/svg/onboardingfour.svg";
   static const String onboardingFive = "assets/svg/onboardingfive.svg";
   // Assets for Login Screen
-  static const String egypt = "assets/images/egypt.png";
   static const String google = "assets/svg/google.svg";
   static const String facebook = "assets/svg/facebook.svg";
+  //Assets for setup profile screen
+  static const String chevronLeft = "assets/svg/Chevron Left.svg";
+  static const String secure = "assets/svg/secure.svg";
+  static const String passport = "assets/svg/passport.svg";
+  static const String idCard = "assets/svg/id_card.svg";
+  static const String arrowRight = "assets/svg/arrow_right.svg";
+  static const String girl = "assets/svg/girl.svg";
+  static const String notcropped = "assets/svg/not cropped.svg";
+  static const String notblurry = "assets/svg/Not blurry.svg";
+  static const String noreflections = "assets/svg/No reflections.svg";
+  static const String camera = "assets/svg/camera.svg";
+  static const String notCroppedId = "assets/svg/notCroppedId.svg";
+  static const String notBlurrtId = "assets/svg/notBlurryId.svg";
+  static const String noreflectionsId = "assets/svg/noReflectionsId.svg";
+  static const String idCardId = "assets/svg/idCardId.svg";
+  static const String success = "assets/svg/success.svg";
+  static const String profile = "assets/svg/profile.svg";
+  static const String passpord = "assets/svg/passpord.svg";
+  static const String nationalIdFront = "assets/svg/nationalIdFront.svg";
+  static const String nationalIdBack = "assets/svg/nationalIdBack.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

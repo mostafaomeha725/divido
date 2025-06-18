@@ -1,0 +1,18 @@
+<svg width="38" height="37" viewBox="0 0 38 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_2198_7705" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="38" height="37">
+<circle cx="19.1667" cy="18.5" r="18.5" fill="#FF7000"/>
+</mask>
+<g mask="url(#mask0_2198_7705)">
+<g filter="url(#filter0_f_2198_7705)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.5377 12.0897C13.5377 15.4487 16.2861 18.1795 19.6667 18.1795C23.0474 18.1795 25.7958 15.4487 25.7958 12.0897C25.7958 8.73077 23.0474 6 19.6667 6C16.2861 6 13.5377 8.73077 13.5377 12.0897ZM9.66675 27.4744C9.66675 29.4231 11.2538 31 13.2151 31H26.1184C28.0797 31 29.6667 29.4231 29.6667 27.4744C29.6667 23.4103 26.3377 20.1026 22.2474 20.1026H17.0861C12.9958 20.1026 9.66675 23.4103 9.66675 27.4744Z" fill="#8A8A8A"/>
+</g>
+</g>
+<circle cx="19.1667" cy="18.5" r="18" stroke="#FF7000" stroke-linecap="round" stroke-dasharray="6 6"/>
+<defs>
+<filter id="filter0_f_2198_7705" x="7.66675" y="4" width="24" height="29" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1" result="effect1_foregroundBlur_2198_7705"/>
+</filter>
+</defs>
+</svg>

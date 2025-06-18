@@ -125,5 +125,117 @@ class MessageLookup extends MessageLookupByLibrary {
     "verify": MessageLookupByLibrary.simpleMessage("Verify"),
     "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
     "english": MessageLookupByLibrary.simpleMessage("English"),
+    "setupProfileTitle": MessageLookupByLibrary.simpleMessage(
+      "Setup Your Profile",
+    ),
+    "regulationMessage": MessageLookupByLibrary.simpleMessage(
+      "Regulations require us to verify your information",
+    ),
+    "info": MessageLookupByLibrary.simpleMessage("Info"),
+    "verification": MessageLookupByLibrary.simpleMessage("Verification"),
+    "agreement": MessageLookupByLibrary.simpleMessage("Agreement"),
+    "dob": MessageLookupByLibrary.simpleMessage("Date of Birth"),
+    "continueLater": MessageLookupByLibrary.simpleMessage(
+      "Want to continue later?",
+    ),
+    "skip": MessageLookupByLibrary.simpleMessage("Skip for Now"),
+    "secure": MessageLookupByLibrary.simpleMessage("Secure"),
+    "next": MessageLookupByLibrary.simpleMessage("Next"),
+    "jobStatusTitle": MessageLookupByLibrary.simpleMessage("Job Status"),
+    "employed": MessageLookupByLibrary.simpleMessage("Employed"),
+    "retired": MessageLookupByLibrary.simpleMessage("Retired"),
+    "student": MessageLookupByLibrary.simpleMessage("Student"),
+    "selfEmployed": MessageLookupByLibrary.simpleMessage("Self-employed"),
+    "securityNote": MessageLookupByLibrary.simpleMessage(
+      "Your data is encrypted and secure",
+    ),
+    "encryptionInfo": MessageLookupByLibrary.simpleMessage(
+      "We use industry-standard encryption to keep your personal and financial information safe.",
+    ),
+    "chooseVerificationTitle": MessageLookupByLibrary.simpleMessage(
+      "Choose Your Verification Method",
+    ),
+    "chooseVerificationDescription": MessageLookupByLibrary.simpleMessage(
+      "Choose one method from below to verify your account",
+    ),
+    "nationalId": MessageLookupByLibrary.simpleMessage("National ID Card"),
+    "passport": MessageLookupByLibrary.simpleMessage("Your Passport"),
+    "identityVerification": MessageLookupByLibrary.simpleMessage(
+      "Identity verification",
+    ),
+    "idInstruction": MessageLookupByLibrary.simpleMessage(
+      "Hold your National ID clearly next to your face.",
+    ),
+    "tipsTitle": MessageLookupByLibrary.simpleMessage("Follow the below tips:"),
+    "notCropped": MessageLookupByLibrary.simpleMessage("Not Cropped"),
+    "notBlurry": MessageLookupByLibrary.simpleMessage("Not blurry"),
+    "noReflections": MessageLookupByLibrary.simpleMessage("No reflections"),
+    "capture": MessageLookupByLibrary.simpleMessage("Capture"),
+    "frontId": MessageLookupByLibrary.simpleMessage(
+      "The Front National ID Card",
+    ),
+    "resendAfter": MessageLookupByLibrary.simpleMessage(
+      "You can resend code in",
+    ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Got it"),
+    "flipYourNationalId": MessageLookupByLibrary.simpleMessage(
+      "Now Flip Your National Id",
+    ),
+    "turnIdBackInstruction": MessageLookupByLibrary.simpleMessage(
+      "Please turn your ID card to the back side and make sure all details are clearly visible",
+    ),
+    "legalRequirementNotice": MessageLookupByLibrary.simpleMessage(
+      "We’re required by law to ask for this",
+    ),
+    "backNationalIdCard": MessageLookupByLibrary.simpleMessage(
+      "The Back National ID Card",
+    ),
+    "captureBackId": MessageLookupByLibrary.simpleMessage(
+      "Capture the Back of your Egyptian national ID",
+    ),
+    "uploadYourPassport": MessageLookupByLibrary.simpleMessage(
+      "Upload your passport",
+    ),
+    "youreAlmostDone": MessageLookupByLibrary.simpleMessage(
+      "You’re almost done!",
+    ),
+    "legalCheckNotice": MessageLookupByLibrary.simpleMessage(
+      "Here are few things that we need to check by law :",
+    ),
+    "profileSubmitted": MessageLookupByLibrary.simpleMessage(
+      "Profile Submitted Successfully !",
+    ),
+    "underReview": MessageLookupByLibrary.simpleMessage(
+      "Your account is now under review for approval. This usually takes up to 24 hours. We’ll notify you as soon as it's ready.",
+    ),
+    "agreeTo": MessageLookupByLibrary.simpleMessage("I agree to the"),
+    "termsAndConditions": MessageLookupByLibrary.simpleMessage(
+      "Terms & Conditions",
+    ),
+    "termsUsageNotice": MessageLookupByLibrary.simpleMessage(
+      "that govern the use of this app and its services.",
+    ),
+    "dataPolicyPrefix": MessageLookupByLibrary.simpleMessage(
+      "I understand how my data is collected, stored, and used as described in the",
+    ),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy."),
+    "agreementUpdates": MessageLookupByLibrary.simpleMessage(
+      "I agree to receive updates, verification codes, and service-related messages via email or phone",
+    ),
+    "shareholderStatement": MessageLookupByLibrary.simpleMessage(
+      "am not a 5% shareholder or senior executive at a publicly traded company",
+    ),
+    "startNow": MessageLookupByLibrary.simpleMessage("Start Now"),
+    "agreeAndSubmit": MessageLookupByLibrary.simpleMessage("Agree and Submit"),
+    "iAmInvestor": MessageLookupByLibrary.simpleMessage(
+      "I am an investor on the platform",
+    ),
+    "iAmNewUser": MessageLookupByLibrary.simpleMessage("I am a new user"),
+    "enterYourMessage": MessageLookupByLibrary.simpleMessage(
+      "Enter your message",
+    ),
+    "continueText": MessageLookupByLibrary.simpleMessage("Continue"),
+    "help": MessageLookupByLibrary.simpleMessage("Help"),
+    "done": MessageLookupByLibrary.simpleMessage("Done"),
   };
 }
