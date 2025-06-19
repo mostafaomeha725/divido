@@ -37,37 +37,36 @@ class CustomSvgImages extends StatelessWidget {
 
     return imageNamed != null
         ? Transform(
-          alignment: Alignment.center,
-          transform:
-              isRotate
-                  ? Matrix4.rotationY(180 * 3.1415927 / 180)
-                  : isReverse
-                  ? sl<PreferencesStorage>().isArabic()
+            alignment: Alignment.center,
+            transform: isRotate
+                ? Matrix4.rotationY(180 * 3.1415927 / 180)
+                : isReverse
+                ? sl<PreferencesStorage>().isArabic()
                       ? Matrix4.rotationY(180 * 3.1415927 / 180)
                       : Matrix4.identity()
-                  : sl<PreferencesStorage>().isEnglish()
-                  ? Matrix4.rotationY(180 * 3.1415927 / 180)
-                  : Matrix4.identity(),
-          child: SvgPicture.asset(
-            assetPath,
-            fit: fit,
-            colorFilter:
-                color != null
-                    ? ColorFilter.mode(color!, BlendMode.srcIn)
-                    : null,
-            height: height,
-            width: width,
-          ),
-        )
+                : sl<PreferencesStorage>().isEnglish()
+                ? Matrix4.rotationY(180 * 3.1415927 / 180)
+                : Matrix4.identity(),
+            child: SvgPicture.asset(
+              assetPath,
+              fit: fit,
+              colorFilter: color != null
+                  ? ColorFilter.mode(color!, BlendMode.srcIn)
+                  : null,
+              height: height,
+              width: width,
+            ),
+          )
         : imageLink != null
         ? SvgPicture.network(
-          imageLink!,
-          fit: fit,
-          colorFilter:
-              color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
-          height: height,
-          width: width,
-        )
+            imageLink!,
+            fit: fit,
+            colorFilter: color != null
+                ? ColorFilter.mode(color!, BlendMode.srcIn)
+                : null,
+            height: height,
+            width: width,
+          )
         : const SizedBox();
   }
 }

@@ -1,3 +1,6 @@
+import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
+import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
+
 class Routes {
   static const splashScreen = '/splash';
   static const onboardingScreen = '/onboarding-Screen';
@@ -8,42 +11,51 @@ class Routes {
   static const loginScreen = '/login-screen';
 
   static const otpScreen = '/otp';
+  static const resetotpScreen = '/resetotp';
 
   static const registerScreen = '/register-screen';
 
   static const forgetPassowrdScreen = '/forget_password';
   static const resetPasswordScreen = '/reset-password';
+  static const personalInformationScreen = '/personal-information';
+  static const personalInformationInfoScreen = '/personal-information-info';
+  static const personalInformationVerificationMethod =
+      '/personal-information-verification-method';
+  static const personalInformationVerificationFace =
+      '/personal-information-verification-face';
+  static const personalInformationVerificationFrontId =
+      '/personal-information-verification-frontid';
+  static const personalInformationVerificationBackId =
+      '/personal-information-verification-backid';
+
+  static const agreementScreen = '/agreement-Screen';
+  static const personalInformationVerificationPasspordScreen =
+      '/personal-Info-Verification-Passpord';
+  static const chatWithSupportScreen = '/chat-support-Screen';
 
   static const notificationsScreen = '/notifications';
 
   static const singleDepartmentScreen = '/sub_departments';
-  static const subDepartmentsAdsScreen =
-      '/sub_departments_ads';
+  static const subDepartmentsAdsScreen = '/sub_departments_ads';
   static const singleAd = '/single_ad';
   static const profileAdsScreen = '/profileAdsScreen';
 
   static const categoriesScreen = '/categories_screen';
-  static const subCategoriesScreen =
-      '/sub_categories_screen';
+  static const subCategoriesScreen = '/sub_categories_screen';
 
-  static const String securityViolationScreen =
-      '/security_vailoation';
+  static const String securityViolationScreen = '/security_vailoation';
   static const String fullPost = '/fullPost';
 
   static const String addStoryScreen = '/add_story';
   static const String myAdsScreen = '/my_ads';
-  static const String addStoryPreviewAdScreen =
-      '/add_story_preview_ad';
+  static const String addStoryPreviewAdScreen = '/add_story_preview_ad';
 
   static const String chatDetails = '/chatDetails';
-
 
   static const String searchScreen = '/searchScreen';
   static const String searchResultsScreen = '/searchResultsScreen';
 
-
-
-  static const String  addAdSelectDepartment = '/addAdSelectDepartment';
-  static const String  addAdSelectSubDepartments = '/addAdSelectSubDepartments';
-  static const String  addAdDetails = '/addAdDetails';
+  static const String addAdSelectDepartment = '/addAdSelectDepartment';
+  static const String addAdSelectSubDepartments = '/addAdSelectSubDepartments';
+  static const String addAdDetails = '/addAdDetails';
 }

@@ -83,7 +83,6 @@ class AppButton extends StatelessWidget implements Equatable {
           border: Border.all(color: borderColor ?? Colors.transparent),
         ),
         child: TextButton(
-
           onPressed: onPressed,
           clipBehavior: Clip.antiAlias,
           style: TextButton.styleFrom(
@@ -100,42 +99,41 @@ class AppButton extends StatelessWidget implements Equatable {
             elevation: elevation,
             fixedSize: Size(double.infinity, height ?? 56.h),
           ),
-          child:
-              child == null
-                  ? AppText(
-                    text,
-                    alignment: AlignmentDirectional.center,
-                    maxLines: 1,
-                    textHeight: textHeight.r,
-                    style: TextStyle(
-                      fontWeight: textWeight ?? FontWeight.w600,
-                      fontSize: textSize ?? 18.sp,
-                      letterSpacing: letterSpacing,
-                      color: textColor,
-                    ),
-                  )
-                  : Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      30.wSpace,
-                      Expanded(
-                        child: AppText(
-                          text,
-                          alignment: AlignmentDirectional.center,
-                          maxLines: 1,
-                          textHeight: textHeight.r,
-                          style: TextStyle(
-                            fontWeight: textWeight ?? FontWeight.w700,
-                            fontSize: textSize ?? 14.sp,
-                            letterSpacing: letterSpacing,
-                            color: textColor ?? Colors.white,
-                          ),
+          child: child == null
+              ? AppText(
+                  text,
+                  alignment: AlignmentDirectional.center,
+                  maxLines: 1,
+                  textHeight: textHeight.r,
+                  style: TextStyle(
+                    fontWeight: textWeight ?? FontWeight.w600,
+                    fontSize: textSize ?? 18.sp,
+                    letterSpacing: letterSpacing,
+                    color: textColor,
+                  ),
+                )
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    30.wSpace,
+                    Expanded(
+                      child: AppText(
+                        text,
+                        alignment: AlignmentDirectional.center,
+                        maxLines: 1,
+                        textHeight: textHeight.r,
+                        style: TextStyle(
+                          fontWeight: textWeight ?? FontWeight.w700,
+                          fontSize: textSize ?? 14.sp,
+                          letterSpacing: letterSpacing,
+                          color: textColor ?? Colors.white,
                         ),
                       ),
-                      child!,
-                    ],
-                  ),
+                    ),
+                    child!,
+                  ],
+                ),
         ),
       ),
     );

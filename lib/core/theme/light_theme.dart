@@ -18,7 +18,6 @@ final ColorScheme lightColorScheme = ColorScheme(
   // More colors
 );
 
-
 final lightTheme = ThemeData(
   brightness: Brightness.light,
   visualDensity: VisualDensity.adaptivePlatformDensity,
@@ -27,7 +26,8 @@ final lightTheme = ThemeData(
   fontFamily: AppStrings.fontFamily,
   // scaffoldBackgroundColor: Colors.white,
   inputDecorationTheme: InputDecorationTheme(
-    filled: true,fillColor: Colors.white,
+    filled: true,
+    fillColor: Colors.white,
     hintStyle: TextStyle(color: Color(0xFFA4ACAD)),
   ),
 );

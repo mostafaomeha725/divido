@@ -102,20 +102,19 @@ class _AppFormFieldState extends State<AppFormField> {
       inputFormatters: widget.inputFormatters,
       textAlign: widget.textAlign,
       autovalidateMode: widget.autovalidateMode,
-      style: font14w400,
+      style: font18w400,
       decoration: InputDecoration(
-
         border: InputBorder.none,
         hintText: widget.hintText,
         // hintStyle: font16w500,
         filled: true,
         fillColor: widget.fillColor,
-        contentPadding:widget.contentPadding ??  EdgeInsets.all(15.h),
+        contentPadding: widget.contentPadding ?? EdgeInsets.all(15.h),
         prefixIcon: widget.prefixIcon,
         prefixIconConstraints: BoxConstraints(minWidth: 40.w, minHeight: 24.h),
         suffixIcon: widget.suffixIcon,
         focusedBorder: OutlineInputBorder(
-          borderSide:  BorderSide(color:  AppLightColors.formFieldBorder),
+          borderSide: BorderSide(color: AppLightColors.formFieldBorder),
           borderRadius: BorderRadius.circular(
             widget.radius ?? AppDimensions.defaultRadius,
           ),
@@ -125,18 +124,20 @@ class _AppFormFieldState extends State<AppFormField> {
           borderRadius: BorderRadius.circular(
             widget.radius ?? AppDimensions.defaultRadius,
           ),
-          borderSide: BorderSide(color:widget.borderColor ?? AppLightColors.formFieldBorder),
+          borderSide: BorderSide(
+            color: widget.borderColor ?? AppLightColors.formFieldBorder,
+          ),
         ),
         disabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color:widget.borderColor ?? AppLightColors.formFieldBorder),
+          borderSide: BorderSide(
+            color: widget.borderColor ?? AppLightColors.formFieldBorder,
+          ),
           borderRadius: BorderRadius.circular(
             widget.radius ?? AppDimensions.defaultRadius,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderSide:  BorderSide(
-            color: AppLightColors.formfiledErrorColor,
-          ),
+          borderSide: BorderSide(color: AppLightColors.formfiledErrorColor),
           borderRadius: BorderRadius.circular(
             widget.radius ?? AppDimensions.defaultRadius,
           ),

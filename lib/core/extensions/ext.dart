@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,7 +9,6 @@ extension ResponsiveSized on num {
 extension ResponsiveRadiuse on num {
   BorderRadius get bRadius => BorderRadius.circular(r);
 }
-
 
 extension StringColor on String {
   Color toColor() {
@@ -59,7 +56,6 @@ extension TimeConverter on int {
   }
 }
 
-
 extension BorderRadiusAnyWidget on Widget {
   ClipRRect borderRadius(int borderRadius, [Clip clip = Clip.antiAlias]) =>
       ClipRRect(
@@ -68,4 +64,3 @@ extension BorderRadiusAnyWidget on Widget {
         child: this,
       );
 }
-

@@ -13,5 +13,4 @@ class EndPoints {
   static const String mainDepartments = 'mainDepartments';
   static const String subDepartments = 'subDepartments';
   static const String subDepartmentsAds = 'subDepartmentAds';
-
 }

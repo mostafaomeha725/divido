@@ -8,6 +8,5 @@ Future<void> main() async {
 
   await ServicesLocator().init();
 
-
   runApp(MyApp());
 }

@@ -47,7 +47,10 @@ class Shimmers {
     return ShimmerLoading(
       isLoading: true,
       child: Row(
-        children: [circle(), Expanded(child: text2())],
+        children: [
+          circle(),
+          Expanded(child: text2()),
+        ],
       ),
     );
   }
@@ -138,14 +141,14 @@ class _ShimmerState extends State<_Shimmer>
   }
 
   LinearGradient get gradient => LinearGradient(
-        colors: widget.linearGradient.colors,
-        stops: widget.linearGradient.stops,
-        begin: widget.linearGradient.begin,
-        end: widget.linearGradient.end,
-        transform: _SlidingGradientTransform(
-          slidePercent: _shimmerController.value,
-        ),
-      );
+    colors: widget.linearGradient.colors,
+    stops: widget.linearGradient.stops,
+    begin: widget.linearGradient.begin,
+    end: widget.linearGradient.end,
+    transform: _SlidingGradientTransform(
+      slidePercent: _shimmerController.value,
+    ),
+  );
 
   bool get isSized =>
       (context.findRenderObject() as RenderBox?)?.hasSize ?? false;
@@ -352,7 +355,6 @@ class CardListItem extends StatelessWidget {
           'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do '
           'eiusmod tempor incididunt ut labore et dolore magna aliqua.',
         ),
-
       );
     }
   }

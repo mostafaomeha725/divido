@@ -18,8 +18,10 @@ class S {
   static S? _current;
 
   static S get current {
-    assert(_current != null,
-        'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.');
+    assert(
+      _current != null,
+      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
+    );
     return _current!;
   }
 
@@ -41,8 +43,10 @@ class S {
 
   static S of(BuildContext context) {
     final instance = S.maybeOf(context);
-    assert(instance != null,
-        'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?');
+    assert(
+      instance != null,
+      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
+    );
     return instance!;
   }
 
@@ -62,41 +66,27 @@ class S {
 
   /// `المعرض`
   String get gallery {
-    return Intl.message(
-      'المعرض',
-      name: 'gallery',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('المعرض', name: 'gallery', desc: '', args: []);
   }
 
   /// `الكاميرا`
   String get camera {
-    return Intl.message(
-      'الكاميرا',
-      name: 'camera',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('الكاميرا', name: 'camera', desc: '', args: []);
   }
 
   /// `إلغاء`
   String get cancel {
+    return Intl.message('إلغاء', name: 'cancel', desc: '', args: []);
+  }
+
+  String get trustedBy {
     return Intl.message(
-      'إلغاء',
-      name: 'cancel',
+      "موثوق به",
+      name: "trustedBy", // <-- عدّل هنا
       desc: '',
       args: [],
     );
   }
- String get trustedBy {
-  return Intl.message(
-    "موثوق به",
-    name: "trustedBy", // <-- عدّل هنا
-    desc: '',
-    args: [],
-  );
-}
 
   String get ownRealEstateTitle {
     return Intl.message(
@@ -189,22 +179,12 @@ class S {
 
   /// `إنشاء حساب`
   String get signUp {
-    return Intl.message(
-      'إنشاء حساب',
-      name: 'signUp',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('إنشاء حساب', name: 'signUp', desc: '', args: []);
   }
 
   /// `تسجيل الدخول`
   String get login {
-    return Intl.message(
-      'تسجيل الدخول',
-      name: 'login',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('تسجيل الدخول', name: 'login', desc: '', args: []);
   }
 
   /// `المتابعة كضيف`
@@ -216,8 +196,724 @@ class S {
       args: [],
     );
   }
-  
-  
+
+  String get welcomeBack {
+    return Intl.message(
+      'مرحبًا بعودتك!',
+      name: 'welcomeBack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get phoneNumber {
+    return Intl.message('رقم الهاتف', name: 'phoneNumber', desc: '', args: []);
+  }
+
+  String get password {
+    return Intl.message('كلمة المرور', name: 'password', desc: '', args: []);
+  }
+
+  String get forgotPassword {
+    return Intl.message(
+      'هل نسيت كلمة المرور؟',
+      name: 'forgotPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get dontHaveAccount {
+    return Intl.message(
+      'ليس لديك حساب؟',
+      name: 'dontHaveAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get continueWithGoogle {
+    return Intl.message(
+      'المتابعة باستخدام جوجل',
+      name: 'continueWithGoogle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get continueWithFacebook {
+    return Intl.message(
+      'المتابعة باستخدام فيسبوك',
+      name: 'continueWithFacebook',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get or {
+    return Intl.message('أو', name: 'or', desc: '', args: []);
+  }
+
+  String get createAccount {
+    return Intl.message(
+      'إنشاء حساب',
+      name: 'createAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get startOwningRealEstate {
+    return Intl.message(
+      'ابدأ امتلاك العقارات اليوم.',
+      name: 'startOwningRealEstate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get fullName {
+    return Intl.message('الاسم الكامل', name: 'fullName', desc: '', args: []);
+  }
+
+  String get email {
+    return Intl.message('البريد الإلكتروني', name: 'email', desc: '', args: []);
+  }
+
+  String get thisFieldIsRequired {
+    return Intl.message(
+      'هذا الحقل مطلوب',
+      name: 'thisFieldIsRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get eightCharacters {
+    return Intl.message(
+      '8 أحرف أو أكثر',
+      name: 'eightCharacters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get oneUpperLower {
+    return Intl.message(
+      'حرف كبير وحرف صغير',
+      name: 'oneUpperLower',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get haveaccount {
+    return Intl.message(
+      "هل لديك حساب بالفعل؟",
+      name: "alreadyhaveaccount",
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get oneNumberOrSymbol {
+    return Intl.message(
+      'رقم أو رمز واحد على الأقل',
+      name: 'oneNumberOrSymbol',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get enterPhoneNumberToReset {
+    return Intl.message(
+      'أدخل رقم هاتفك للحصول على رمز إعادة التعيين.',
+      name: 'enterPhoneNumberToReset',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get sendCode {
+    return Intl.message('إرسال الرمز', name: 'sendCode', desc: '', args: []);
+  }
+
+  String get atLeast8Characters {
+    return Intl.message(
+      'على الأقل 8 أحرف',
+      name: 'atLeast8Characters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get atLeastOneUpperCase {
+    return Intl.message(
+      'حرف كبير واحد على الأقل',
+      name: 'atLeastOneUpperCase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get atLeastOneLowerCase {
+    return Intl.message(
+      'حرف صغير واحد على الأقل',
+      name: 'atLeastOneLowerCase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get atLeastNumberOrSymbol {
+    return Intl.message(
+      'رقم أو رمز واحد على الأقل',
+      name: 'atLeastNumberOrSymbol',
+      desc:
+          'A message indicating that at least one number or symbol is required',
+      args: [],
+    );
+  }
+
+  String get arabic {
+    return Intl.message(
+      'العربية',
+      name: 'arabic',
+      desc: 'Language label for Arabic',
+      args: [],
+    );
+  }
+
+  String get english {
+    return Intl.message(
+      'الإنجليزية',
+      name: 'english',
+      desc: 'Language label for English',
+      args: [],
+    );
+  }
+
+  String get codeVerification {
+    return Intl.message(
+      'التحقق من الرمز',
+      name: 'codeVerification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get weSentCodeTo {
+    return Intl.message(
+      'لقد أرسلنا رمز التحقق إلى',
+      name: 'weSentCodeTo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get resendCode {
+    return Intl.message(
+      'إعادة إرسال الرمز',
+      name: 'resendCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get createNewPassword {
+    return Intl.message(
+      'إنشاء كلمة مرور جديدة',
+      name: 'createNewPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get enterStrongPassword {
+    return Intl.message(
+      'أدخل كلمة مرور قوية.',
+      name: 'enterStrongPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get newPassword {
+    return Intl.message(
+      'كلمة المرور الجديدة',
+      name: 'newPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get confirmNewPassword {
+    return Intl.message(
+      'تأكيد كلمة المرور الجديدة',
+      name: 'confirmNewPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get confirm {
+    return Intl.message('تأكيد', name: 'confirm', desc: '', args: []);
+  }
+
+  String get didntReceiveCode {
+    return Intl.message(
+      'لم يصلك الرمز؟',
+      name: 'didntReceiveCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get verify {
+    return Intl.message('تحقق', name: 'verify', desc: '', args: []);
+  }
+
+  String get youCanResendIn {
+    return Intl.message(
+      'يمكنك إعادة إرسال الرمز خلال',
+      name: 'youCanResendIn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get setupProfileTitle {
+    return Intl.message(
+      'إعداد ملفك الشخصي',
+      name: 'setupProfileTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get regulationMessage {
+    return Intl.message(
+      'تتطلب اللوائح التحقق من معلوماتك',
+      name: 'regulationMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get info {
+    return Intl.message('معلومات', name: 'info', desc: '', args: []);
+  }
+
+  String get verification {
+    return Intl.message('التحقق', name: 'verification', desc: '', args: []);
+  }
+
+  String get agreement {
+    return Intl.message('الاتفاق', name: 'agreement', desc: '', args: []);
+  }
+
+  String get dob {
+    return Intl.message('تاريخ الميلاد', name: 'dob', desc: '', args: []);
+  }
+
+  String get continueLater {
+    return Intl.message(
+      'هل ترغب في المتابعة لاحقًا؟',
+      name: 'continueLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get skip {
+    return Intl.message('تخطي الآن', name: 'skip', desc: '', args: []);
+  }
+
+  String get secure {
+    return Intl.message('آمن', name: 'secure', desc: '', args: []);
+  }
+
+  String get next {
+    return Intl.message('التالي', name: 'next', desc: '', args: []);
+  }
+
+  String get jobStatusTitle {
+    return Intl.message(
+      'الحالة الوظيفية',
+      name: 'jobStatusTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get employed {
+    return Intl.message('موظف', name: 'employed', desc: '', args: []);
+  }
+
+  String get retired {
+    return Intl.message('متقاعد', name: 'retired', desc: '', args: []);
+  }
+
+  String get student {
+    return Intl.message('طالب', name: 'student', desc: '', args: []);
+  }
+
+  String get selfEmployed {
+    return Intl.message('عامل حر', name: 'selfEmployed', desc: '', args: []);
+  }
+
+  String get securityNote {
+    return Intl.message(
+      'بياناتك مشفرة وآمنة',
+      name: 'securityNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get encryptionInfo {
+    return Intl.message(
+      'نستخدم تشفيرًا بمعايير صناعية لحماية معلوماتك الشخصية والمالية.',
+      name: 'encryptionInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get chooseVerificationTitle {
+    return Intl.message(
+      'اختر طريقة التحقق',
+      name: 'chooseVerificationTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get chooseVerificationDescription {
+    return Intl.message(
+      'اختر طريقة واحدة من أدناه للتحقق من حسابك',
+      name: 'chooseVerificationDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get nationalId {
+    return Intl.message(
+      'بطاقة الهوية الوطنية',
+      name: 'nationalId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get passport {
+    return Intl.message('جواز سفرك', name: 'passport', desc: '', args: []);
+  }
+
+  String get identityVerification {
+    return Intl.message(
+      'التحقق من الهوية',
+      name: 'identityVerification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get idInstruction {
+    return Intl.message(
+      'أمسك بطاقة هويتك الوطنية بوضوح بجانب وجهك.',
+      name: 'idInstruction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get tipsTitle {
+    return Intl.message(
+      'اتبع النصائح التالية:',
+      name: 'tipsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get notCropped {
+    return Intl.message('غير مقصوصة', name: 'notCropped', desc: '', args: []);
+  }
+
+  String get notBlurry {
+    return Intl.message('غير ضبابية', name: 'notBlurry', desc: '', args: []);
+  }
+
+  String get noReflections {
+    return Intl.message(
+      'بدون انعكاسات',
+      name: 'noReflections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get capture {
+    return Intl.message('التقاط', name: 'capture', desc: '', args: []);
+  }
+
+  String get frontId {
+    return Intl.message(
+      'الوجه الأمامي لبطاقة الهوية الوطنية',
+      name: 'frontId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get gotIt {
+    return Intl.message(
+      'تم',
+      name: 'gotIt',
+      desc: 'Text for a dismiss button or confirmation',
+      args: [],
+    );
+  }
+
+  String get flipYourNationalId {
+    return Intl.message(
+      'الآن قم بقلب بطاقة الرقم القومي الخاصة بك',
+      name: 'flipYourNationalId',
+      desc: 'Prompt to flip the ID card to the back side',
+      args: [],
+    );
+  }
+
+  String get turnIdBackInstruction {
+    return Intl.message(
+      'يرجى قلب بطاقتك إلى الجهة الخلفية والتأكد من وضوح جميع التفاصيل',
+      name: 'turnIdBackInstruction',
+      desc: 'Instruction to ensure back of ID is visible and clear',
+      args: [],
+    );
+  }
+
+  String get legalRequirementNotice {
+    return Intl.message(
+      'نحن مطالبون بموجب القانون بطلب ذلك',
+      name: 'legalRequirementNotice',
+      desc: 'Notice about legal requirement for ID verification',
+      args: [],
+    );
+  }
+
+  String get backNationalIdCard {
+    return Intl.message(
+      'الجهة الخلفية لبطاقة الرقم القومي',
+      name: 'backNationalIdCard',
+      desc: 'Label for back side of national ID card',
+      args: [],
+    );
+  }
+
+  String get captureBackId {
+    return Intl.message(
+      'قم بالتقاط صورة للجهة الخلفية من بطاقة الرقم القومي المصرية الخاصة بك',
+      name: 'captureBackId',
+      desc: 'Instruction to capture back of Egyptian ID',
+      args: [],
+    );
+  }
+
+  String get uploadYourPassport {
+    return Intl.message(
+      'قم بتحميل جواز السفر الخاص بك',
+      name: 'uploadYourPassport',
+      desc: 'Prompt to upload passport document',
+      args: [],
+    );
+  }
+
+  String get youreAlmostDone {
+    return Intl.message(
+      'لقد أوشكت على الانتهاء!',
+      name: 'youreAlmostDone',
+      desc: 'Message informing user they are near completion',
+      args: [],
+    );
+  }
+
+  String get legalCheckNotice {
+    return Intl.message(
+      'هناك بعض الأمور التي نحتاج إلى التحقق منها بموجب القانون:',
+      name: 'legalCheckNotice',
+      desc: 'Message listing legal verification steps',
+      args: [],
+    );
+  }
+
+  String get profileSubmitted {
+    return Intl.message(
+      'تم إرسال الملف الشخصي بنجاح!',
+      name: 'profileSubmitted',
+      desc: 'Confirmation message after profile is submitted',
+      args: [],
+    );
+  }
+
+  String get help {
+    return Intl.message(
+      'مساعدة',
+      name: 'help',
+      desc: 'Label or button for help section',
+      args: [],
+    );
+  }
+
+  String get done {
+    return Intl.message(
+      'تم',
+      name: 'done',
+      desc: 'Label or button for done action',
+      args: [],
+    );
+  }
+
+  String get newUser {
+    return Intl.message(
+      'أنا مستخدم جديد',
+      name: 'newUser',
+      desc: 'Label for new user option',
+      args: [],
+    );
+  }
+
+  String get existingUser {
+    return Intl.message(
+      'أنا مستمر على المنصة',
+      name: 'existingUser',
+      desc: 'Label for existing user option',
+      args: [],
+    );
+  }
+
+  String get chatWithUs {
+    return Intl.message(
+      'تحدث معنا',
+      name: 'chatWithUs',
+      desc: 'Label or button for chat support',
+      args: [],
+    );
+  }
+
+  String get agreeTo {
+    return Intl.message(
+      'أوافق على',
+      name: 'agreeTo',
+      desc: 'مقدمة الموافقة على الشروط والأحكام',
+      args: [],
+    );
+  }
+
+  String get termsAndConditions {
+    return Intl.message(
+      'الشروط والأحكام',
+      name: 'termsAndConditions',
+      desc: 'نص قابل للنقر لعرض الشروط والأحكام',
+      args: [],
+    );
+  }
+
+  String get termsUsageNotice {
+    return Intl.message(
+      'التي تحكم استخدام هذا التطبيق وخدماته.',
+      name: 'termsUsageNotice',
+      desc: 'تكملة نص الموافقة على الشروط',
+      args: [],
+    );
+  }
+
+  String get dataPolicyPrefix {
+    return Intl.message(
+      'أفهم كيف يتم جمع بياناتي وتخزينها واستخدامها كما هو موضح في',
+      name: 'dataPolicyPrefix',
+      desc: 'نص يسبق سياسة الخصوصية',
+      args: [],
+    );
+  }
+
+  String get privacyPolicy {
+    return Intl.message(
+      'سياسة الخصوصية.',
+      name: 'privacyPolicy',
+      desc: 'رابط لسياسة الخصوصية',
+      args: [],
+    );
+  }
+
+  String get agreementUpdates {
+    return Intl.message(
+      'أوافق على تلقي التحديثات، ورموز التحقق، والرسائل المتعلقة بالخدمة عبر البريد الإلكتروني أو الهاتف',
+      name: 'agreementUpdates',
+      desc: 'الموافقة على استقبال التحديثات',
+      args: [],
+    );
+  }
+
+  String get shareholderStatement {
+    return Intl.message(
+      'لست مالكًا بنسبة 5٪ أو مديرًا تنفيذيًا في شركة متداولة علنًا',
+      name: 'shareholderStatement',
+      desc: 'تصريح المستخدم بعدم كونه مساهمًا كبيرًا',
+      args: [],
+    );
+  }
+
+  String get underReview {
+    return Intl.message(
+      'يتم الآن مراجعة حسابك للموافقة عليه. تستغرق العملية عادةً حتى 24 ساعة. سنقوم بإعلامك بمجرد أن يصبح جاهزًا.',
+      name: 'underReview',
+      desc: 'Message saying account is under review',
+      args: [],
+    );
+  }
+
+  String get startNow {
+    return Intl.message('ابدأ الآن', name: 'startNow', desc: 'زر البدء الآن');
+  }
+
+  String get agreeAndSubmit {
+    return Intl.message(
+      'أوافق وأرسل',
+      name: 'agreeAndSubmit',
+      desc: 'زر أوافق وأرسل',
+    );
+  }
+
+  String get iAmInvestor {
+    return Intl.message(
+      'أنا مستثمر على المنصة',
+      name: 'iAmInvestor',
+      desc: 'خيار أنا مستثمر',
+    );
+  }
+
+  String get iAmNewUser {
+    return Intl.message(
+      'أنا مستخدم جديد',
+      name: 'iAmNewUser',
+      desc: 'خيار المستخدم الجديد',
+    );
+  }
+
+  String get enterYourMessage {
+    return Intl.message(
+      'أدخل رسالتك',
+      name: 'enterYourMessage',
+      desc: 'نص افتراضي لحقل إدخال الرسالة',
+    );
+  }
+
+  String get continueText {
+    return Intl.message('متابعة', name: 'continueText', desc: 'زر المتابعة');
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

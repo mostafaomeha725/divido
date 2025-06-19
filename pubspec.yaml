@@ -98,10 +98,12 @@ dependencies:
   #---------------------Testing---------------------
   mockito: ^5.4.6
   bloc_test: ^10.0.0
+  country_picker: ^2.0.27
 
 
 
 dev_dependencies:
+  intl_utils: ^2.8.2
   flutter_test:
     sdk: flutter
   flutter_driver:

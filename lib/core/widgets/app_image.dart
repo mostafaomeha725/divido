@@ -56,9 +56,9 @@ class _AppImageState extends State<AppImage> {
         progressIndicatorBuilder: (context, url, downloadProgress) {
           return widget.showprogressIndicator
               ? SpinKitFadingCircle(
-                color: context.colorScheme.primary,
-                size: 30.h,
-              )
+                  color: context.colorScheme.primary,
+                  size: 30.h,
+                )
               : const SizedBox();
         },
         errorWidget: (context, url, error) {

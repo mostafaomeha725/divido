@@ -26,22 +26,16 @@ class ServicesLocator {
 
     /// login
     // _initLogin();
-
   }
 
   Future<void> _initSharedPreferencesStorage() async {
-    final sharedPreferences =
-        await SharedPreferences.getInstance();
-    sl.registerLazySingleton(
-      () => PreferencesStorage(sharedPreferences),
-    );
+    final sharedPreferences = await SharedPreferences.getInstance();
+    sl.registerLazySingleton(() => PreferencesStorage(sharedPreferences));
   }
 
   void _initFlutterSecureStorage() {
     final secureStorage = FlutterSecureStorage();
-    sl.registerLazySingleton(
-      () => SecureStorage(secureStorage),
-    );
+    sl.registerLazySingleton(() => SecureStorage(secureStorage));
   }
 }
 
@@ -74,4 +68,3 @@ void _initDioService() {
 //     () => LoginCubit(sl()),
 //   );
 // }
-

@@ -11,23 +11,23 @@ class CustomSVG extends StatelessWidget {
   final bool isAsset;
   final Color? color;
 
-  const CustomSVG.asset(
-      {super.key,
-      required this.svgPath,
-      this.height,
-      this.width,
-      this.fit = BoxFit.contain,
-      this.color})
-      : isAsset = true;
+  const CustomSVG.asset({
+    super.key,
+    required this.svgPath,
+    this.height,
+    this.width,
+    this.fit = BoxFit.contain,
+    this.color,
+  }) : isAsset = true;
 
-  const CustomSVG.file(
-      {super.key,
-      required this.svgPath,
-      this.height,
-      this.width,
-      this.fit = BoxFit.contain,
-      this.color})
-      : isAsset = false;
+  const CustomSVG.file({
+    super.key,
+    required this.svgPath,
+    this.height,
+    this.width,
+    this.fit = BoxFit.contain,
+    this.color,
+  }) : isAsset = false;
 
   @override
   Widget build(BuildContext context) {
@@ -35,16 +35,8 @@ class CustomSVG extends StatelessWidget {
       height: height,
       width: width,
       child: isAsset
-          ? SvgPicture.asset(
-              'assets/svg/$svgPath.svg',
-              fit: fit,
-              color: color,
-            )
-          : SvgPicture.file(
-              File(svgPath),
-              fit: fit,
-              color: color,
-            ),
+          ? SvgPicture.asset('assets/svg/$svgPath.svg', fit: fit, color: color)
+          : SvgPicture.file(File(svgPath), fit: fit, color: color),
     );
   }
 }

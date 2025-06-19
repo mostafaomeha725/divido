@@ -28,14 +28,14 @@ class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: centerTitle,
       elevation: elevation,
       leading: enableBack
-              ? IconButton(
-                onPressed: () => context.pop(),
-                icon: Transform.flip(
-                  flipX: sl<PreferencesStorage>().isEnglish(),
-                  child: const AppSVG(assetName: 'back'),
-                ),
-              )
-              : null,
+          ? IconButton(
+              onPressed: () => context.pop(),
+              icon: Transform.flip(
+                flipX: sl<PreferencesStorage>().isEnglish(),
+                child: const AppSVG(assetName: 'back'),
+              ),
+            )
+          : null,
       title: Text(title, style: font18w700),
       actions: actions,
     );

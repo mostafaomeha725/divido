@@ -1,6 +1,5 @@
 // import 'package:easy_localization/easy_localization.dart';
-//
-//
+
 // class Validators {
 //   static String? validateEmpty(String? value, {String? message}) {
 //     if (value == null || value.isEmpty) {
@@ -8,7 +7,7 @@
 //     }
 //     return null;
 //   }
-//
+
 //   static String? validatePassword(String? value, {String? message}) {
 //     if (value?.trim().isEmpty ?? true) {
 //       return message ?? LocaleKeys.passRequiredValidation.tr();
@@ -17,7 +16,7 @@
 //     }
 //     return null;
 //   }
-//
+
 //   static String? validateEmail(String? value, {String? message}) {
 //     if (value?.trim().isEmpty ?? true) {
 //       return message ?? LocaleKeys.mailValidation.tr();
@@ -29,7 +28,7 @@
 //     }
 //     return null;
 //   }
-//
+
 //   static String? validatePhone(String? value, {String? message}) {
 //     if (value?.trim().isEmpty ?? true) {
 //       return message ?? 'Empty Value Required!';
@@ -41,7 +40,7 @@
 //     }
 //     return null;
 //   }
-//
+
 //   static String? validatePasswordConfirm(String? value, String? pass,
 //       {String? message}) {
 //     if (value?.trim().isEmpty ?? true) {
@@ -51,7 +50,7 @@
 //     }
 //     return null;
 //   }
-//
+
 //   static String? validateDropDown<T>(T? value, {String? message}) {
 //     if (value == null) {
 //       return message ?? LocaleKeys.fillField.tr();
