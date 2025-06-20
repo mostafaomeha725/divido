@@ -15,7 +15,7 @@ class SplashScreenBody extends StatefulWidget {
 void excuteNaviagtion(BuildContext context) {
   Future.delayed(const Duration(seconds: 3), () {
     // ignore: use_build_context_synchronously
-    GoRouter.of(context).pushReplacement(Routes.personalInformationScreen);
+    GoRouter.of(context).pushReplacement(Routes.onboardingScreen);
   });
 }
 
