@@ -3,6 +3,7 @@ import 'package:divido/features/auth/presentation/screen/forget_password_screen.
 import 'package:divido/features/auth/presentation/screen/login_screen.dart';
 import 'package:divido/features/auth/presentation/screen/otp_screen.dart';
 import 'package:divido/features/auth/presentation/screen/register_screen.dart';
+import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
 
 import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
 import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
@@ -136,12 +137,12 @@ final routes = GoRouter(
         return PersonalInformationVerificationPassportScreen();
       },
     ),
-    // GoRoute(
-    //   path: Routes.chatWithSupportScreen,
-    //   builder: (context, state) {
-    //     return ChatWithSupportScreen();
-    //   },
-    // ),
+    GoRoute(
+      path: Routes.chatWithSupportScreen,
+      builder: (context, state) {
+        return ChatWithSupportScreen();
+      },
+    ),
 
     // GoRoute(
     //   path: Routes.securityViolationScreen,

@@ -106,7 +106,9 @@
   "continueText": "Continue",
     "help": "Help",
       "done": "Done",
-
+  "newUser": "New User",
+  "existingUser": "I'm an Existing User",
+  "chatWithUs": "Chat With Us",
 
 
   "enterYourMessage": "Enter your message"

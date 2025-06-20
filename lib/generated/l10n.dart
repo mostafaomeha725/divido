@@ -776,6 +776,33 @@ class S {
     );
   }
 
+  String get newUser {
+    return Intl.message(
+      'أنا مستخدم جديد',
+      name: 'newUser',
+      desc: 'Label for new user option',
+      args: [],
+    );
+  }
+
+  String get existingUser {
+    return Intl.message(
+      'أنا مستمر على المنصة',
+      name: 'existingUser',
+      desc: 'Label for existing user option',
+      args: [],
+    );
+  }
+
+  String get chatWithUs {
+    return Intl.message(
+      'تحدث معنا',
+      name: 'chatWithUs',
+      desc: 'Label or button for chat support',
+      args: [],
+    );
+  }
+
   String get agreeTo {
     return Intl.message(
       'أوافق على',

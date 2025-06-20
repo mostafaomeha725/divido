@@ -28,6 +28,7 @@ class Routes {
   static const agreementScreen = '/agreement-Screen';
   static const personalInformationVerificationPasspordScreen =
       '/personal-Info-Verification-Passpord';
+  static const chatWithSupportScreen = '/chat-support-Screen';
 
   static const notificationsScreen = '/notifications';
 

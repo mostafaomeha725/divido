@@ -237,5 +237,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "continueText": MessageLookupByLibrary.simpleMessage("Continue"),
     "help": MessageLookupByLibrary.simpleMessage("Help"),
     "done": MessageLookupByLibrary.simpleMessage("Done"),
+    "newUser": MessageLookupByLibrary.simpleMessage("New User"),
+    "existingUser": MessageLookupByLibrary.simpleMessage(
+      "I'm an Existing User",
+    ),
+    "chatWithUs": MessageLookupByLibrary.simpleMessage("Chat With Us"),
   };
 }
