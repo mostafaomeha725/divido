@@ -1,5 +1,3 @@
-import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
-
 class Routes {
   static const splashScreen = '/splash';
   static const onboardingScreen = '/onboarding-Screen';

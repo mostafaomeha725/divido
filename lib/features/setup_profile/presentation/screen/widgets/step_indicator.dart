@@ -1,4 +1,6 @@
+import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/app_svg.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -6,12 +8,14 @@ class StepIndicator extends StatelessWidget {
   final String label;
   final IconData? icon;
   final double progress;
+  final bool isuser;
 
   const StepIndicator({
     super.key,
     required this.label,
-    required this.icon,
+    this.icon,
     this.progress = 0.0,
+    this.isuser = false,
   });
 
   @override
@@ -47,7 +51,10 @@ class StepIndicator extends StatelessWidget {
         8.h.verticalSpace,
         Row(
           children: [
-            Icon(icon, size: 18.w),
+            isuser
+                ? AppSVG(assetName: Assets.user, width: 18.w, height: 18.h)
+                : Icon(icon, size: 18.w),
+
             8.w.horizontalSpace,
             Flexible(
               child: Text(

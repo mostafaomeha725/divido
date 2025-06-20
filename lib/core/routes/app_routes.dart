@@ -136,6 +136,12 @@ final routes = GoRouter(
         return PersonalInformationVerificationPassportScreen();
       },
     ),
+    // GoRoute(
+    //   path: Routes.chatWithSupportScreen,
+    //   builder: (context, state) {
+    //     return ChatWithSupportScreen();
+    //   },
+    // ),
 
     // GoRoute(
     //   path: Routes.securityViolationScreen,

@@ -1,4 +1,6 @@
 import 'package:divido/core/theme/styles.dart';
+
+import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -26,6 +28,7 @@ class ButtonProfile extends StatelessWidget {
           ),
           SizedBox(width: 8.w),
           Icon(Icons.chevron_right, size: 18.sp, color: Colors.white),
+          Icon(Icons.arrow_forward_ios, color: Colors.white, size: 22.sp),
         ],
       ),
     );

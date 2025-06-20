@@ -23,7 +23,7 @@ class MainStepsWidget extends StatelessWidget {
           Expanded(
             child: StepIndicator(
               label: S().info,
-              icon: Icons.supervised_user_circle,
+              isuser: true,
               progress: progressone ?? 0,
             ),
           ),
