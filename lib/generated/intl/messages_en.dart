@@ -242,5 +242,41 @@ class MessageLookup extends MessageLookupByLibrary {
       "I'm an Existing User",
     ),
     "chatWithUs": MessageLookupByLibrary.simpleMessage("Chat With Us"),
+    "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "wallet": MessageLookupByLibrary.simpleMessage("Wallet"),
+    "investments": MessageLookupByLibrary.simpleMessage("Investments"),
+    "rewards": MessageLookupByLibrary.simpleMessage("Rewards"),
+    "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+    "startWith25k": MessageLookupByLibrary.simpleMessage("Start with 25K EGP."),
+    "realEstateJourney": MessageLookupByLibrary.simpleMessage(
+      "Start your real estate journey today with high-return properties starting at just 25K EGP. Limited spots available!",
+    ),
+    "learnMore": MessageLookupByLibrary.simpleMessage("Learn More"),
+    "complete": MessageLookupByLibrary.simpleMessage("Complete"),
+    "almostThere": MessageLookupByLibrary.simpleMessage("Almost There!"),
+    "completeProfile": MessageLookupByLibrary.simpleMessage(
+      "Complete your profile to unlock full access.",
+    ),
+    "investmentTerm": MessageLookupByLibrary.simpleMessage("Investment Term"),
+    "totalReturn": MessageLookupByLibrary.simpleMessage("Total Return"),
+    "netYield": MessageLookupByLibrary.simpleMessage("Net Yield"),
+    "annualizedReturn": MessageLookupByLibrary.simpleMessage(
+      "Annualized Return",
+    ),
+    "investor": MessageLookupByLibrary.simpleMessage("Investor"),
+    "daysLeft": MessageLookupByLibrary.simpleMessage("Days Left"),
+    "investNow": MessageLookupByLibrary.simpleMessage("Invest Now"),
+    "available": MessageLookupByLibrary.simpleMessage("Available"),
+    "funded": MessageLookupByLibrary.simpleMessage("Funded"),
+    "exited": MessageLookupByLibrary.simpleMessage("Exited"),
+    "properties": MessageLookupByLibrary.simpleMessage("Properties"),
+    "ready": MessageLookupByLibrary.simpleMessage("Ready"),
+    "turnOnNotifications": MessageLookupByLibrary.simpleMessage(
+      "Turn on notifications",
+    ),
+    "turnOnNotificationsDescription": MessageLookupByLibrary.simpleMessage(
+      "Turn on notifications for real-time investment updates.",
+    ),
+    "notNow": MessageLookupByLibrary.simpleMessage("Not Now"),
   };
 }

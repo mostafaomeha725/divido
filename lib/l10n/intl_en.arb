@@ -111,5 +111,35 @@
   "chatWithUs": "Chat With Us",
 
 
-  "enterYourMessage": "Enter your message"
+  "enterYourMessage": "Enter your message",
+
+  "startWith25k": "Start with 25K EGP.",
+  "realEstateJourney": "Start your real estate journey today with high-return properties starting at just 25K EGP. Limited spots available!",
+  "learnMore": "Learn More",
+  "complete": "Complete",
+  "almostThere": "Almost There!",
+  "completeProfile": "Complete your profile to unlock full access.",
+  "investmentTerm": "Investment Term",
+  "totalReturn": "Total Return",
+  "netYield": "Net Yield",
+  "annualizedReturn": "Annualized Return",
+  "investor": "Investor",
+  "daysLeft": "Days Left",
+  "investNow": "Invest Now",
+  "available": "Available",
+  "funded": "Funded",
+  "exited": "Exited",
+  "home": "Home",
+  "wallet": "Wallet",
+  "investments": "Investments",
+  "rewards": "Rewards",
+  "profile": "Profile",
+"ready": "Ready",
+  "turnOnNotifications": "Turn on notifications",
+  "turnOnNotificationsDescription": "Turn on notifications for real-time investment updates.",
+  "notNow": "Not Now",
+
+  "properties": "Properties"
+
+
 }

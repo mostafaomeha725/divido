@@ -26,7 +26,6 @@ class ButtonProfile extends StatelessWidget {
             style: font20w500.copyWith(color: Colors.white, fontSize: 20.sp),
           ),
           SizedBox(width: 8.w),
-          Icon(Icons.chevron_right, size: 18.sp, color: Colors.white),
           Icon(Icons.arrow_forward_ios, color: Colors.white, size: 22.sp),
         ],
       ),

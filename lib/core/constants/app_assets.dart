@@ -36,6 +36,7 @@ class Assets {
   static const String passpord = "assets/svg/passpord.svg";
   static const String nationalIdFront = "assets/svg/nationalIdFront.svg";
   static const String nationalIdBack = "assets/svg/nationalIdBack.svg";
+  //Assets for setup home screen
   static const String wallet = "assets/svg/wallet.svg";
   static const String walletOrange = "assets/svg/wallet_orange.svg";
   static const String user = "assets/svg/user.svg";
@@ -48,6 +49,21 @@ class Assets {
   static const String house = "assets/svg/house.svg";
   static const String homeOrange = "assets/svg/home_orange.svg";
   static const String home = "assets/svg/home.svg";
+  static const String coines = "assets/svg/coines.svg";
+  static const String annualizedReturn = "assets/svg/annualized Return.svg";
+  static const String bed = "assets/svg/bed.svg";
+  static const String clock = "assets/svg/clock.svg";
+  static const String egypt = "assets/svg/egypt.svg";
+  static const String totalReturn = "assets/svg/totalReturn.svg";
+  static const String money = "assets/svg/money.svg";
+  static const String investors = "assets/svg/investors.svg";
+  static const String investmentTerm = "assets/svg/Investment Term.svg";
+  static const String properties = "assets/svg/Properties.svg";
+  static const String checkmarkcircle = "assets/svg/checkmarkcircle.svg";
+  static const String electric = "assets/svg/electric.svg";
+  static const String turnOnNotification = "assets/svg/turnOnNotification.svg";
+  //Assets for setup Notification screen
+  static const String newNotification = "assets/svg/newNotification.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

@@ -1,8 +1,10 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/home/presentation/screens/turn_on_notification_sheet_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/show_custom_sheet.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -36,7 +38,11 @@ class ShowSuccessfulSheet {
             SizedBox(height: 28.h),
             AppButton(
               text: S().startNow,
-              onPressed: () {},
+              onPressed: () {
+                ShowTurnOnNotificationSheet.showTurnOnNotificationSheet(
+                  context: context,
+                );
+              },
               color: Color(0xffFF7000),
             ),
           ],
