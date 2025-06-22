@@ -1,5 +1,4 @@
 import 'package:divido/core/constants/app_assets.dart';
-import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_button.dart';
@@ -39,7 +38,7 @@ class ShowSuccessfulSheet {
             AppButton(
               text: S().startNow,
               onPressed: () {
-                ShowTurnOnNotificationSheet.showTurnOnNotificationSheet(
+                ShowTurnOnNotificationSheetScreen.showTurnOnNotificationSheet(
                   context: context,
                 );
               },

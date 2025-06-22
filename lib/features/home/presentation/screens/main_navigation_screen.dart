@@ -57,7 +57,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               icon: IconMainNavigationScreen(
                 assetName: getTabIcon(0, Assets.homeOrange, Assets.home),
               ),
-              label: S().profile,
+              label: S().home,
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(

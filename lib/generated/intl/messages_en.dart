@@ -278,5 +278,34 @@ class MessageLookup extends MessageLookupByLibrary {
       "Turn on notifications for real-time investment updates.",
     ),
     "notNow": MessageLookupByLibrary.simpleMessage("Not Now"),
+    "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+    "noNewNotifications": MessageLookupByLibrary.simpleMessage(
+      "No New Notifications",
+    ),
+    "caughtUp": MessageLookupByLibrary.simpleMessage("You're all caught up!"),
+    "letYouKnow": MessageLookupByLibrary.simpleMessage(
+      "We'll let you know as soon as there's something new.",
+    ),
+    "seePreviousNotifications": MessageLookupByLibrary.simpleMessage(
+      "See previous notifications",
+    ),
+    "today": MessageLookupByLibrary.simpleMessage("Today"),
+    "yesterday": MessageLookupByLibrary.simpleMessage("Yesterday"),
+    "earliest": MessageLookupByLibrary.simpleMessage("Earliest"),
+    "completeAccountSetup": MessageLookupByLibrary.simpleMessage(
+      "Complete account Setup",
+    ),
+    "regulationsInfo": MessageLookupByLibrary.simpleMessage(
+      "Regulations require us to verify your information before you can invest",
+    ),
+    "step1": MessageLookupByLibrary.simpleMessage("Step 1"),
+    "step2": MessageLookupByLibrary.simpleMessage("Step 2"),
+    "step3": MessageLookupByLibrary.simpleMessage("Step 3"),
+    "step4": MessageLookupByLibrary.simpleMessage("Step 4"),
+    "accountCreation": MessageLookupByLibrary.simpleMessage("Account Creation"),
+    "doThisLater": MessageLookupByLibrary.simpleMessage("Do this later"),
+    "personalInformation": MessageLookupByLibrary.simpleMessage(
+      "Personal Information",
+    ),
   };
 }

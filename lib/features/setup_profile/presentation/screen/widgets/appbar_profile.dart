@@ -28,11 +28,12 @@ class AppbarProfile extends StatelessWidget {
                 },
                 child: AppSVG(assetName: Assets.back),
               ),
-              SizedBox(width: 12.w),
+              SizedBox(width: 8.w),
               AppText(text ?? S().setupProfileTitle, style: font18w700),
             ],
           ),
           if (istrue) const HelpIcon(),
+          if (!istrue) Icon(Icons.done_all),
         ],
       ),
     );
