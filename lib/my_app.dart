@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'core/cache/preferences_storage.dart';
 import 'core/di/services_locator.dart';
 import 'core/localization/localization_cubit.dart';
 import 'core/localization/localization_state.dart';
 import 'core/routes/app_routes.dart';
-import 'core/theme/dark_theme.dart';
 import 'core/theme/light_theme.dart';
 import 'generated/l10n.dart';
 
