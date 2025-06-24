@@ -67,6 +67,7 @@ class PersonalInformationVerificationPassportScreenBody
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: ButtonLeftIcon.icon(
+                    width: double.infinity,
                     onPressed: () {
                       ShowIdCardSheet.showIdCardSheet(context: context);
                     },

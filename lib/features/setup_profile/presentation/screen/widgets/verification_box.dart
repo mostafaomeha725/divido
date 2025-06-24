@@ -50,7 +50,7 @@ class VerificationBox extends StatelessWidget {
                   ),
                   Icon(
                     Icons.arrow_forward_ios,
-                    color: Colors.white,
+                    color: Colors.black,
                     size: 22.sp,
                   ),
                 ],

@@ -8,7 +8,6 @@ import 'package:divido/features/home/presentation/screens/main_navigation_screen
 import 'package:divido/features/notification/presentation/screens/complete_account_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/notification_screen.dart';
-import 'package:divido/features/notification/presentation/screens/widgets/complete_account_notification_screen_body.dart';
 
 import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
 import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
@@ -22,6 +21,11 @@ import 'package:divido/features/setup_profile/presentation/screen/personal_infor
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_face.dart';
 import 'package:divido/features/splash/presentation/screen/on_boarding_screen.dart';
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
+import 'package:divido/features/wallet/presentation/screens/add_new_bank_screen.dart';
+import 'package:divido/features/wallet/presentation/screens/add_new_card_screen.dart';
+import 'package:divido/features/wallet/presentation/screens/currency_screen.dart';
+import 'package:divido/features/wallet/presentation/screens/deposit_screen.dart';
+import 'package:divido/features/wallet/presentation/screens/withdraw_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -170,6 +174,40 @@ final routes = GoRouter(
       path: Routes.completeaccountnotificationsScreen,
       builder: (context, state) {
         return CompleteAccountNotificationScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.withdrawScreen,
+      builder: (context, state) {
+        final price = state.extra as String;
+        return WithdrawScreen(price: price);
+      },
+    ),
+
+    GoRoute(
+      path: Routes.depositScreen,
+      builder: (context, state) {
+        final price = state.extra as String;
+
+        return DepositScreen(price: price);
+      },
+    ),
+    GoRoute(
+      path: Routes.addNewCardScreen,
+      builder: (context, state) {
+        return AddNewCardScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.addNewBankScreen,
+      builder: (context, state) {
+        return AddNewBankScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.currencyScreen,
+      builder: (context, state) {
+        return CurrencyScreen();
       },
     ),
 

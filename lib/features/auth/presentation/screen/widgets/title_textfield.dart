@@ -9,7 +9,7 @@ class TitleTextfield extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        AppText(text, style: font18w500),
+        AppText(text, style: font18w700),
         AppText("  *", style: font20w500.copyWith(color: Colors.red)),
       ],
     );

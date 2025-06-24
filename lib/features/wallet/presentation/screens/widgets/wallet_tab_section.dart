@@ -1,0 +1,95 @@
+import 'package:divido/core/routes/route_paths.dart';
+import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/custom_button.dart';
+import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/wallet/presentation/screens/widgets/added_new_card.dart';
+import 'package:divido/features/wallet/presentation/screens/widgets/deposit_withdrawl_card.dart';
+import 'package:divido/features/wallet/presentation/screens/widgets/latest_activity_card.dart';
+import 'package:divido/features/wallet/presentation/screens/widgets/protecting_financial_card.dart';
+import 'package:divido/features/wallet/presentation/screens/widgets/title_activity.dart';
+import 'package:divido/generated/l10n.dart';
+import 'package:flutter/material.dart';
+import 'package:divido/core/constants/app_assets.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+class WalletTabSection extends StatelessWidget {
+  const WalletTabSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          const DepositWithdrawlCard(),
+          SizedBox(height: 26.h),
+
+          const ProtectingFinancialCard(),
+          SizedBox(height: 32.h),
+
+          const TitleActivity(),
+          SizedBox(height: 22.h),
+
+          const LatestActivityCard(amount: '1.00', date: '1 Jun 2023'),
+          const LatestActivityCard(
+            amount: '1.00',
+            date: '1 Jun 2023',
+            isDeposit: false,
+          ),
+          const LatestActivityCard(
+            amount: '1.00',
+            date: '1 Jun 2023',
+            isDeposit: false,
+          ),
+          const LatestActivityCard(amount: '1.00', date: '1 Jun 2023'),
+          const LatestActivityCard(amount: '1.00', date: '1 Jun 2023'),
+
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            child: AppButton(
+              text: S().viewAllTransactions,
+              onPressed: () {
+                // GoRouter.of(context).push(Routes.emptyNotificationsScreen);
+              },
+              color: const Color(0xfffff1e5),
+              borderColor: const Color(0xffFF7000),
+              textColor: const Color(0xffFF7000),
+              textWeight: FontWeight.w500,
+              textSize: 18.sp,
+            ),
+          ),
+
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            child: AppText(S().myCards, style: font18w700),
+          ),
+
+          AddedNewCard(
+            text: S().addCardInfo,
+            onpressed: () {
+              GoRouter.of(context).push(Routes.addNewCardScreen);
+            },
+            textbutton: S().addNewCard,
+            assetName: Assets.creditcard,
+          ),
+
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            child: AppText(S().myBankAccounts, style: font18w700),
+          ),
+
+          AddedNewCard(
+            text: S().addBankInfo,
+            textbutton: S().addNewBankAccount,
+            assetName: Assets.bank,
+            onpressed: () {
+              GoRouter.of(context).push(Routes.addNewBankScreen);
+            },
+          ),
+
+          SizedBox(height: 22.h),
+        ],
+      ),
+    );
+  }
+}

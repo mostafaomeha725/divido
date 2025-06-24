@@ -70,6 +70,21 @@ class Assets {
   static const String studentCard = "assets/svg/hugeicons_student-card.svg";
   static const String userQuestion =
       "assets/svg/hugeicons_user-question-02.svg";
+  //Assets for setup wallet screen
+
+  static const String securitylock = "assets/svg/security-lock.svg";
+  static const String withdrawal = "assets/svg/withdrawal.svg";
+  static const String arrowdown = "assets/svg/arrow_down.svg";
+  static const String arrowDown = "assets/svg/arrow-down.svg";
+  static const String arrowup = "assets/svg/arrow-up.svg";
+  static const String creditcard = "assets/svg/credit-card.svg";
+  static const String rewardsblack = "assets/svg/rewards-black.svg";
+  static const String bank = "assets/svg/bank.svg";
+  static const String bankCIB = "assets/svg/bank CIB.svg";
+  static const String bankMisr = "assets/svg/bank misr.svg";
+  static const String mastercardLogo = "assets/svg/Mastercard-logo.svg";
+  static const String visaLogo = "assets/svg/Visa-logo.svg";
+  static const String moneyExchange = "assets/svg/money-exchange.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

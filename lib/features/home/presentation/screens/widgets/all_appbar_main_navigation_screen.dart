@@ -1,4 +1,5 @@
 import 'package:divido/features/home/presentation/screens/widgets/home_appbar.dart';
+import 'package:divido/features/wallet/presentation/screens/widgets/wallet_appbar.dart';
 import 'package:flutter/material.dart';
 
 PreferredSizeWidget? buildMainAppBar(int currentIndex) {
@@ -7,8 +8,10 @@ PreferredSizeWidget? buildMainAppBar(int currentIndex) {
       return AppBar(automaticallyImplyLeading: false, title: HomeAppbar());
     case 1:
       return AppBar(
+        backgroundColor: Color(0XFFEBEBEB),
+        elevation: 0,
         automaticallyImplyLeading: false,
-        title: const Text('Wallet'),
+        title: WalletAppbar(),
       );
     case 2:
       return AppBar(

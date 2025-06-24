@@ -24,6 +24,7 @@ class ButtonLeftIcon extends StatelessWidget implements Equatable {
   final double? letterSpacing;
   final BorderSide? side;
   final double textHeight;
+  final double? width;
 
   const ButtonLeftIcon.icon({
     super.key,
@@ -45,13 +46,14 @@ class ButtonLeftIcon extends StatelessWidget implements Equatable {
     this.height,
     this.side,
     this.margin,
+    this.width,
   });
 
   @override
   Widget build(BuildContext context) {
     return BounceIt(
       child: Container(
-        width: double.infinity, // ✅ زر يغطي العرض بالكامل
+        width: width, // ✅ زر يغطي العرض بالكامل
         height: height ?? 57.h,
         margin: margin,
         decoration: BoxDecoration(

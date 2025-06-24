@@ -9,13 +9,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class AppbarProfile extends StatelessWidget {
-  const AppbarProfile({super.key, this.istrue = true, this.text});
+  const AppbarProfile({
+    super.key,
+    this.istrue = true,
+    this.text,
+    this.iswidget = true,
+  });
   final bool istrue;
   final String? text;
+  final bool iswidget;
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -32,7 +38,8 @@ class AppbarProfile extends StatelessWidget {
               AppText(text ?? S().setupProfileTitle, style: font18w700),
             ],
           ),
-          if (istrue) const HelpIcon(),
+          if (iswidget)
+            if (istrue) const HelpIcon(),
           if (!istrue) Icon(Icons.done_all),
         ],
       ),

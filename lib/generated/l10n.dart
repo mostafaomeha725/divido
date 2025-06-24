@@ -1228,6 +1228,439 @@ class S {
       desc: 'زر لتأجيل الإجراء',
     );
   }
+
+  String get myWallet {
+    return Intl.message('محفظتي', name: 'myWallet', desc: 'عنوان صفحة المحفظة');
+  }
+
+  String get totalBalance {
+    return Intl.message(
+      'إجمالي الرصيد',
+      name: 'totalBalance',
+      desc: 'عرض الرصيد الإجمالي في المحفظة',
+    );
+  }
+
+  String get rewardsBalance {
+    return Intl.message(
+      'رصيد المكافآت',
+      name: 'rewardsBalance',
+      desc: 'رصيد المكافآت المتاح',
+    );
+  }
+
+  String get deposit {
+    return Intl.message('إيداع', name: 'deposit', desc: 'زر الإيداع');
+  }
+
+  String get withdraw {
+    return Intl.message('سحب', name: 'withdraw', desc: 'زر السحب');
+  }
+
+  String get protectingFuture {
+    return Intl.message(
+      'نحمي مستقبلك المالي',
+      name: 'protectingFuture',
+      desc: 'عنوان حماية المستقبل المالي',
+    );
+  }
+
+  String get securityInfo {
+    return Intl.message(
+      'نستخدم بروتوكولات أمان متقدمة للحفاظ على أموالك آمنة في جميع الأوقات.',
+      name: 'securityInfo',
+      desc: 'وصف حول الأمان المالي',
+    );
+  }
+
+  String get completed {
+    return Intl.message(
+      'مكتمل',
+      name: 'completed',
+      desc: 'حالة العملية مكتملة',
+    );
+  }
+
+  String get withdrawal {
+    return Intl.message(
+      'سحب',
+      name: 'withdrawal',
+      desc: 'عنوان السحب أو العملية',
+    );
+  }
+
+  String get viewAllTransactions {
+    return Intl.message(
+      'عرض جميع المعاملات',
+      name: 'viewAllTransactions',
+      desc: 'زر لعرض كل المعاملات',
+    );
+  }
+
+  String get myCards {
+    return Intl.message('بطاقاتي', name: 'myCards', desc: 'عنوان قسم البطاقات');
+  }
+
+  String get addCardInfo {
+    return Intl.message(
+      'أضف بطاقة لتفعيل الإيداع الفوري من أي مكان في العالم.',
+      name: 'addCardInfo',
+      desc: 'وصف قسم إضافة بطاقة',
+    );
+  }
+
+  String get addNewCard {
+    return Intl.message(
+      'أضف بطاقة جديدة',
+      name: 'addNewCard',
+      desc: 'زر لإضافة بطاقة جديدة',
+    );
+  }
+
+  String get myBankAccounts {
+    return Intl.message(
+      'حساباتي البنكية',
+      name: 'myBankAccounts',
+      desc: 'عنوان قسم الحسابات البنكية',
+    );
+  }
+
+  String get addBankInfo {
+    return Intl.message(
+      'اربط حساباً بنكياً لتمويل محفظتك أو سحب الأرباح بأمان.',
+      name: 'addBankInfo',
+      desc: 'وصف قسم ربط الحساب البنكي',
+    );
+  }
+
+  String get addNewBankAccount {
+    return Intl.message(
+      'أضف حساباً بنكياً جديداً',
+      name: 'addNewBankAccount',
+      desc: 'زر لإضافة حساب بنكي جديد',
+    );
+  }
+
+  String get yourBalance {
+    return Intl.message('رصيدك', name: 'yourBalance', desc: 'عنوان عرض الرصيد');
+  }
+
+  String get withdrawalAmount {
+    return Intl.message(
+      'مبلغ السحب',
+      name: 'withdrawalAmount',
+      desc: 'حقل إدخال مبلغ السحب',
+    );
+  }
+
+  String get minimumAmount {
+    return Intl.message(
+      'الحد الأدنى 100.00 جنيه',
+      name: 'minimumAmount',
+      desc: 'وصف الحد الأدنى للسحب',
+    );
+  }
+
+  String get chooseCard {
+    return Intl.message(
+      'اختر بطاقة',
+      name: 'chooseCard',
+      desc: 'عنوان اختيار البطاقة',
+    );
+  }
+
+  String get banqueMisr {
+    return Intl.message('بنك مصر', name: 'banqueMisr', desc: 'اسم بنك مصر');
+  }
+
+  String get bankCIB {
+    return Intl.message('بنك CIB', name: 'bankCIB', desc: 'اسم بنك CIB');
+  }
+
+  String get addNewBank {
+    return Intl.message(
+      'أضف بنك جديد',
+      name: 'addNewBank',
+      desc: 'زر لإضافة بنك جديد',
+    );
+  }
+
+  String get latestActivity {
+    return Intl.message(
+      'آخر النشاطات',
+      name: 'latestActivity',
+      desc: 'عنوان يعرض أحدث النشاطات في الحساب',
+    );
+  }
+
+  String get all {
+    return Intl.message(
+      'الكل',
+      name: 'all',
+      desc: 'زر يعرض كل العناصر أو النشاطات',
+    );
+  }
+
+  String get viewAssets {
+    return Intl.message(
+      'اعرض أصولك بعملتك المفضلة',
+      name: 'viewAssets',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get propertyPricesEg {
+    return Intl.message(
+      'جميع أسعار العقارات بالجنيه المصري.',
+      name: 'propertyPricesEg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get propertyPricesNote {
+    return Intl.message(
+      'المبالغ المعروضة بعملات أخرى تقديرية للمرجعية فقط.',
+      name: 'propertyPricesNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get transactionsEg {
+    return Intl.message(
+      'جميع المعاملات تتم بالجنيه المصري',
+      name: 'transactionsEg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get transactionsNote {
+    return Intl.message(
+      'يتم حفظ أموالك وتسويتها بأمان بالجنيه المصري.',
+      name: 'transactionsNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get displayCurrencyNote {
+    return Intl.message(
+      'عرض العملة هو للمرجعية فقط',
+      name: 'displayCurrencyNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get convertedValuesNote {
+    return Intl.message(
+      'القيم المحوّلة بعملتك المفضلة هي تقديرات.',
+      name: 'convertedValuesNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get cardNumber {
+    return Intl.message('رقم البطاقة', name: 'cardNumber', desc: '', args: []);
+  }
+
+  String get cardholderName {
+    return Intl.message(
+      'اسم حامل البطاقة',
+      name: 'cardholderName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get placeholderName {
+    return Intl.message(
+      'الاسم الظاهر',
+      name: 'placeholderName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get cvv {
+    return Intl.message('الرمز CVV', name: 'cvv', desc: '', args: []);
+  }
+
+  String get expirationDate {
+    return Intl.message(
+      'تاريخ الانتهاء',
+      name: 'expirationDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get addCard {
+    return Intl.message('إضافة بطاقة', name: 'addCard', desc: '', args: []);
+  }
+
+  String get country {
+    return Intl.message('الدولة', name: 'country', desc: '', args: []);
+  }
+
+  String get cib {
+    return Intl.message(
+      'البنك التجاري الدولي',
+      name: 'cib',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get accountHolderName {
+    return Intl.message(
+      'اسم صاحب الحساب',
+      name: 'accountHolderName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get enterAccountHolder {
+    return Intl.message(
+      'ادخل الاسم الكامل لصاحب الحساب',
+      name: 'enterAccountHolder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get iban {
+    return Intl.message(
+      'رقم الحساب المصرفي الدولي (IBAN)',
+      name: 'iban',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get enterIban {
+    return Intl.message(
+      'ادخل رقم IBAN الخاص بك',
+      name: 'enterIban',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get saveCard {
+    return Intl.message('حفظ البطاقة', name: 'saveCard', desc: '', args: []);
+  }
+
+  String get paymentMethod {
+    return Intl.message(
+      'طريقة الدفع',
+      name: 'paymentMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get card {
+    return Intl.message('بطاقة', name: 'card', desc: '', args: []);
+  }
+
+  String get bank {
+    return Intl.message('حساب بنكي', name: 'bank', desc: '', args: []);
+  }
+
+  String get applePay {
+    return Intl.message("ابل باي", name: 'applePay', desc: '', args: []);
+  }
+
+  String get addNewApplePay {
+    return Intl.message(
+      'أضف Apple Pay جديد',
+      name: 'addNewApplePay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get fundsAdded {
+    return Intl.message(
+      'تمت إضافة الأموال بنجاح',
+      name: 'fundsAdded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get fundsAddedNote {
+    return Intl.message(
+      'تمت إضافته إلى محفظتك.',
+      name: 'fundsAddedNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get makeAnotherDeposit {
+    return Intl.message(
+      'قم بإيداع آخر',
+      name: 'makeAnotherDeposit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get cardNumber16Digits {
+    return Intl.message(
+      'يجب أن يحتوي رقم البطاقة على 16 رقمًا',
+      name: 'cardNumber16Digits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get cvv3Digits {
+    return Intl.message(
+      'يجب أن يتكون رمز CVV من 3 أرقام',
+      name: 'cvv3Digits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get invalidExpirationDate {
+    return Intl.message(
+      'تاريخ انتهاء غير صالح',
+      name: 'invalidExpirationDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get cardExpired {
+    return Intl.message(
+      'انتهت صلاحية البطاقة',
+      name: 'cardExpired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get selectCountry {
+    return Intl.message(
+      'اختر الدولة',
+      name: 'selectCountry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get viewWallet {
+    return Intl.message('عرض المحفظة', name: 'viewWallet', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -36,6 +36,11 @@ class Routes {
   static const notificationsScreen = '/notifications';
   static const completeaccountnotificationsScreen =
       '/complete-account-notifications';
+  static const withdrawScreen = '/withdraw-screen';
+  static const depositScreen = '/deposit-screen';
+  static const addNewCardScreen = '/New-Card-screen';
+  static const addNewBankScreen = '/New-Bank-screen';
+  static const currencyScreen = '/Currency-screen';
 
   static const singleDepartmentScreen = '/sub_departments';
   static const subDepartmentsAdsScreen = '/sub_departments_ads';
