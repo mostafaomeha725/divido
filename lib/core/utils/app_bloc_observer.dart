@@ -43,7 +43,8 @@ class AppBlocObserver extends BlocObserver {
     log('Current Alive Cubits (onClose) : ${_aliveBlocs.arrangedString}');
     log('Current Alive Cubits Numbers (onClose) : ${_aliveBlocs.length}');
     safePrint(
-        'APP CUBIT onClose isClosed => ${bloc.toString()} ${bloc.isClosed.toString()}');
+      'APP CUBIT onClose isClosed => ${bloc.toString()} ${bloc.isClosed.toString()}',
+    );
     super.onClose(bloc);
   }
 }

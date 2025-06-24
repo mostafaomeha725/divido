@@ -72,8 +72,9 @@ void showUpdateAvailableDialog({
 }
 
 void openAppStore() async {
-  final String url =
-      Platform.isIOS ? AppStrings.appStoreUrl : AppStrings.googlePlayUrl;
+  final String url = Platform.isIOS
+      ? AppStrings.appStoreUrl
+      : AppStrings.googlePlayUrl;
 
   if (await canLaunchUrl(Uri.parse(url))) {
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);

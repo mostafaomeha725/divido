@@ -61,10 +61,9 @@ class SsevurityVailoationScreenState extends State<SecurityViolationScreen> {
               sl<PreferencesStorage>().isArabic() ? 'En' : 'ع',
               style: font16w600.copyWith(color: Colors.black),
             ),
-            onPressed:
-                () => changeLanguage(
-                  language: sl<PreferencesStorage>().isArabic() ? 'en' : 'ar',
-                ),
+            onPressed: () => changeLanguage(
+              language: sl<PreferencesStorage>().isArabic() ? 'en' : 'ar',
+            ),
           ),
         ],
       ),

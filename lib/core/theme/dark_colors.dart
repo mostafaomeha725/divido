@@ -15,6 +15,4 @@ class AppDarkColors {
   static const Color formfiledErrorColor = Color(0xFFFB4E4E);
 
   static const Color buttonColor = Color(0xFF4A39D9);
-
-
 }

@@ -12,8 +12,8 @@ class AuthorizationInterceptor extends Interceptor {
   ) async {
     if (options.headers['Accept-Language'] !=
         sl<PreferencesStorage>().getCurrentLanguage()) {
-      options.headers['Accept-Language'] =
-          sl<PreferencesStorage>().getCurrentLanguage();
+      options.headers['Accept-Language'] = sl<PreferencesStorage>()
+          .getCurrentLanguage();
     }
 
     final token = await sl<SecureStorage>().read(SecureStorageKeys.userToken);

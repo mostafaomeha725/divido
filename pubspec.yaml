@@ -46,7 +46,7 @@ dependencies:
   #------------------------------- Responsive Design-----------------------------------------------
   flutter_screenutil: ^5.9.3
   #------------------------------- UI_Packages -----------------------------------------------
-#  smooth_page_indicator: ^1.2.1
+  smooth_page_indicator: ^1.2.1
 #  carousel_slider: ^5.1.1
   flutter_spinkit: ^5.2.1
   pin_code_fields: ^8.0.1
@@ -98,10 +98,12 @@ dependencies:
   #---------------------Testing---------------------
   mockito: ^5.4.6
   bloc_test: ^10.0.0
+  country_picker: ^2.0.27
 
 
 
 dev_dependencies:
+  intl_utils: ^2.8.2
   flutter_test:
     sdk: flutter
   flutter_driver:
@@ -143,3 +145,5 @@ flutter:
 
 flutter_intl:
   enabled: true
+  arb_dir: lib/generated
+  output_dir: lib/generated

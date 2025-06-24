@@ -1,0 +1,64 @@
+import 'package:divido/core/theme/styles.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class StepIndicator extends StatelessWidget {
+  final String label;
+  final IconData? icon;
+  final double progress;
+
+  const StepIndicator({
+    super.key,
+    required this.label,
+    required this.icon,
+    this.progress = 0.0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: 10.h,
+          child: Stack(
+            children: [
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  // ignore: deprecated_member_use
+                  color: Colors.grey.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(22.r),
+                ),
+              ),
+              FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: progress.clamp(0.0, 1.0),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Color(0xffFF7000),
+                    borderRadius: BorderRadius.circular(22.r),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        8.h.verticalSpace,
+        Row(
+          children: [
+            Icon(icon, size: 18.w),
+            8.w.horizontalSpace,
+            Flexible(
+              child: Text(
+                label,
+                style: font14w400.copyWith(fontSize: 14.spMin),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

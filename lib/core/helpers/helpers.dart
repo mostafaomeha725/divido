@@ -38,7 +38,6 @@ class Helpers {
     final ImagePicker picker = ImagePicker();
     File? image;
 
-
     await showCupertinoModalPopup(
       context: navigatorKey!.currentContext!,
       builder: (BuildContext context) {
@@ -109,7 +108,6 @@ class Helpers {
 
     return validFiles;
   }
-
 
   static void shareApp(String url) {
     CustomLoading.showLoader();
