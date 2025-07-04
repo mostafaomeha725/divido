@@ -1,0 +1,15 @@
+import 'package:divido/features/setup_profile/presentation/screen/widgets/appbar_profile.dart';
+import 'package:divido/features/setup_profile/presentation/screen/widgets/personal_information_verification_method_body.dart';
+import 'package:flutter/material.dart';
+
+class PersonalInformationVerificationMethod extends StatelessWidget {
+  const PersonalInformationVerificationMethod({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(automaticallyImplyLeading: false, title: AppbarProfile()),
+      body: const SafeArea(child: PersonalInformationVerificationMethodBody()),
+    );
+  }
+}

@@ -1,3 +1,6 @@
+import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
+import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
+
 class Routes {
   static const splashScreen = '/splash';
   static const onboardingScreen = '/onboarding-Screen';
@@ -14,6 +17,21 @@ class Routes {
 
   static const forgetPassowrdScreen = '/forget_password';
   static const resetPasswordScreen = '/reset-password';
+  static const personalInformationScreen = '/personal-information';
+  static const personalInformationInfoScreen = '/personal-information-info';
+  static const personalInformationVerificationMethod =
+      '/personal-information-verification-method';
+  static const personalInformationVerificationFace =
+      '/personal-information-verification-face';
+  static const personalInformationVerificationFrontId =
+      '/personal-information-verification-frontid';
+  static const personalInformationVerificationBackId =
+      '/personal-information-verification-backid';
+
+  static const agreementScreen = '/agreement-Screen';
+  static const personalInformationVerificationPasspordScreen =
+      '/personal-Info-Verification-Passpord';
+  static const chatWithSupportScreen = '/chat-support-Screen';
 
   static const notificationsScreen = '/notifications';
 
