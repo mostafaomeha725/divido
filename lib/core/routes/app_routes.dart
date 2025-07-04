@@ -3,6 +3,9 @@ import 'package:divido/features/auth/presentation/screen/forget_password_screen.
 import 'package:divido/features/auth/presentation/screen/login_screen.dart';
 import 'package:divido/features/auth/presentation/screen/otp_screen.dart';
 import 'package:divido/features/auth/presentation/screen/register_screen.dart';
+
+import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
+import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
 import 'package:divido/features/auth/presentation/screen/reset_otp_screen.dart';
 import 'package:divido/features/auth/presentation/screen/reset_password_screen.dart';
 
