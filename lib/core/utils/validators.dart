@@ -79,9 +79,9 @@ class Validators {
 }
 
 class PasswordConditions {
-  static String minLength = S().atLeast8Characters;
-  static String upperCase = S().atLeastOneUpperCase;
-  static String lowerCase = S().atLeastOneLowerCase;
+  static String minLength = S().atLeast8Chars;
+  static String upperCase = S().atLeastUpper;
+  static String lowerCase = S().atLeastLower;
   static String numberOrSymbol = S().atLeastNumberOrSymbol;
 
   static List<String> getAllConditions() => [

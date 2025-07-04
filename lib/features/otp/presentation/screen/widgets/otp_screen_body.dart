@@ -52,7 +52,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
           AppText(S.of(context).codeVerification, style: font24w700),
           SizedBox(height: 8.h),
           AppText(
-            S().weSentCodeTo,
+            S().codeSentTo,
             style: font18w500,
             overflow: TextOverflow.visible,
           ),
@@ -81,7 +81,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               AppText(
-                S().youCanResendIn,
+                S().resendAfter,
                 style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
                 alignment: AlignmentDirectional.center,
               ),

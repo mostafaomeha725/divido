@@ -132,5 +132,9 @@
   "turnOnNotifications": "Turn on notifications",
   "turnOnNotificationsDescription": "Turn on notifications for real-time investment updates.",
   "notNow": "Not Now",
+  "notCropped": "غير مقصوصة",
+  "notBlurry": "غير ضبابية",
+  "noReflections": "بدون انعكاسات",
+  "alreadyHaveAccount": "Already have an account?",
   "properties": "Properties"
 }
