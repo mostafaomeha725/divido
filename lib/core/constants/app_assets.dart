@@ -22,6 +22,11 @@ class Assets {
   static const String passport = "assets/svg/passport.svg";
   static const String idCard = "assets/svg/id_card.svg";
   //   static const String arrowRight = "assets/svg/arrow_right.svg";
+
+  //Assets for setup profile screen
+  static const String chevronLeft = "assets/svg/Chevron Left.svg";
+
+  static const String arrowRight = "assets/svg/arrow_right.svg";
   static const String girl = "assets/svg/girl.svg";
   static const String notcropped = "assets/svg/not cropped.svg";
   static const String notblurry = "assets/svg/Not blurry.svg";

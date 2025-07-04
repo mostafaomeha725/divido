@@ -1,8 +1,10 @@
+import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class HelpIcon extends StatelessWidget {
   const HelpIcon({super.key});
@@ -10,7 +12,9 @@ class HelpIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextButton.icon(
-      onPressed: () {},
+      onPressed: () {
+        GoRouter.of(context).push(Routes.chatWithSupportScreen);
+      },
       icon: Icon(
         Icons.contact_support_outlined,
         color: const Color(0xFFFF7000),
