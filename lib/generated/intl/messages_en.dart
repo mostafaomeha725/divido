@@ -1,4 +1,3 @@
-// imports...
 
 import 'package:intl/message_lookup_by_library.dart';
 
@@ -244,3 +243,4 @@ class MessageLookup extends MessageLookupByLibrary {
     "chatWithUs": MessageLookupByLibrary.simpleMessage("Chat With Us"),
   };
 }
+
