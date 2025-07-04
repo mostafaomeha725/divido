@@ -53,6 +53,7 @@
   "didntReceiveCode": "Didn't receive Code?",
   "resendAfter": "You can resend code in",
     "verify": "Verify",
+  "oneNumberOrSymbol": "1 number or symbol"
     "setupProfileTitle": "Setup Your Profile",
     "regulationMessage": "Regulations require us to verify your information",
      "info": "Info",

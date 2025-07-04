@@ -14,8 +14,10 @@ class Assets {
   static const String onboardingFour = "assets/svg/onboardingfour.svg";
   static const String onboardingFive = "assets/svg/onboardingfive.svg";
   // Assets for Login Screen
+  static const String egypt = "assets/images/egypt.png";
   static const String google = "assets/svg/google.svg";
   static const String facebook = "assets/svg/facebook.svg";
+;
   //Assets for setup profile screen
   static const String chevronLeft = "assets/svg/Chevron Left.svg";
   static const String secure = "assets/svg/secure.svg";

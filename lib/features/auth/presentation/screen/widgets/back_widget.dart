@@ -13,6 +13,8 @@ class BackWidget extends StatelessWidget {
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Icon(Icons.chevron_left, size: 28.sp),
+
         child: Icon(Icons.chevron_left, size: 30.sp),
       ),
     );
