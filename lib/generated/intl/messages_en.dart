@@ -1,4 +1,3 @@
-// imports...
 
 import 'package:intl/message_lookup_by_library.dart';
 
@@ -280,3 +279,4 @@ class MessageLookup extends MessageLookupByLibrary {
     "notNow": MessageLookupByLibrary.simpleMessage("Not Now"),
   };
 }
+

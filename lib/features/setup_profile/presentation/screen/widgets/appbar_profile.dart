@@ -26,7 +26,7 @@ class AppbarProfile extends StatelessWidget {
                 onTap: () {
                   GoRouter.of(context).pop();
                 },
-                child: AppSVG(assetName: Assets.back),
+                child: AppSVG(assetName: Assets.chevronLeft),
               ),
               SizedBox(width: 12.w),
               AppText(text ?? S().setupProfileTitle, style: font18w700),

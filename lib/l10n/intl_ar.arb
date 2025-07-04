@@ -53,6 +53,7 @@
   "didntReceiveCode": "لم يصلك الرمز؟",
   "resendAfter": "يمكنك إعادة إرسال الرمز خلال",
     "verify": "تحقق",
+  "oneNumberOrSymbol": "رقم أو رمز واحد على الأقل"
      "setupProfileTitle": "إعداد ملفك الشخصي",
     "regulationMessage": "تتطلب اللوائح التحقق من معلوماتك",
     "info": "معلومات",
