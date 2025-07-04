@@ -19,6 +19,12 @@ import 'package:divido/features/setup_profile/presentation/screen/personal_infor
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_passport_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_face.dart';
+import 'package:divido/features/single_property/presentation/screens/financial_breakdown_screen.dart';
+import 'package:divido/features/single_property/presentation/screens/property_screen.dart';
+import 'package:divido/features/single_property/presentation/screens/widgets/full_image_viewer_overlay.dart';
+import 'package:divido/features/single_property/presentation/screens/widgets/image_property_galary.dart';
+import 'package:divido/features/single_property/presentation/screens/widgets/property_screen_body.dart';
+import 'package:divido/features/single_property/presentation/screens/widgets/similar_properties_section.dart';
 import 'package:divido/features/splash/presentation/screen/on_boarding_screen.dart';
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/add_new_bank_screen.dart';
@@ -208,6 +214,42 @@ final routes = GoRouter(
       path: Routes.currencyScreen,
       builder: (context, state) {
         return CurrencyScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.propertyScreen,
+      builder: (context, state) {
+        return PropertyScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.fullImageViewerScreen,
+      pageBuilder: (context, state) {
+        final imagePath = state.extra as String;
+
+        return CustomTransitionPage(
+          opaque: false,
+          barrierColor: Colors.black.withOpacity(0.5),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+          child: FullImageViewerOverlay(
+            images: ImagePropertyGalary.singleProperty,
+            initialImage: imagePath,
+          ),
+        );
+      },
+    ),
+    GoRoute(
+      path: Routes.financialBreakdownScreen,
+      builder: (context, state) {
+        return FinancialBreakdownScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.virtualTourScreen,
+      builder: (context, state) {
+        return VirtualTourScreen();
       },
     ),
 

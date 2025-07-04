@@ -85,6 +85,46 @@ class Assets {
   static const String mastercardLogo = "assets/svg/Mastercard-logo.svg";
   static const String visaLogo = "assets/svg/Visa-logo.svg";
   static const String moneyExchange = "assets/svg/money-exchange.svg";
+  //Assets for property screen
+  static const String singleProperty = "assets/svg/singleProperty.png";
+  static const String propertyimage = "assets/svg/propertImage.jpg";
+  static const String propertyimage2 = "assets/svg/propertyimage2.jpg";
+  static const String certificate = "assets/svg/certificate.svg";
+  static const String department = "assets/svg/department.svg";
+  static const String locationCheck = "assets/svg/location-check.svg";
+  static const String chess = "assets/svg/chess.svg";
+  static const String plant = "assets/svg/plant.svg";
+  static const String stars = "assets/svg/stars.svg";
+  static const String earthSolid = "assets/svg/earth-solid.svg";
+  static const String keyRound = "assets/svg/key-round.svg";
+  static const String homeCheck = "assets/svg/home-check.svg";
+  static const String safety = "assets/svg/safety.svg";
+  static const String calendar = "assets/svg/calendar.svg";
+  static const String twotone = "assets/svg/twotone.svg";
+  static const String store = "assets/svg/store.svg";
+  static const String developerCard = "assets/svg/developer_card.svg";
+  static const String map = "assets/svg/map.svg";
+  static const String documents = "assets/svg/documents.svg";
+  static const String imageProfile = "assets/svg/imageprofile.svg";
+  static const String pdf = "assets/svg/pdf.svg";
+  static const String xls = "assets/svg/xls.svg";
+  static const String message = "assets/svg/message.svg";
+  static const String threeD = "assets/svg/three-d-view.svg";
+  static const String balance = "assets/svg/balance.svg";
+  static const String hammer = "assets/svg/hammer.svg";
+  static const String airdrop = "assets/svg/airdrop.png";
+  static const String readingList = "assets/svg/readingList.svg";
+  static const String copy = "assets/svg/copy.svg";
+  static const String bookmark = "assets/svg/bookmark.svg";
+  static const String noteshare = "assets/svg/noteshare.png";
+  static const String messageshareicon = "assets/svg/messageshareicon.png";
+  static const String messageShare = "assets/svg/messageShare.png";
+  static const String earnMoney = "assets/svg/earnMoney.svg";
+  static const String investmentGrow = "assets/svg/investment grow.svg";
+  static const String chart = "assets/svg/chart.svg";
+
+  static const String mail = "assets/svg/mail.png";
+  static const String dividoShare = "assets/svg/DividoShare.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

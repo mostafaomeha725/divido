@@ -1,0 +1,27 @@
+import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/app_svg.dart';
+import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/single_property/presentation/screens/widgets/financial_breakdown_screen_body.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class FinancialBreakdownScreen extends StatelessWidget {
+  const FinancialBreakdownScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Row(
+          children: [
+            AppSVG(assetName: Assets.coines, color: Colors.black),
+            SizedBox(width: 6.w),
+            AppText('Financial Breakdown', style: font18w700),
+          ],
+        ),
+      ),
+      body: FinancialBreakdownScreenBody(),
+    );
+  }
+}

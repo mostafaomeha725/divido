@@ -1661,6 +1661,525 @@ class S {
   String get viewWallet {
     return Intl.message('عرض المحفظة', name: 'viewWallet', desc: '', args: []);
   }
+
+  String get purchasePrice {
+    return Intl.message(
+      'سعر الشراء',
+      name: 'purchasePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get perSqft {
+    return Intl.message('/قدم²', name: 'perSqft', desc: '', args: []);
+  }
+
+  String get peopleInvested {
+    return Intl.message(
+      'استثمر 53 شخصًا خلال اليوم الماضي!',
+      name: 'peopleInvested',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get howItWorks {
+    return Intl.message('كيف تعمل', name: 'howItWorks', desc: '', args: []);
+  }
+
+  String get investShare {
+    return Intl.message(
+      'استثمر في حصة من هذا العقار',
+      name: 'investShare',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get viewDocuments {
+    return Intl.message(
+      'عرض مستندات الملكية',
+      name: 'viewDocuments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get monthlyIncome {
+    return Intl.message(
+      'احصل على دخل إيجار شهري',
+      name: 'monthlyIncome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get managedForYou {
+    return Intl.message(
+      'نحن ندير كل شيء من أجلك',
+      name: 'managedForYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get investmentGrowth {
+    return Intl.message(
+      'شاهد استثمارك ينمو',
+      name: 'investmentGrowth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get valueAppreciation {
+    return Intl.message(
+      'استفد من ارتفاع قيمة العقار',
+      name: 'valueAppreciation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get investmentStrategy {
+    return Intl.message(
+      'استراتيجية الاستثمار',
+      name: 'investmentStrategy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get capitalGrowth {
+    return Intl.message(
+      'نمو رأس المال',
+      name: 'capitalGrowth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get capitalGrowthDesc {
+    return Intl.message(
+      'إمكانات عالية للنمو بسبب اتجاهات السوق والبنية التحتية المستقبلية أو المواقع المميزة.',
+      name: 'capitalGrowthDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get highOccupancy {
+    return Intl.message(
+      'نسبة إشغال مرتفعة',
+      name: 'highOccupancy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get occupancyDesc {
+    return Intl.message(
+      'نسبة الإشغال المعتادة في هذا المبنى تتجاوز 95٪.',
+      name: 'occupancyDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get highEndAmenities {
+    return Intl.message(
+      'وسائل راحة فاخرة',
+      name: 'highEndAmenities',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get amenitiesDesc {
+    return Intl.message(
+      'تجذب وسائل الراحة المميزة المستأجرين لفترات طويلة وتزيد من عوائد الإيجار.',
+      name: 'amenitiesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get learnInvestmentStrategy {
+    return Intl.message(
+      'تعرف على المزيد حول استراتيجية الاستثمار',
+      name: 'learnInvestmentStrategy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get investmentCalculator {
+    return Intl.message(
+      'حاسبة الاستثمار',
+      name: 'investmentCalculator',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get projectedValue {
+    return Intl.message(
+      'القيمة المتوقعة خلال 5 سنوات',
+      name: 'projectedValue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get annualIncome {
+    return Intl.message(
+      'الدخل السنوي',
+      name: 'annualIncome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get mostPopular {
+    return Intl.message(
+      'الأكثر شيوعًا',
+      name: 'mostPopular',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get whyInvestInEgypt {
+    return Intl.message(
+      'لماذا تستثمر في مصر؟',
+      name: 'whyInvestInEgypt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get egyptOutperforming {
+    return Intl.message(
+      'قطاع العقارات في مصر يتفوق على الاتجاهات العالمية',
+      name: 'egyptOutperforming',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get globalAverage {
+    return Intl.message(
+      'المتوسط العالمي',
+      name: 'globalAverage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get egyptAverage {
+    return Intl.message('متوسط مصر', name: 'egyptAverage', desc: '', args: []);
+  }
+
+  String get viewGlobalBreakdown {
+    return Intl.message(
+      'عرض التفاصيل العالمية',
+      name: 'viewGlobalBreakdown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get leasingStrategy {
+    return Intl.message(
+      'استراتيجية التأجير',
+      name: 'leasingStrategy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get leasingStrategyDesc {
+    return Intl.message(
+      'تركز هذه الاستراتيجية على تحقيق دخل إيجاري ثابت من خلال عقود إيجار طويلة الأجل مع المستأجرين.',
+      name: 'leasingStrategyDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get propertyManager {
+    return Intl.message(
+      'سيتم تعيين مدير للعقار',
+      name: 'propertyManager',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get propertyStatus {
+    return Intl.message(
+      'حالة العقار',
+      name: 'propertyStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get readyForRent {
+    return Intl.message(
+      'جاهز للإيجار',
+      name: 'readyForRent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get currentlyVacant {
+    return Intl.message(
+      'هذا العقار شاغر حاليًا.',
+      name: 'currentlyVacant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get expectedGrossRent {
+    return Intl.message(
+      'الإيجار السنوي الإجمالي المتوقع',
+      name: 'expectedGrossRent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get rentPaid {
+    return Intl.message(
+      'دفعت DIVIDO أكثر من 33 مليونًا في الإيجارات',
+      name: 'rentPaid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get rentGuarantee {
+    return Intl.message(
+      'ضمان إيجار من DIVIDO',
+      name: 'rentGuarantee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get firstRentPayout {
+    return Intl.message(
+      'أول دفعة إيجار: مضمونة بحلول 31 يوليو 2025',
+      name: 'firstRentPayout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get firstRentEstimate {
+    return Intl.message(
+      'نتوقع أول دفعة إيجار بحلول 30 يونيو 2025، مع ضمان السداد في موعد أقصاه 31 يوليو 2025.',
+      name: 'firstRentEstimate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get financialBreakdown {
+    return Intl.message(
+      'التفاصيل المالية',
+      name: 'financialBreakdown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get acquisitionPrice {
+    return Intl.message(
+      'سعر الشراء',
+      name: 'acquisitionPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get showBreakdown {
+    return Intl.message(
+      'عرض التفاصيل',
+      name: 'showBreakdown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get annualRentalIncome {
+    return Intl.message(
+      'الدخل السنوي من الإيجار',
+      name: 'annualRentalIncome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get fundingTimeline {
+    return Intl.message(
+      'الجدول الزمني للتمويل',
+      name: 'fundingTimeline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get fundingDeadline {
+    return Intl.message(
+      'الموعد النهائي للتمويل',
+      name: 'fundingDeadline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get conservativeEstimate {
+    return Intl.message(
+      'هذا تقدير تحفظي لتاريخ إغلاق تمويل العقار.',
+      name: 'conservativeEstimate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get shareCertificates {
+    return Intl.message(
+      'شهادات الملكية المصدرة',
+      name: 'shareCertificates',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get certificatesIssuedTime {
+    return Intl.message(
+      'سيتم إصدار شهادات حصتك في العقار بعد أسبوعين من تمويل العقار.',
+      name: 'certificatesIssuedTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get exitOptions {
+    return Intl.message(
+      'خيارات الخروج',
+      name: 'exitOptions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get exitWindow {
+    return Intl.message('نافذة الخروج', name: 'exitWindow', desc: '', args: []);
+  }
+
+  String get exitWindowDesc {
+    return Intl.message(
+      'قم ببيع حصصك بعد عام واحد من خلال برنامج الخروج نصف السنوي.',
+      name: 'exitWindowDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get fullPropertySale {
+    return Intl.message(
+      'بيع العقار بالكامل',
+      name: 'fullPropertySale',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get fullSaleDesc {
+    return Intl.message(
+      'ستتلقى دفعتك بعد بيع العقار.',
+      name: 'fullSaleDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get developer {
+    return Intl.message(
+      'المطور العقاري',
+      name: 'developer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get developerDesc {
+    return Intl.message(
+      'يركز على إنشاء مشاريع سكنية حديثة وعالية الجودة في مناطق دبي الناشئة، مع التركيز على التميز في التصميم.',
+      name: 'developerDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get documents {
+    return Intl.message('الوثائق (4)', name: 'documents', desc: '', args: []);
+  }
+
+  String get haveQuestions {
+    return Intl.message(
+      'هل لديك أي أسئلة؟',
+      name: 'haveQuestions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get speakExpert {
+    return Intl.message(
+      'تحدث إلى خبير عقاري',
+      name: 'speakExpert',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get contactUs {
+    return Intl.message('اتصل بنا', name: 'contactUs', desc: '', args: []);
+  }
+
+  String get similarProperties {
+    return Intl.message(
+      'عقارات مشابهة',
+      name: 'similarProperties',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get startInvesting {
+    return Intl.message(
+      'ابدأ الاستثمار',
+      name: 'startInvesting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get virtualTour {
+    return Intl.message(
+      'جولة افتراضية',
+      name: 'virtualTour',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

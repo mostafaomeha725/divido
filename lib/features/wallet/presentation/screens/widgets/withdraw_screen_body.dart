@@ -63,7 +63,9 @@ class WithdrawScreenBody extends StatelessWidget {
             SizedBox(height: 84.h),
             AppButton(
               text: S().confirm,
-              onPressed: () {},
+              onPressed: () {
+                GoRouter.of(context).push(Routes.currencyScreen);
+              },
               color: const Color(0xffFF7000),
             ),
             SizedBox(height: 16.h),

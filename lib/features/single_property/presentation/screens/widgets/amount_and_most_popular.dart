@@ -1,0 +1,106 @@
+import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/app_svg.dart';
+import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/single_property/presentation/screens/widgets/price_card_most_popular.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class AmountAndMostPopular extends StatefulWidget {
+  const AmountAndMostPopular({super.key});
+
+  @override
+  State<AmountAndMostPopular> createState() => _AmountAndMostPopularState();
+}
+
+class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
+  int selectedAmount = 25000;
+  final int step = 1000;
+  final List<int> presetAmounts = [25000, 50000, 100000, 150000];
+
+  void increaseAmount() {
+    setState(() {
+      selectedAmount += step;
+    });
+  }
+
+  void decreaseAmount() {
+    setState(() {
+      if (selectedAmount > step) {
+        selectedAmount -= step;
+      }
+    });
+  }
+
+  Widget _buildCounterButton(IconData icon) {
+    return Container(
+      padding: const EdgeInsets.all(6),
+      decoration: const BoxDecoration(
+        color: Colors.black,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, color: Colors.white, size: 24),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: const Color(0xfff7f7f7),
+            border: Border.all(color: const Color(0xffDCDCDC)),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  GestureDetector(
+                    onTap: decreaseAmount,
+                    child: _buildCounterButton(Icons.remove),
+                  ),
+                  SizedBox(width: 24.w),
+                  AppText(
+                    "EGP",
+                    style: font18w500.copyWith(color: const Color(0xff8A8A8A)),
+                  ),
+                ],
+              ),
+              AppText(selectedAmount.toString(), style: font26w700),
+              GestureDetector(
+                onTap: increaseAmount,
+                child: _buildCounterButton(Icons.add),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: 16.h),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AppSVG(assetName: Assets.electric),
+            SizedBox(width: 12.w),
+            AppText(
+              'Most Popular',
+              style: font16w700.copyWith(color: const Color(0xffFF7000)),
+            ),
+          ],
+        ),
+        SizedBox(height: 12.h),
+        PriceCardMostPopular(
+          amounts: presetAmounts,
+          selectedAmount: selectedAmount,
+          onSelect: (int? value) {
+            setState(() {
+              selectedAmount = value ?? 0;
+            });
+          },
+        ),
+      ],
+    );
+  }
+}

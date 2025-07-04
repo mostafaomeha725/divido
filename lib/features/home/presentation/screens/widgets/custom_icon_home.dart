@@ -12,35 +12,55 @@ class CustomHomeIcon extends StatelessWidget {
     this.backgroundColor,
     this.borderColor,
     this.style,
+    this.isIcon = true,
+    required this.text2,
   });
   final String assetName;
   final String text;
+  final String text2;
   final Color? backgroundColor;
   final Color? borderColor;
   final TextStyle? style;
+  final bool isIcon;
 
   @override
   Widget build(BuildContext context) {
-    return TextButton.icon(
-      onPressed: () {},
-      icon: AppSVG(assetName: assetName),
-      label: AppText(
-        text,
-        style:
-            style ?? font14w400.copyWith(color: Colors.black, fontSize: 14.sp),
-      ),
-      style: TextButton.styleFrom(
-        backgroundColor: backgroundColor ?? const Color(0xffc1d5ef),
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(100.r),
-          side: BorderSide(
-            color: borderColor ?? const Color(0xff0A578E),
-            width: 1.w,
-          ),
+    return SizedBox(
+      height: 24,
+      child: TextButton.icon(
+        onPressed: () {},
+        icon: isIcon ? AppSVG(assetName: assetName) : SizedBox(),
+        label: Row(
+          children: [
+            AppText(
+              alignment: AlignmentDirectional.center,
+              text,
+              style:
+                  style ??
+                  font14w700.copyWith(color: Colors.black, fontSize: 14.sp),
+            ),
+            AppText(
+              alignment: AlignmentDirectional.center,
+              text2,
+              style:
+                  style ??
+                  font14w400.copyWith(color: Colors.black, fontSize: 14.sp),
+            ),
+          ],
         ),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        minimumSize: Size(0.w, 0.h),
+        style: TextButton.styleFrom(
+          backgroundColor: backgroundColor ?? const Color(0xffc1d5ef),
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(100.r),
+            side: BorderSide(
+              color: borderColor ?? const Color(0xff0A578E),
+              width: 1.w,
+            ),
+          ),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          minimumSize: Size(0.w, 0.h),
+        ),
       ),
     );
   }

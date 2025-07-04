@@ -410,5 +410,147 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "cardExpired": MessageLookupByLibrary.simpleMessage("Card has expired"),
     "selectCountry": MessageLookupByLibrary.simpleMessage("Select Country"),
+
+    "purchasePrice": MessageLookupByLibrary.simpleMessage("Purchase Price"),
+    "perSqft": MessageLookupByLibrary.simpleMessage("/sqft"),
+    "peopleInvested": MessageLookupByLibrary.simpleMessage(
+      "53 people have invested in the last day!",
+    ),
+    "howItWorks": MessageLookupByLibrary.simpleMessage("How it works"),
+    "investShare": MessageLookupByLibrary.simpleMessage(
+      "Invest in a share of this property",
+    ),
+    "viewDocuments": MessageLookupByLibrary.simpleMessage(
+      "View ownership documents",
+    ),
+    "monthlyIncome": MessageLookupByLibrary.simpleMessage(
+      "Earn monthly rental income",
+    ),
+    "managedForYou": MessageLookupByLibrary.simpleMessage(
+      "We manage everything for you",
+    ),
+    "investmentGrowth": MessageLookupByLibrary.simpleMessage(
+      "Watch your investment grow",
+    ),
+    "valueAppreciation": MessageLookupByLibrary.simpleMessage(
+      "Gain from value appreciation",
+    ),
+    "investmentStrategy": MessageLookupByLibrary.simpleMessage(
+      "Investment Strategy",
+    ),
+    "capitalGrowth": MessageLookupByLibrary.simpleMessage("Capital Growth"),
+    "capitalGrowthDesc": MessageLookupByLibrary.simpleMessage(
+      "High appreciation potential due to market trends, upcoming infrastructure, or prime locations.",
+    ),
+    "highOccupancy": MessageLookupByLibrary.simpleMessage(
+      "High rental occupancy",
+    ),
+    "occupancyDesc": MessageLookupByLibrary.simpleMessage(
+      "Typical occupancy in this building is over 95%.",
+    ),
+    "highEndAmenities": MessageLookupByLibrary.simpleMessage(
+      "High-End Amenities",
+    ),
+    "amenitiesDesc": MessageLookupByLibrary.simpleMessage(
+      "Premium amenities attract long-term tenants and higher rent yields.",
+    ),
+    "learnInvestmentStrategy": MessageLookupByLibrary.simpleMessage(
+      "Learn more about investment strategy",
+    ),
+    "investmentCalculator": MessageLookupByLibrary.simpleMessage(
+      "Investment Calculator",
+    ),
+    "projectedValue": MessageLookupByLibrary.simpleMessage(
+      "Projected Value in 5 Years",
+    ),
+    "annualIncome": MessageLookupByLibrary.simpleMessage("Annual Income"),
+    "mostPopular": MessageLookupByLibrary.simpleMessage("Most Popular"),
+    "whyInvestInEgypt": MessageLookupByLibrary.simpleMessage(
+      "Why Invest in Egypt?",
+    ),
+    "egyptOutperforming": MessageLookupByLibrary.simpleMessage(
+      "Egypt’s real-estate sector is outperforming global trends",
+    ),
+    "globalAverage": MessageLookupByLibrary.simpleMessage("Global Average"),
+    "egyptAverage": MessageLookupByLibrary.simpleMessage("Egypt Average"),
+    "viewGlobalBreakdown": MessageLookupByLibrary.simpleMessage(
+      "View global breakdown",
+    ),
+    "leasingStrategy": MessageLookupByLibrary.simpleMessage("Leasing Strategy"),
+    "leasingStrategyDesc": MessageLookupByLibrary.simpleMessage(
+      "This strategy focuses on generating stable rental income through long-term leases with tenants.",
+    ),
+    "propertyManager": MessageLookupByLibrary.simpleMessage(
+      "Property manager to be assigned",
+    ),
+    "propertyStatus": MessageLookupByLibrary.simpleMessage("Property Status"),
+    "readyForRent": MessageLookupByLibrary.simpleMessage("Ready for rent"),
+    "currentlyVacant": MessageLookupByLibrary.simpleMessage(
+      "This property is currently vacant.",
+    ),
+    "expectedGrossRent": MessageLookupByLibrary.simpleMessage(
+      "Expected gross annual rent",
+    ),
+    "rentPaid": MessageLookupByLibrary.simpleMessage(
+      "DIVIDO has paid 33M+ in rent",
+    ),
+    "rentGuarantee": MessageLookupByLibrary.simpleMessage(
+      "DIVIDO Rent Guarantee",
+    ),
+    "firstRentPayout": MessageLookupByLibrary.simpleMessage(
+      "First Rent Payout: Guaranteed by July 31, 2025",
+    ),
+    "firstRentEstimate": MessageLookupByLibrary.simpleMessage(
+      "We expect the first rent payment by June 30, 2025, with a guaranteed payout no later than July 31, 2025.",
+    ),
+    "financialBreakdown": MessageLookupByLibrary.simpleMessage(
+      "Financial Breakdown",
+    ),
+    "acquisitionPrice": MessageLookupByLibrary.simpleMessage(
+      "Acquisition Price",
+    ),
+    "showBreakdown": MessageLookupByLibrary.simpleMessage("Show breakdown"),
+    "annualRentalIncome": MessageLookupByLibrary.simpleMessage(
+      "Annual Rental Income",
+    ),
+    "fundingTimeline": MessageLookupByLibrary.simpleMessage("Funding Timeline"),
+    "fundingDeadline": MessageLookupByLibrary.simpleMessage("Funding Deadline"),
+    "conservativeEstimate": MessageLookupByLibrary.simpleMessage(
+      "This is a conservative estimate for the closing date of the property funding.",
+    ),
+    "shareCertificates": MessageLookupByLibrary.simpleMessage(
+      "Share Certificates Issued",
+    ),
+    "certificatesIssuedTime": MessageLookupByLibrary.simpleMessage(
+      "Your property share certificates will be issued 2 weeks after the property is funded.",
+    ),
+    "exitOptions": MessageLookupByLibrary.simpleMessage("Exit Options"),
+    "exitWindow": MessageLookupByLibrary.simpleMessage("Exit Window"),
+    "exitWindowDesc": MessageLookupByLibrary.simpleMessage(
+      "Sell your shares after 1 year via our biannual exit program.",
+    ),
+    "fullPropertySale": MessageLookupByLibrary.simpleMessage(
+      "Full Property Sale",
+    ),
+    "fullSaleDesc": MessageLookupByLibrary.simpleMessage(
+      "You’ll receive your payout after the property is sold.",
+    ),
+    "developer": MessageLookupByLibrary.simpleMessage("Developer"),
+    "developerDesc": MessageLookupByLibrary.simpleMessage(
+      "Focused on creating modern, high-quality residential projects in emerging Dubai neighborhoods, with an emphasis on design excellence.",
+    ),
+    "documents": MessageLookupByLibrary.simpleMessage("Documents (4)"),
+    "haveQuestions": MessageLookupByLibrary.simpleMessage(
+      "Have any Questions?",
+    ),
+    "speakExpert": MessageLookupByLibrary.simpleMessage(
+      "Speak to a real estate expert",
+    ),
+    "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
+    "similarProperties": MessageLookupByLibrary.simpleMessage(
+      "Similar Properties",
+    ),
+    "startInvesting": MessageLookupByLibrary.simpleMessage("Start Investing"),
+    "virtualTour": MessageLookupByLibrary.simpleMessage("Virtual Tour"),
   };
 }
