@@ -14,15 +14,18 @@ class Assets {
   static const String onboardingFour = "assets/svg/onboardingfour.svg";
   static const String onboardingFive = "assets/svg/onboardingfive.svg";
   // Assets for Login Screen
-  static const String egypt = "assets/images/egypt.png";
   static const String google = "assets/svg/google.svg";
   static const String facebook = "assets/svg/facebook.svg";
-;
   //Assets for setup profile screen
-  static const String chevronLeft = "assets/svg/Chevron Left.svg";
+  static const String back = "assets/svg/Back.svg";
   static const String secure = "assets/svg/secure.svg";
   static const String passport = "assets/svg/passport.svg";
   static const String idCard = "assets/svg/id_card.svg";
+  //   static const String arrowRight = "assets/svg/arrow_right.svg";
+
+  //Assets for setup profile screen
+  static const String chevronLeft = "assets/svg/Chevron Left.svg";
+
   static const String arrowRight = "assets/svg/arrow_right.svg";
   static const String girl = "assets/svg/girl.svg";
   static const String notcropped = "assets/svg/not cropped.svg";
@@ -38,6 +41,18 @@ class Assets {
   static const String passpord = "assets/svg/passpord.svg";
   static const String nationalIdFront = "assets/svg/nationalIdFront.svg";
   static const String nationalIdBack = "assets/svg/nationalIdBack.svg";
+  static const String wallet = "assets/svg/wallet.svg";
+  static const String walletOrange = "assets/svg/wallet_orange.svg";
+  static const String user = "assets/svg/user.svg";
+  static const String userOrange = "assets/svg/user_orange.svg";
+  static const String rewards = "assets/svg/rewards.svg";
+  static const String rewardsOrange = "assets/svg/rewards_orange.svg";
+  static const String logo = "assets/svg/logo.svg";
+  static const String investimentsOrange = "assets/svg/investiments_orange.svg";
+  static const String investiments = "assets/svg/investements.svg";
+  static const String house = "assets/svg/house.svg";
+  static const String homeOrange = "assets/svg/home_orange.svg";
+  static const String home = "assets/svg/home.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg
