@@ -28,6 +28,8 @@ final font18w400 = TextStyle(fontWeight: FontWeight.w400, fontSize: 18.sp);
 
 final font20w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 20.sp);
 final font20w500 = TextStyle(fontWeight: FontWeight.w500, fontSize: 20.sp);
+final font22w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 22.sp);
+final font22w500 = TextStyle(fontWeight: FontWeight.w500, fontSize: 22.sp);
 
 final font24w800 = TextStyle(fontWeight: FontWeight.w800, fontSize: 24.sp);
 final font24w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 24.sp);

@@ -7,6 +7,7 @@ class ShowCustomBottomSheet {
     required BuildContext context,
     required Widget widgets,
     required VoidCallback onPressed,
+    Color? barrierColor,
     required double height,
     String? doneText,
     Color? doneColor,
@@ -14,6 +15,7 @@ class ShowCustomBottomSheet {
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      barrierColor: barrierColor,
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),

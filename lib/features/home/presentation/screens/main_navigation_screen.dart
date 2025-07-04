@@ -1,0 +1,95 @@
+import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/theme/styles.dart';
+import 'package:divido/features/home/presentation/screens/home_screen.dart';
+import 'package:divido/features/home/presentation/screens/widgets/all_appbar_main_navigation_screen.dart';
+import 'package:divido/features/home/presentation/screens/widgets/icon_main_navigation_screen.dart';
+import 'package:divido/generated/l10n.dart';
+import 'package:flutter/material.dart';
+
+class MainNavigationScreen extends StatefulWidget {
+  const MainNavigationScreen({super.key});
+
+  @override
+  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
+}
+
+class _MainNavigationScreenState extends State<MainNavigationScreen> {
+  int _currentIndex = 0;
+
+  final List<Widget> _screens = [
+    HomeScreen(),
+    Center(child: Text('Wallet')),
+    Center(child: Text('Investments')),
+    Center(child: Text('Rewards')),
+    Center(child: Text('Profile')),
+  ];
+
+  String getTabIcon(int index, String active, String inactive) {
+    return _currentIndex == index ? active : inactive;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: buildMainAppBar(_currentIndex),
+      body: _screens[_currentIndex],
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 4,
+              offset: Offset(0, -1),
+            ),
+          ],
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _currentIndex,
+          onTap: (value) => setState(() => _currentIndex = value),
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: Colors.orange,
+          unselectedItemColor: Colors.grey,
+          selectedLabelStyle: font12w400.copyWith(color: Color(0xffFF7000)),
+          unselectedLabelStyle: font12w400.copyWith(color: Color(0xff282828)),
+          showUnselectedLabels: true,
+          items: [
+            BottomNavigationBarItem(
+              icon: IconMainNavigationScreen(
+                assetName: getTabIcon(0, Assets.homeOrange, Assets.home),
+              ),
+              label: S().profile,
+            ),
+            BottomNavigationBarItem(
+              icon: IconMainNavigationScreen(
+                assetName: getTabIcon(1, Assets.walletOrange, Assets.wallet),
+              ),
+              label: S().wallet,
+            ),
+            BottomNavigationBarItem(
+              icon: IconMainNavigationScreen(
+                assetName: getTabIcon(
+                  2,
+                  Assets.investimentsOrange,
+                  Assets.investiments,
+                ),
+              ),
+              label: S().investments,
+            ),
+            BottomNavigationBarItem(
+              icon: IconMainNavigationScreen(
+                assetName: getTabIcon(3, Assets.rewardsOrange, Assets.rewards),
+              ),
+              label: S().rewards,
+            ),
+            BottomNavigationBarItem(
+              icon: IconMainNavigationScreen(
+                assetName: getTabIcon(4, Assets.userOrange, Assets.user),
+              ),
+              label: S().profile,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

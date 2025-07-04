@@ -85,7 +85,9 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
               textSize: 20.sp,
               textWeight: FontWeight.w500,
               color: const Color(0xffFF7000),
-              onPressed: () {},
+              onPressed: () {
+                GoRouter.of(context).push(Routes.personalInformationScreen);
+              },
             ),
 
             SizedBox(height: 22.h),

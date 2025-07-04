@@ -123,7 +123,6 @@ class S {
     );
   }
 
-  /// `ابدأ بـ 25 ألف جنيه فقط`
   String get startWith25kTitle {
     return Intl.message(
       'ابدأ بـ 25 ألف جنيه فقط',
@@ -133,13 +132,20 @@ class S {
     );
   }
 
-  /// `اكسب دخلًا من الإيجار وتزداد قيمة حصتك شهريًا.`
   String get earnRentalSubtitle {
     return Intl.message(
       'اكسب دخلًا من الإيجار وتزداد قيمة حصتك شهريًا.',
       name: 'earnRentalSubtitle',
       desc: '',
       args: [],
+    );
+  }
+
+  String get ready {
+    return Intl.message(
+      'جاهز',
+      name: 'ready',
+      desc: 'زر أو حالة تشير إلى أن العنصر جاهز للاستخدام أو التفاعل',
     );
   }
 
@@ -907,8 +913,184 @@ class S {
     );
   }
 
+  String get startWith25k {
+    return Intl.message(
+      'ابدأ بـ 25 ألف جنيه',
+      name: 'startWith25k',
+      desc: 'عنوان مختصر لبدء الاستثمار',
+    );
+  }
+
+  String get realEstateJourney {
+    return Intl.message(
+      'ابدأ رحلتك العقارية اليوم مع عقارات عالية العائد تبدأ من 25 ألف جنيه فقط. الأماكن محدودة!',
+      name: 'realEstateJourney',
+      desc: 'وصف ترويجي لرحلة الاستثمار العقاري',
+    );
+  }
+
+  String get learnMore {
+    return Intl.message(
+      'اعرف المزيد',
+      name: 'learnMore',
+      desc: 'زر اعرف المزيد',
+    );
+  }
+
+  String get complete {
+    return Intl.message('اكتمال', name: 'complete', desc: 'نص لكلمة اكتمال');
+  }
+
+  String get almostThere {
+    return Intl.message(
+      'اقتربت!',
+      name: 'almostThere',
+      desc: 'عنوان عند اقتراب اكتمال الملف',
+    );
+  }
+
+  String get completeProfile {
+    return Intl.message(
+      'أكمل ملفك الشخصي للوصول الكامل.',
+      name: 'completeProfile',
+      desc: 'وصف لحث المستخدم على إكمال الملف',
+    );
+  }
+
+  String get investmentTerm {
+    return Intl.message(
+      'مدة الاستثمار',
+      name: 'investmentTerm',
+      desc: 'عنوان لعنصر مدة الاستثمار',
+    );
+  }
+
+  String get totalReturn {
+    return Intl.message(
+      'العائد الإجمالي',
+      name: 'totalReturn',
+      desc: 'عنوان لعنصر العائد الإجمالي',
+    );
+  }
+
+  String get netYield {
+    return Intl.message(
+      'العائد الصافي',
+      name: 'netYield',
+      desc: 'عنوان لعنصر العائد الصافي',
+    );
+  }
+
+  String get annualizedReturn {
+    return Intl.message(
+      'العائد السنوي',
+      name: 'annualizedReturn',
+      desc: 'عنوان لعنصر العائد السنوي',
+    );
+  }
+
+  String get investor {
+    return Intl.message('مستثمر', name: 'investor', desc: 'كلمة مستثمر');
+  }
+
+  String get daysLeft {
+    return Intl.message(
+      'أيام متبقية',
+      name: 'daysLeft',
+      desc: 'نص يظهر عدد الأيام المتبقية',
+    );
+  }
+
+  String get investNow {
+    return Intl.message(
+      'استثمر الآن',
+      name: 'investNow',
+      desc: 'زر استثمر الآن',
+    );
+  }
+
+  String get available {
+    return Intl.message('متاح', name: 'available', desc: 'حالة العقار: متاح');
+  }
+
+  String get funded {
+    return Intl.message('ممول', name: 'funded', desc: 'حالة العقار: ممول');
+  }
+
+  String get exited {
+    return Intl.message('منتهٍ', name: 'exited', desc: 'حالة العقار: منتهٍ');
+  }
+
   String get continueText {
     return Intl.message('متابعة', name: 'continueText', desc: 'زر المتابعة');
+  }
+
+  String get home {
+    return Intl.message(
+      'الرئيسية',
+      name: 'home',
+      desc: 'زر الصفحة الرئيسية في أسفل التطبيق',
+    );
+  }
+
+  String get wallet {
+    return Intl.message(
+      'المحفظة',
+      name: 'wallet',
+      desc: 'زر المحفظة في شريط التنقل',
+    );
+  }
+
+  String get investments {
+    return Intl.message(
+      'الاستثمارات',
+      name: 'investments',
+      desc: 'زر الاستثمارات',
+    );
+  }
+
+  String get rewards {
+    return Intl.message('المكافآت', name: 'rewards', desc: 'زر المكافآت');
+  }
+
+  String get profile {
+    return Intl.message(
+      'الملف الشخصي',
+      name: 'profile',
+      desc: 'زر الملف الشخصي',
+    );
+  }
+
+  String get properties {
+    return Intl.message(
+      'العقارات',
+      name: 'properties',
+      desc: 'عنصر يشير إلى قائمة العقارات أو المشاريع الاستثمارية',
+    );
+  }
+
+  String get turnOnNotifications {
+    return Intl.message(
+      'تفعيل الإشعارات',
+      name: 'turnOnNotifications',
+      desc: 'عنوان يطلب من المستخدم تفعيل الإشعارات',
+    );
+  }
+
+  String get turnOnNotificationsDescription {
+    return Intl.message(
+      'قم بتفعيل الإشعارات للحصول على تحديثات الاستثمار في الوقت الفعلي.',
+      name: 'turnOnNotificationsDescription',
+      desc: 'وصف يحفز المستخدم لتفعيل الإشعارات لتحديثات الاستثمار',
+    );
+  }
+
+  String get notNow {
+    return Intl.message(
+      'ليس الآن',
+      name: 'notNow',
+      desc: 'زر يتيح للمستخدم تجاهل أو تأجيل الإجراء',
+    );
   }
 }
 

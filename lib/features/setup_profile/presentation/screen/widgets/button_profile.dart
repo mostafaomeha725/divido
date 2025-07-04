@@ -30,6 +30,7 @@ class ButtonProfile extends StatelessWidget {
             style: font18w500.copyWith(color: Colors.white, fontSize: 20.sp),
           ),
           SizedBox(width: 8.w),
+
           AppSVG(assetName: Assets.arrowRight, color: Colors.white),
         ],
       ),
