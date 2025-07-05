@@ -17,7 +17,7 @@ class DepositSuccessfulSheet {
     await ShowCustomBottomSheet.showCustomBottomSheet(
       context: context,
       widgets: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.w),
         child: Column(
           children: [
             AppSVG(assetName: Assets.success),
@@ -67,7 +67,7 @@ class DepositSuccessfulSheet {
       onPressed: () {
         GoRouter.of(context).pop();
       },
-      height: 475.h,
+      //   height: 475.h,
     );
   }
 }

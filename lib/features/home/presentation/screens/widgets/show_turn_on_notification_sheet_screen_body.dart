@@ -15,7 +15,7 @@ class ShowTurnOnNotificationSheetScreenBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 32.w),
+      padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.w),
       child: Column(
         children: [
           AppSVG(assetName: Assets.turnOnNotification),
