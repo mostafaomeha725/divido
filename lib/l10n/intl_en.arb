@@ -149,5 +149,10 @@
   "accountCreation": "Account Creation",
   "doThisLater": "Do this later",
   "personalInformation": "Personal Information",
+
+  "notCropped": "غير مقصوصة",
+  "notBlurry": "غير ضبابية",
+  "noReflections": "بدون انعكاسات",
+  "alreadyHaveAccount": "Already have an account?",
   "properties": "Properties"
 }

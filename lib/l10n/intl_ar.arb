@@ -132,6 +132,11 @@
   "profile": "الملف الشخصي",
   "properties": "العقارات",
   "ready": "جاهز",
+    "resendCodeTimer": "يمكنك إعادة إرسال الرمز خلال {seconds} ث",
+  "verificationCodeSent": "لقد أرسلنا رمز التحقق إلى",
+  "enterPhoneToReset": "أدخل رقم هاتفك للحصول على رمز إعادة تعيين.",
+
+  "alreadyHaveAccount": "هل لديك حساب بالفعل؟",
   "turnOnNotifications": "تفعيل الإشعارات",
   "turnOnNotificationsDescription": "قم بتفعيل الإشعارات للحصول على تحديثات الاستثمار في الوقت الفعلي.",
     "notifications": "الإشعارات",

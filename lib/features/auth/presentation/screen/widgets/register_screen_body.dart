@@ -173,7 +173,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 AppText(
-                  "${S().haveaccount} ",
+                  "${S().alreadyhaveaccount} ",
                   style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
                 ),
                 GestureDetector(
