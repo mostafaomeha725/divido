@@ -52,7 +52,7 @@ class _ResetOtpScreenBodyState extends State<ResetOtpScreenBody> {
           AppText(S.of(context).codeVerification, style: font24w700),
           SizedBox(height: 8.h),
           AppText(
-            S().weSentCodeTo,
+            S().codeSentTo,
             style: font18w500,
             overflow: TextOverflow.visible,
           ),
