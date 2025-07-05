@@ -1,3 +1,4 @@
+import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
@@ -48,11 +49,8 @@ class VerificationBox extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Icon(
-                    Icons.arrow_forward_ios,
-                    color: Colors.black,
-                    size: 22.sp,
-                  ),
+
+                  AppSVG(assetName: Assets.arrowRight),
                 ],
               ),
             ),

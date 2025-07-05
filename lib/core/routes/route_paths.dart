@@ -1,3 +1,6 @@
+import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
+import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
+
 class Routes {
   static const splashScreen = '/splash';
   static const onboardingScreen = '/onboarding-Screen';

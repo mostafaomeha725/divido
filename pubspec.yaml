@@ -146,5 +146,3 @@ flutter:
 
 flutter_intl:
   enabled: true
-  arb_dir: lib/generated
-  output_dir: lib/generated
