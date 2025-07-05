@@ -22,6 +22,304 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "buildWealthTitle": MessageLookupByLibrary.simpleMessage(
+      "Let’s Build Wealth Together",
+    ),
+    "camera": MessageLookupByLibrary.simpleMessage("Camera"),
+    "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "choose_image_source": MessageLookupByLibrary.simpleMessage(
+      "Choose image source",
+    ),
+    "continueAsGuest": MessageLookupByLibrary.simpleMessage(
+      "Continue as guest",
+    ),
+    "earnRentalSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Earn rental income & your property share grows in value monthly.",
+    ),
+    "gallery": MessageLookupByLibrary.simpleMessage("Gallery"),
+    "investLowEntrySubtitle": MessageLookupByLibrary.simpleMessage(
+      "Invest in real estate with a low entry point & exit anytime.",
+    ),
+    "justTapSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Just tap, choose, and invest.",
+    ),
+    "login": MessageLookupByLibrary.simpleMessage("Login"),
+    "noBanksTitle": MessageLookupByLibrary.simpleMessage(
+      "No banks. Minimal paperwork.",
+    ),
+    "ownRealEstateTitle": MessageLookupByLibrary.simpleMessage(
+      "Own Real Estate, One Share at a Time.",
+    ),
+    "signUp": MessageLookupByLibrary.simpleMessage("Sign up"),
+    "startWith25kTitle": MessageLookupByLibrary.simpleMessage(
+      "Start with Just 25K EGP",
+    ),
+    "trackReturnsTitle": MessageLookupByLibrary.simpleMessage(
+      "Track Your Monthly Returns",
+    ),
+    "trustedByExpertsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Trusted by leading real estate experts & everyday investors building wealth.",
+    ),
+    "welcomeBack": MessageLookupByLibrary.simpleMessage("Welcome back!"),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
+    "password": MessageLookupByLibrary.simpleMessage("Password"),
+    "forgotPassword": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+    "dontHaveAccount": MessageLookupByLibrary.simpleMessage(
+      "Don’t have an account?",
+    ),
+    "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
+      "Continue with Google",
+    ),
+    "continueWithFacebook": MessageLookupByLibrary.simpleMessage(
+      "Continue with Facebook",
+    ),
+    "or": MessageLookupByLibrary.simpleMessage("or"),
+    "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
+    "startOwningRealEstate": MessageLookupByLibrary.simpleMessage(
+      "Start owning real estate today.",
+    ),
+    "fullName": MessageLookupByLibrary.simpleMessage("Full Name"),
+    "email": MessageLookupByLibrary.simpleMessage("Email"),
+    "thisFieldIsRequired": MessageLookupByLibrary.simpleMessage(
+      "This field is required",
+    ),
+    "eightCharacters": MessageLookupByLibrary.simpleMessage("8+ characters"),
+    "oneUpperLower": MessageLookupByLibrary.simpleMessage(
+      "1 upper-case & 1 lower-case",
+    ),
+    "oneNumberOrSymbol": MessageLookupByLibrary.simpleMessage(
+      "1 number or symbol",
+    ),
+    "alreadyhaveaccount": MessageLookupByLibrary.simpleMessage(
+      "Already have an account?",
+    ),
+    "enterPhoneNumberToReset": MessageLookupByLibrary.simpleMessage(
+      "Enter your phone number to get a reset code.",
+    ),
+    "sendCode": MessageLookupByLibrary.simpleMessage("Send Code"),
+    "atLeast8Characters": MessageLookupByLibrary.simpleMessage(
+      "At least 8 characters",
+    ),
+    "atLeastOneUpperCase": MessageLookupByLibrary.simpleMessage(
+      "At least one upper-case letter",
+    ),
+    "atLeastOneLowerCase": MessageLookupByLibrary.simpleMessage(
+      "At least one lower-case letter",
+    ),
+    "atLeastOneNumberOrSymbol": MessageLookupByLibrary.simpleMessage(
+      "At least one number or symbol",
+    ),
+    "codeVerification": MessageLookupByLibrary.simpleMessage(
+      "Code Verification",
+    ),
+    "weSentCodeTo": MessageLookupByLibrary.simpleMessage(
+      "We have sent a verification code to",
+    ),
+    "resendCode": MessageLookupByLibrary.simpleMessage("Resend Code"),
+    "createNewPassword": MessageLookupByLibrary.simpleMessage(
+      "Create New Password",
+    ),
+    "enterStrongPassword": MessageLookupByLibrary.simpleMessage(
+      "Enter a strong Password.",
+    ),
+    "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
+    "confirmNewPassword": MessageLookupByLibrary.simpleMessage(
+      "Confirm New Password",
+    ),
+    "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+    "didntReceiveCode": MessageLookupByLibrary.simpleMessage(
+      "Didn't receive Code?",
+    ),
+    "youCanResendIn": MessageLookupByLibrary.simpleMessage(
+      "You can resend code in",
+    ),
+    "verify": MessageLookupByLibrary.simpleMessage("Verify"),
+    "arabic": MessageLookupByLibrary.simpleMessage("Arabic"),
+    "english": MessageLookupByLibrary.simpleMessage("English"),
+    "setupProfileTitle": MessageLookupByLibrary.simpleMessage(
+      "Setup Your Profile",
+    ),
+    "regulationMessage": MessageLookupByLibrary.simpleMessage(
+      "Regulations require us to verify your information",
+    ),
+    "info": MessageLookupByLibrary.simpleMessage("Info"),
+    "verification": MessageLookupByLibrary.simpleMessage("Verification"),
+    "agreement": MessageLookupByLibrary.simpleMessage("Agreement"),
+    "dob": MessageLookupByLibrary.simpleMessage("Date of Birth"),
+    "continueLater": MessageLookupByLibrary.simpleMessage(
+      "Want to continue later?",
+    ),
+    "skip": MessageLookupByLibrary.simpleMessage("Skip for Now"),
+    "secure": MessageLookupByLibrary.simpleMessage("Secure"),
+    "next": MessageLookupByLibrary.simpleMessage("Next"),
+    "jobStatusTitle": MessageLookupByLibrary.simpleMessage("Job Status"),
+    "employed": MessageLookupByLibrary.simpleMessage("Employed"),
+    "retired": MessageLookupByLibrary.simpleMessage("Retired"),
+    "student": MessageLookupByLibrary.simpleMessage("Student"),
+    "selfEmployed": MessageLookupByLibrary.simpleMessage("Self-employed"),
+    "securityNote": MessageLookupByLibrary.simpleMessage(
+      "Your data is encrypted and secure",
+    ),
+    "encryptionInfo": MessageLookupByLibrary.simpleMessage(
+      "We use industry-standard encryption to keep your personal and financial information safe.",
+    ),
+    "chooseVerificationTitle": MessageLookupByLibrary.simpleMessage(
+      "Choose Your Verification Method",
+    ),
+    "chooseVerificationDescription": MessageLookupByLibrary.simpleMessage(
+      "Choose one method from below to verify your account",
+    ),
+    "nationalId": MessageLookupByLibrary.simpleMessage("National ID Card"),
+    "passport": MessageLookupByLibrary.simpleMessage("Your Passport"),
+    "identityVerification": MessageLookupByLibrary.simpleMessage(
+      "Identity verification",
+    ),
+    "idInstruction": MessageLookupByLibrary.simpleMessage(
+      "Hold your National ID clearly next to your face.",
+    ),
+    "tipsTitle": MessageLookupByLibrary.simpleMessage("Follow the below tips:"),
+    "notCropped": MessageLookupByLibrary.simpleMessage("Not Cropped"),
+    "notBlurry": MessageLookupByLibrary.simpleMessage("Not blurry"),
+    "noReflections": MessageLookupByLibrary.simpleMessage("No reflections"),
+    "capture": MessageLookupByLibrary.simpleMessage("Capture"),
+    "frontId": MessageLookupByLibrary.simpleMessage(
+      "The Front National ID Card",
+    ),
+    "resendAfter": MessageLookupByLibrary.simpleMessage(
+      "You can resend code in",
+    ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Got it"),
+    "flipYourNationalId": MessageLookupByLibrary.simpleMessage(
+      "Now Flip Your National Id",
+    ),
+    "turnIdBackInstruction": MessageLookupByLibrary.simpleMessage(
+      "Please turn your ID card to the back side and make sure all details are clearly visible",
+    ),
+    "legalRequirementNotice": MessageLookupByLibrary.simpleMessage(
+      "We’re required by law to ask for this",
+    ),
+    "backNationalIdCard": MessageLookupByLibrary.simpleMessage(
+      "The Back National ID Card",
+    ),
+    "captureBackId": MessageLookupByLibrary.simpleMessage(
+      "Capture the Back of your Egyptian national ID",
+    ),
+    "uploadYourPassport": MessageLookupByLibrary.simpleMessage(
+      "Upload your passport",
+    ),
+    "youreAlmostDone": MessageLookupByLibrary.simpleMessage(
+      "You’re almost done!",
+    ),
+    "legalCheckNotice": MessageLookupByLibrary.simpleMessage(
+      "Here are few things that we need to check by law :",
+    ),
+    "profileSubmitted": MessageLookupByLibrary.simpleMessage(
+      "Profile Submitted Successfully !",
+    ),
+    "underReview": MessageLookupByLibrary.simpleMessage(
+      "Your account is now under review for approval. This usually takes up to 24 hours. We’ll notify you as soon as it's ready.",
+    ),
+    "agreeTo": MessageLookupByLibrary.simpleMessage("I agree to the"),
+    "termsAndConditions": MessageLookupByLibrary.simpleMessage(
+      "Terms & Conditions",
+    ),
+    "termsUsageNotice": MessageLookupByLibrary.simpleMessage(
+      "that govern the use of this app and its services.",
+    ),
+    "dataPolicyPrefix": MessageLookupByLibrary.simpleMessage(
+      "I understand how my data is collected, stored, and used as described in the",
+    ),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy."),
+    "agreementUpdates": MessageLookupByLibrary.simpleMessage(
+      "I agree to receive updates, verification codes, and service-related messages via email or phone",
+    ),
+    "shareholderStatement": MessageLookupByLibrary.simpleMessage(
+      "am not a 5% shareholder or senior executive at a publicly traded company",
+    ),
+    "startNow": MessageLookupByLibrary.simpleMessage("Start Now"),
+    "agreeAndSubmit": MessageLookupByLibrary.simpleMessage("Agree and Submit"),
+    "iAmInvestor": MessageLookupByLibrary.simpleMessage(
+      "I am an investor on the platform",
+    ),
+    "iAmNewUser": MessageLookupByLibrary.simpleMessage("I am a new user"),
+    "enterYourMessage": MessageLookupByLibrary.simpleMessage(
+      "Enter your message",
+    ),
+    "continueText": MessageLookupByLibrary.simpleMessage("Continue"),
+    "help": MessageLookupByLibrary.simpleMessage("Help"),
+    "done": MessageLookupByLibrary.simpleMessage("Done"),
+    "newUser": MessageLookupByLibrary.simpleMessage("New User"),
+    "existingUser": MessageLookupByLibrary.simpleMessage(
+      "I'm an Existing User",
+    ),
+    "chatWithUs": MessageLookupByLibrary.simpleMessage("Chat With Us"),
+    "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "wallet": MessageLookupByLibrary.simpleMessage("Wallet"),
+    "investments": MessageLookupByLibrary.simpleMessage("Investments"),
+    "rewards": MessageLookupByLibrary.simpleMessage("Rewards"),
+    "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+    "startWith25k": MessageLookupByLibrary.simpleMessage("Start with 25K EGP."),
+    "realEstateJourney": MessageLookupByLibrary.simpleMessage(
+      "Start your real estate journey today with high-return properties starting at just 25K EGP. Limited spots available!",
+    ),
+    "learnMore": MessageLookupByLibrary.simpleMessage("Learn More"),
+    "complete": MessageLookupByLibrary.simpleMessage("Complete"),
+    "almostThere": MessageLookupByLibrary.simpleMessage("Almost There!"),
+    "completeProfile": MessageLookupByLibrary.simpleMessage(
+      "Complete your profile to unlock full access.",
+    ),
+    "investmentTerm": MessageLookupByLibrary.simpleMessage("Investment Term"),
+    "totalReturn": MessageLookupByLibrary.simpleMessage("Total Return"),
+    "netYield": MessageLookupByLibrary.simpleMessage("Net Yield"),
+    "annualizedReturn": MessageLookupByLibrary.simpleMessage(
+      "Annualized Return",
+    ),
+    "investor": MessageLookupByLibrary.simpleMessage("Investor"),
+    "daysLeft": MessageLookupByLibrary.simpleMessage("Days Left"),
+    "investNow": MessageLookupByLibrary.simpleMessage("Invest Now"),
+    "available": MessageLookupByLibrary.simpleMessage("Available"),
+    "funded": MessageLookupByLibrary.simpleMessage("Funded"),
+    "exited": MessageLookupByLibrary.simpleMessage("Exited"),
+    "properties": MessageLookupByLibrary.simpleMessage("Properties"),
+    "ready": MessageLookupByLibrary.simpleMessage("Ready"),
+    "turnOnNotifications": MessageLookupByLibrary.simpleMessage(
+      "Turn on notifications",
+    ),
+    "turnOnNotificationsDescription": MessageLookupByLibrary.simpleMessage(
+      "Turn on notifications for real-time investment updates.",
+    ),
+    "notNow": MessageLookupByLibrary.simpleMessage("Not Now"),
+    "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+    "noNewNotifications": MessageLookupByLibrary.simpleMessage(
+      "No New Notifications",
+    ),
+    "caughtUp": MessageLookupByLibrary.simpleMessage("You're all caught up!"),
+    "letYouKnow": MessageLookupByLibrary.simpleMessage(
+      "We'll let you know as soon as there's something new.",
+    ),
+    "seePreviousNotifications": MessageLookupByLibrary.simpleMessage(
+      "See previous notifications",
+    ),
+    "today": MessageLookupByLibrary.simpleMessage("Today"),
+    "yesterday": MessageLookupByLibrary.simpleMessage("Yesterday"),
+    "earliest": MessageLookupByLibrary.simpleMessage("Earliest"),
+    "completeAccountSetup": MessageLookupByLibrary.simpleMessage(
+      "Complete account Setup",
+    ),
+    "regulationsInfo": MessageLookupByLibrary.simpleMessage(
+      "Regulations require us to verify your information before you can invest",
+    ),
+    "step1": MessageLookupByLibrary.simpleMessage("Step 1"),
+    "step2": MessageLookupByLibrary.simpleMessage("Step 2"),
+    "step3": MessageLookupByLibrary.simpleMessage("Step 3"),
+    "step4": MessageLookupByLibrary.simpleMessage("Step 4"),
+    "accountCreation": MessageLookupByLibrary.simpleMessage("Account Creation"),
+    "doThisLater": MessageLookupByLibrary.simpleMessage("Do this later"),
+    "personalInformation": MessageLookupByLibrary.simpleMessage(
+      "Personal Information",
+    ),
+  };
+
         "agreeAndSubmit":
             MessageLookupByLibrary.simpleMessage("Agree and Submit"),
         "agreeTo": MessageLookupByLibrary.simpleMessage("I agree to the"),

@@ -4,8 +4,11 @@ import 'package:divido/features/auth/presentation/screen/login_screen.dart';
 import 'package:divido/features/auth/presentation/screen/otp_screen.dart';
 import 'package:divido/features/auth/presentation/screen/register_screen.dart';
 import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
-import 'package:divido/features/home/presentation/screens/home_screen.dart';
 import 'package:divido/features/home/presentation/screens/main_navigation_screen.dart';
+import 'package:divido/features/notification/presentation/screens/complete_account_notification_screen.dart';
+import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
+import 'package:divido/features/notification/presentation/screens/notification_screen.dart';
+import 'package:divido/features/notification/presentation/screens/widgets/complete_account_notification_screen_body.dart';
 
 import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
 import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
@@ -212,6 +215,24 @@ final routes = GoRouter(
       path: Routes.mainNavigationScreen,
       builder: (context, state) {
         return MainNavigationScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.emptyNotificationsScreen,
+      builder: (context, state) {
+        return EmptyNotificationScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.notificationsScreen,
+      builder: (context, state) {
+        return NotificationScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.completeaccountnotificationsScreen,
+      builder: (context, state) {
+        return CompleteAccountNotificationScreen();
       },
     ),
 

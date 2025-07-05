@@ -69,6 +69,12 @@ class Assets {
   static const String turnOnNotification = "assets/svg/turnOnNotification.svg";
   //Assets for setup Notification screen
   static const String newNotification = "assets/svg/newNotification.svg";
+  static const String addNotification = "assets/svg/addNotification.svg";
+  static const String agreementIcon = "assets/svg/hugeicons_agreement-03.svg";
+  static const String smartPhone = "assets/svg/hugeicons_smart-phone-01.svg";
+  static const String studentCard = "assets/svg/hugeicons_student-card.svg";
+  static const String userQuestion =
+      "assets/svg/hugeicons_user-question-02.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

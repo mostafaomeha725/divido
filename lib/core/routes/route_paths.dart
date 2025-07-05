@@ -34,7 +34,11 @@ class Routes {
   static const chatWithSupportScreen = '/chat-support-Screen';
   static const mainNavigationScreen = '/main-Navigation-Screen';
 
+  static const emptyNotificationsScreen = '/empty-notifications';
+
   static const notificationsScreen = '/notifications';
+  static const completeaccountnotificationsScreen =
+      '/complete-account-notifications';
 
   static const singleDepartmentScreen = '/sub_departments';
   static const subDepartmentsAdsScreen = '/sub_departments_ads';

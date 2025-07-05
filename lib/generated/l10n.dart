@@ -1159,6 +1159,138 @@ class S {
   String get properties {
     return Intl.message('Properties', name: 'properties', desc: '', args: []);
   }
+
+  String get notifications {
+    return Intl.message(
+      'الإشعارات',
+      name: 'notifications',
+      desc: 'عنوان صفحة الإشعارات',
+    );
+  }
+
+  String get noNewNotifications {
+    return Intl.message(
+      'لا توجد إشعارات جديدة',
+      name: 'noNewNotifications',
+      desc: 'عند عدم وجود إشعارات جديدة',
+    );
+  }
+
+  String get caughtUp {
+    return Intl.message(
+      'لقد اطلعت على كل شيء!',
+      name: 'caughtUp',
+      desc: 'إعلام المستخدم بأنه انتهى من جميع الإشعارات',
+    );
+  }
+
+  String get letYouKnow {
+    return Intl.message(
+      'سنعلمك فور وجود أي جديد.',
+      name: 'letYouKnow',
+      desc: 'وصف يفيد بإعلام المستخدم في حال وجود جديد',
+    );
+  }
+
+  String get personalInformation {
+    return Intl.message(
+      'المعلومات الشخصية',
+      name: 'personalInformation',
+      desc: 'عنوان قسم إدخال المعلومات الشخصية',
+    );
+  }
+
+  String get seePreviousNotifications {
+    return Intl.message(
+      'عرض الإشعارات السابقة',
+      name: 'seePreviousNotifications',
+      desc: 'زر لعرض الإشعارات القديمة',
+    );
+  }
+
+  String get today {
+    return Intl.message(
+      'اليوم',
+      name: 'today',
+      desc: 'عنوان تصنيف الإشعارات لليوم',
+    );
+  }
+
+  String get yesterday {
+    return Intl.message(
+      'أمس',
+      name: 'yesterday',
+      desc: 'عنوان تصنيف الإشعارات ليوم الأمس',
+    );
+  }
+
+  String get earliest {
+    return Intl.message(
+      'الأقدم',
+      name: 'earliest',
+      desc: 'عنوان تصنيف الإشعارات الأقدم',
+    );
+  }
+
+  String get completeAccountSetup {
+    return Intl.message(
+      'أكمل إعداد الحساب',
+      name: 'completeAccountSetup',
+      desc: 'دعوة المستخدم لإكمال إعداد الحساب',
+    );
+  }
+
+  String get regulationsInfo {
+    return Intl.message(
+      'تتطلب القوانين منا التحقق من معلوماتك قبل أن تتمكن من الاستثمار',
+      name: 'regulationsInfo',
+      desc: 'وصف توضيحي متعلق بالتشريعات',
+    );
+  }
+
+  String get step1 {
+    return Intl.message('الخطوة 1', name: 'step1', desc: 'عنوان الخطوة الأولى');
+  }
+
+  String get step2 {
+    return Intl.message(
+      'الخطوة 2',
+      name: 'step2',
+      desc: 'عنوان الخطوة الثانية',
+    );
+  }
+
+  String get step3 {
+    return Intl.message(
+      'الخطوة 3',
+      name: 'step3',
+      desc: 'عنوان الخطوة الثالثة',
+    );
+  }
+
+  String get step4 {
+    return Intl.message(
+      'الخطوة 4',
+      name: 'step4',
+      desc: 'عنوان الخطوة الرابعة',
+    );
+  }
+
+  String get accountCreation {
+    return Intl.message(
+      'إنشاء الحساب',
+      name: 'accountCreation',
+      desc: 'عنوان لإنشاء الحساب',
+    );
+  }
+
+  String get doThisLater {
+    return Intl.message(
+      'تنفيذ ذلك لاحقًا',
+      name: 'doThisLater',
+      desc: 'زر لتأجيل الإجراء',
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -1,7 +1,9 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeAppbar extends StatelessWidget {
   const HomeAppbar({super.key});
@@ -18,7 +20,12 @@ class HomeAppbar extends StatelessWidget {
             children: [
               Icon(Icons.bookmark),
               SizedBox(width: 12.w),
-              Icon(Icons.notifications),
+              GestureDetector(
+                onTap: () {
+                  GoRouter.of(context).push(Routes.notificationsScreen);
+                },
+                child: Icon(Icons.notifications),
+              ),
             ],
           ),
         ],

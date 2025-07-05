@@ -1,3 +1,4 @@
+import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/home/presentation/screens/widgets/home_progress_background_painter.dart';
@@ -5,6 +6,7 @@ import 'package:divido/features/home/presentation/screens/widgets/text_profile_c
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class ProfileCompletionCard extends StatelessWidget {
   final int currentStep;
@@ -81,17 +83,24 @@ class ProfileCompletionCard extends StatelessWidget {
           SizedBox(width: 16.w),
           const TextProfileCompleteCard(),
           SizedBox(width: 8.w),
-          Container(
-            width: 36.w,
-            height: 36.w,
-            decoration: const BoxDecoration(
-              color: Colors.black,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.arrow_forward_ios,
-              color: Colors.white,
-              size: 16.sp,
+          GestureDetector(
+            onTap: () {
+              GoRouter.of(
+                context,
+              ).push(Routes.completeaccountnotificationsScreen);
+            },
+            child: Container(
+              width: 36.w,
+              height: 36.w,
+              decoration: const BoxDecoration(
+                color: Colors.black,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.arrow_forward_ios,
+                color: Colors.white,
+                size: 16.sp,
+              ),
             ),
           ),
         ],
