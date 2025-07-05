@@ -12,6 +12,11 @@ import 'package:divido/features/notification/presentation/screens/widgets/comple
 
 import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
 import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
+
+import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
+
+import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
+import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/agreement_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_info_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_screen.dart';
@@ -92,6 +97,64 @@ final routes = GoRouter(
         return ResetOtpScreen();
       },
     ),
+    GoRoute(
+      path: Routes.personalInformationScreen,
+      builder: (context, state) {
+        return PersonalInformationScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.personalInformationInfoScreen,
+      builder: (context, state) {
+        return PersonalInformationInfoScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.personalInformationVerificationMethod,
+      builder: (context, state) {
+        return PersonalInformationVerificationMethod();
+      },
+    ),
+    GoRoute(
+      path: Routes.personalInformationVerificationFace,
+      builder: (context, state) {
+        return PersonalInformationVerificationFaceScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.personalInformationVerificationFrontId,
+      builder: (context, state) {
+        return PersonalInformationVerificationFrontIdScreen();
+      },
+    ),
+
+    GoRoute(
+      path: Routes.personalInformationVerificationBackId,
+      builder: (context, state) {
+        return PersonalInformationVerificationBackIdScreen();
+      },
+    ),
+
+    GoRoute(
+      path: Routes.agreementScreen,
+      builder: (context, state) {
+        return AgreementScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.personalInformationVerificationPasspordScreen,
+      builder: (context, state) {
+        return PersonalInformationVerificationPassportScreen();
+      },
+    ),
+
+
+    // GoRoute(
+    //   path: Routes.chatWithSupportScreen,
+    //   builder: (context, state) {
+    //     return ChatWithSupportScreen();
+    //   },
+    // ),
     GoRoute(
       path: Routes.personalInformationScreen,
       builder: (context, state) {
