@@ -829,22 +829,12 @@ class S {
     );
   }
 
-  String get notCropped {
-    return Intl.message('Not cropped', name: 'notCropped', desc: '', args: []);
-  }
+  String get notCropped => Intl.message('Not Cropped', name: 'notCropped');
 
-  String get notBlurry {
-    return Intl.message('Not blurry', name: 'notBlurry', desc: '', args: []);
-  }
+  String get notBlurry => Intl.message('Not blurry', name: 'notBlurry');
 
-  String get noReflections {
-    return Intl.message(
-      'No reflections',
-      name: 'noReflections',
-      desc: '',
-      args: [],
-    );
-  }
+  String get noReflections =>
+      Intl.message('No reflections', name: 'noReflections');
 
   String get alreadyHaveAccount {
     return Intl.message(

@@ -8,9 +8,9 @@ class ShowCustomBottomSheet {
     required Widget widgets,
     required VoidCallback onPressed,
     Color? barrierColor,
-    required double height,
     String? doneText,
     Color? doneColor,
+    double? height,
   }) async {
     await showModalBottomSheet(
       context: context,
@@ -21,30 +21,37 @@ class ShowCustomBottomSheet {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
       ),
       builder: (BuildContext context) {
-        return SizedBox(
-          height: height,
-          child: Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.only(right: 16.w, top: 8.h),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: onPressed,
-                    child: Text(
-                      doneText ?? S().done,
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w700,
-                        color: doneColor ?? Colors.blue,
-                      ),
+        Widget content = Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(right: 16.w, top: 8.h),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: onPressed,
+                  child: Text(
+                    doneText ?? S().done,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w700,
+                      color: doneColor ?? Colors.blue,
                     ),
                   ),
                 ),
               ),
-              Expanded(child: widgets),
-            ],
+            ),
+            widgets,
+          ],
+        );
+
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
           ),
+          child: height != null
+              ? SizedBox(height: height, child: content)
+              : content,
         );
       },
     );

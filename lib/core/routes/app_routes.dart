@@ -158,7 +158,6 @@ final routes = GoRouter(
       },
     ),
 
-
     // GoRoute(
     //   path: Routes.chatWithSupportScreen,
     //   builder: (context, state) {

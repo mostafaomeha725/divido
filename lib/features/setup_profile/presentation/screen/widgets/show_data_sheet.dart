@@ -13,20 +13,22 @@ class ShowDataSheet {
 
     await ShowCustomBottomSheet.showCustomBottomSheet(
       context: context,
-      widgets: CupertinoDatePicker(
-        mode: CupertinoDatePickerMode.date,
-        initialDateTime: initialDate,
-        minimumDate: DateTime(1900),
-        maximumDate: DateTime.now(),
-        onDateTimeChanged: (DateTime newDate) {
-          tempPickedDate = newDate;
-        },
+      widgets: SizedBox(
+        height: 420.h,
+        child: CupertinoDatePicker(
+          mode: CupertinoDatePickerMode.date,
+          initialDateTime: initialDate,
+          minimumDate: DateTime(1900),
+          maximumDate: DateTime.now(),
+          onDateTimeChanged: (DateTime newDate) {
+            tempPickedDate = newDate;
+          },
+        ),
       ),
       onPressed: () {
         onDateSelected(tempPickedDate);
         GoRouter.of(context).pop();
       },
-      height: 300.h,
     );
   }
 }

@@ -14,7 +14,7 @@ class ShowIdCardSheet {
     await ShowCustomBottomSheet.showCustomBottomSheet(
       context: context,
       widgets: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -45,7 +45,7 @@ class ShowIdCardSheet {
           ],
         ),
       ),
-      height: 450.h,
+      // height: 450.h,
       onPressed: () {},
     );
   }

@@ -17,7 +17,7 @@ class ShowSuccessfulSheet {
     await ShowCustomBottomSheet.showCustomBottomSheet(
       context: context,
       widgets: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.w),
         child: Column(
           children: [
             AppSVG(assetName: Assets.success),
@@ -50,7 +50,7 @@ class ShowSuccessfulSheet {
       onPressed: () {
         GoRouter.of(context).pop();
       },
-      height: 425.h,
+      //  height: 425.h,
     );
   }
 }
