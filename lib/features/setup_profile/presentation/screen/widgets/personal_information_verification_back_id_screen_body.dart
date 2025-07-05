@@ -77,6 +77,7 @@ class PersonalInformationVerificationBackIdScreenBody extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: ButtonLeftIcon.icon(
+                    width: double.infinity,
                     onPressed: () {
                       GoRouter.of(context).push(Routes.agreementScreen);
                     },

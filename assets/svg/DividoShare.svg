@@ -1,0 +1,22 @@
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_d_3311_3550)">
+<rect x="4.63672" y="3.64185" width="62.3881" height="62.3881" rx="7.79851" fill="url(#pattern0_3311_3550)" shape-rendering="crispEdges"/>
+<rect x="4.89667" y="3.9018" width="61.8682" height="61.8682" rx="7.53856" stroke="black" stroke-opacity="0.15" stroke-width="0.519901" shape-rendering="crispEdges"/>
+</g>
+<defs>
+<filter id="filter0_d_3311_3550" x="0.477515" y="0.522443" width="70.7066" height="70.7065" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.0398"/>
+<feGaussianBlur stdDeviation="2.0796"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_3311_3550"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_3311_3550" result="shape"/>
+</filter>
+<pattern id="pattern0_3311_3550" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_3311_3550" transform="scale(0.00434783)"/>
+</pattern>
+<image id="image0_3311_3550" width="230" height="230" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOYAAADmCAYAAADBavm7AAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAcOSURBVHgB7d0xjCZlHcfxZ19AAmuUiNnDoJHdEAovFy0osDSxXDGU2Jl4tdpio4XUp4mFudNOrxUrY8TEaOIVFOiChcW+1xC5vePuQJaFcDnYuYQEDtjbd55nZn/7zueTXHfVbr6ZZ//zn5mVzc3N9woQZVaAOMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQMKEQHcXaOzEPW+Vc1/9a2lha+/B8swr3yxT44pJU12Uzz78z9LK8298pUyRMGnqmYdeKGt375VWuivmFAmTZk5/8eWyce8bpZUuyp0b95UpEiZNfO8L/y1PPjAvLV3YfahMlTCp9sTqq+Xp/TBbu/CmMKGXbtjzoxMvlta23/n8ZI+xHWHS2wcT2NXZjdLahd0TZcqESW8/2B/2tJzAftiU/77sCJNeumHPE6uXyhAuvXt/mb/zuTJlwmRh331ge5BhzwemfrXsCJOFbNz7+v4R9j9lSM///8tl6uzKcmjdsOcnX3qh9NUdUc9fe+yO/2/qx9iOMDm0bgLbd9ize/OeW8voU74FsghHWQ7ldOUE9vdXHxPlAoTJHdWu23VR/vH6euHwhMmBatftugnr+at3/ruSjxImn6p23a4b9py59I3C4oTJJ6pdt+ui7IY9uzfNF/vwU2tsbW2t1NjZ2SkJatftzux83bCngjAb+/W535QaTz35nXLUatftumHPSxN980ArjrKN1V7xaq+4tWrX7Z67vmHY04AwG3tpa6vUOHnqVDkqtet23TOU5658rVBPmI1dnG+XGuvrR3O/r8W63c//93ihDWE2Vn+UHf8B4dXZu9btwgizsfl25RVzY/wrZjfsqZnAnr18UpSNCbOx7oq5u7tb+uqumKurq2UsLdbtPKbVnjAHsLNT92T/WJNZ63a5hDmA+Xbd+1Uf2dgoQ7Nul02YA0ifzFq3yyfMAaRPZn+49q+qYc+zrz5u2DMwYQ4geTLbDXtO3fda6asb9mx79cfghDmA1Mls7bpdF6VhzziEOZC0yWyLdTtRjkeYA6ndmW05mbVud/wIcyCXKwdArSaz1u2OJ2EOpPZeZqvJbO26XXevUpTjE+ZA5vOjn8y2WLeb+le3joowB9JNZWsnszVq1+088Hy0hDmg2vuZfSezLdbtRHm0hDmg2uPsIz0GQNbtloMwBzSfVw6ATix+nLVutxyEOaCLlWEuesukdt3u7JWT1u1CCHNAO5fqtn/W1w+/ZNBi3c73RXIIc0DdVLbmSZPDHmVr1+229h407AkjzIHVDIC6RfY7LbO3WLfzwHMeYQ6s9jh70C0T63bLS5gDq53MHrTMbt1ueQlzYENNZq3bLTdhDqz+KPvxeKzbLT9hDqx2Mnv7MnuLdTvfF8knzBHUTGY/fMVstW5HPmGOoNVk1rrddNhUHkH1ZHZ/APTtG/+wbjchwhzBy5Xv/3n64cvl0des202Jo+wIaoY/K6+8WB799y9LX74vcjwJcyR94ly5erHc9dunSl/W7Y4vYY5k0ddZruxdL3f96lulXLtY+vDA8/EmzJEs+qGhlT/9tHeUnXNXfEz2OBPmSBY5ys72o5z9/RelL+t2x58wR3LYF3PNtv5QZn/+WenLut1yEOZIDvOhoW7YMzv//dJX930R63bLQZgjOuhDQ7cmsN2w5+3rpQ/fF1kuwhzRQZ9N2Pvd6aphjweel4swR/Rpk9lu2PPZ+V9KX2dNYJeOMEf0SZPZ2d/OVA17rNstJ2GO6PbJ7K1hz3M/Ln1Zt1teK5ubm+8VRvORl2vtvb7/71rpa/fmZ2z2LCm/1ZF9/Dh7f4HbOcpCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCIGFCoPcBEYBWnWqdiUkAAAAASUVORK5CYII="/>
+</defs>
+</svg>

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 final font8w500 = TextStyle(fontWeight: FontWeight.w500, fontSize: 8.sp);
 final font10w500 = TextStyle(fontWeight: FontWeight.w500, fontSize: 10.sp);
 final font10w400 = TextStyle(fontWeight: FontWeight.w400, fontSize: 10.sp);
+final font10w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 10.sp);
 final font12w400 = TextStyle(fontWeight: FontWeight.w400, fontSize: 12.sp);
 final font12w500 = TextStyle(fontWeight: FontWeight.w500, fontSize: 12.sp);
 final font12w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 12.sp);
@@ -33,3 +34,8 @@ final font22w500 = TextStyle(fontWeight: FontWeight.w500, fontSize: 22.sp);
 
 final font24w800 = TextStyle(fontWeight: FontWeight.w800, fontSize: 24.sp);
 final font24w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 24.sp);
+
+final font26w400 = TextStyle(fontWeight: FontWeight.w400, fontSize: 26.sp);
+final font26w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 26.sp);
+
+final font32w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 32.sp);

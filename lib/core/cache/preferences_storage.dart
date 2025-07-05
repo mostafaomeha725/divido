@@ -30,7 +30,7 @@ class PreferencesStorage {
   }
 
   String getCurrentLanguage() {
-    return _preferences.getString(PreferencesKeys.currentLanguage.name) ?? "ar";
+    return _preferences.getString(PreferencesKeys.currentLanguage.name) ?? "en";
   }
 
   bool isEnglish() => getCurrentLanguage() == "en";

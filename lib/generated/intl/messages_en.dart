@@ -318,6 +318,251 @@ class MessageLookup extends MessageLookupByLibrary {
     "personalInformation": MessageLookupByLibrary.simpleMessage(
       "Personal Information",
     ),
+    "myWallet": MessageLookupByLibrary.simpleMessage("My Wallet"),
+    "totalBalance": MessageLookupByLibrary.simpleMessage("Total Balance"),
+    "rewardsBalance": MessageLookupByLibrary.simpleMessage("Rewards Balance"),
+    "deposit": MessageLookupByLibrary.simpleMessage("Deposit"),
+    "withdraw": MessageLookupByLibrary.simpleMessage("Withdraw"),
+    "protectingFuture": MessageLookupByLibrary.simpleMessage(
+      "Protecting Your Financial Future",
+    ),
+    "securityInfo": MessageLookupByLibrary.simpleMessage(
+      "We use advanced security protocols to keep your funds safe at all times.",
+    ),
+    "completed": MessageLookupByLibrary.simpleMessage("Completed"),
+    "withdrawal": MessageLookupByLibrary.simpleMessage("Withdrawal"),
+    "viewAllTransactions": MessageLookupByLibrary.simpleMessage(
+      "View All Transactions",
+    ),
+    "myCards": MessageLookupByLibrary.simpleMessage("My Cards"),
+    "addCardInfo": MessageLookupByLibrary.simpleMessage(
+      "Add a card to enable instant deposits from anywhere in the world.",
+    ),
+    "addNewCard": MessageLookupByLibrary.simpleMessage("Add New Card"),
+    "myBankAccounts": MessageLookupByLibrary.simpleMessage("My Bank Accounts"),
+    "addBankInfo": MessageLookupByLibrary.simpleMessage(
+      "Link a bank account to fund your wallet or withdraw earnings securely.",
+    ),
+    "addNewBankAccount": MessageLookupByLibrary.simpleMessage(
+      "Add New Bank Account",
+    ),
+    "yourBalance": MessageLookupByLibrary.simpleMessage("Your balance"),
+    "withdrawalAmount": MessageLookupByLibrary.simpleMessage(
+      "Withdrawal Amount",
+    ),
+    "minimumAmount": MessageLookupByLibrary.simpleMessage("Minimum 100.00EGP"),
+    "chooseCard": MessageLookupByLibrary.simpleMessage("Choose Card"),
+    "banqueMisr": MessageLookupByLibrary.simpleMessage("Banque Misr"),
+    "bankCIB": MessageLookupByLibrary.simpleMessage("Bank CIB"),
+    "addNewBank": MessageLookupByLibrary.simpleMessage("Add New Bank"),
+    "latestActivity": MessageLookupByLibrary.simpleMessage("Latest Activity"),
+    "all": MessageLookupByLibrary.simpleMessage("All"),
+    "viewAssets": MessageLookupByLibrary.simpleMessage(
+      "View your assets in your preferred currency",
+    ),
+    "propertyPricesEg": MessageLookupByLibrary.simpleMessage(
+      "All property prices are in EGP.",
+    ),
+    "propertyPricesNote": MessageLookupByLibrary.simpleMessage(
+      "Displayed amounts in other currencies are estimated for local reference only.",
+    ),
+    "transactionsEg": MessageLookupByLibrary.simpleMessage(
+      "All transactions are processed in EGP",
+    ),
+    "transactionsNote": MessageLookupByLibrary.simpleMessage(
+      "Your funds are securely held and settled in Egyptian Pounds.",
+    ),
+    "displayCurrencyNote": MessageLookupByLibrary.simpleMessage(
+      "Display currency is for reference only",
+    ),
+    "convertedValuesNote": MessageLookupByLibrary.simpleMessage(
+      "Converted values shown in your preferred currency are estimates.",
+    ),
+    "cardNumber": MessageLookupByLibrary.simpleMessage("Card Number"),
+    "cardholderName": MessageLookupByLibrary.simpleMessage("Cardholder Name"),
+    "placeholderName": MessageLookupByLibrary.simpleMessage("Placeholder Name"),
+    "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
+    "expirationDate": MessageLookupByLibrary.simpleMessage("Expiration Date"),
+    "addCard": MessageLookupByLibrary.simpleMessage("Add Card"),
+    "country": MessageLookupByLibrary.simpleMessage("Country"),
+    "cib": MessageLookupByLibrary.simpleMessage("CIB"),
+    "accountHolderName": MessageLookupByLibrary.simpleMessage(
+      "Account Holder Name",
+    ),
+    "enterAccountHolder": MessageLookupByLibrary.simpleMessage(
+      "Enter account holder's full name",
+    ),
+    "iban": MessageLookupByLibrary.simpleMessage(
+      "IBAN (International Bank Account Number)",
+    ),
+    "enterIban": MessageLookupByLibrary.simpleMessage("Enter your IBAN"),
+    "saveCard": MessageLookupByLibrary.simpleMessage("Save Card"),
+    "paymentMethod": MessageLookupByLibrary.simpleMessage("Payment Method"),
+    "card": MessageLookupByLibrary.simpleMessage("Card"),
+    "bank": MessageLookupByLibrary.simpleMessage("Bank"),
+    "applePay": MessageLookupByLibrary.simpleMessage("Apple Pay"),
+    "addNewApplePay": MessageLookupByLibrary.simpleMessage("Add new Apple Pay"),
+    "fundsAdded": MessageLookupByLibrary.simpleMessage(
+      "Funds Added Successfully",
+    ),
+    "fundsAddedNote": MessageLookupByLibrary.simpleMessage(
+      "has been added to your wallet.",
+    ),
+    "makeAnotherDeposit": MessageLookupByLibrary.simpleMessage(
+      "Make Another Deposit",
+    ),
+    "viewWallet": MessageLookupByLibrary.simpleMessage("View Wallet"),
+    "cardNumber16Digits": MessageLookupByLibrary.simpleMessage(
+      "Card number must be 16 digits",
+    ),
+    "cvv3Digits": MessageLookupByLibrary.simpleMessage("CVV must be 3 digits"),
+    "invalidExpirationDate": MessageLookupByLibrary.simpleMessage(
+      "Invalid expiration date",
+    ),
+    "cardExpired": MessageLookupByLibrary.simpleMessage("Card has expired"),
+    "selectCountry": MessageLookupByLibrary.simpleMessage("Select Country"),
+
+    "purchasePrice": MessageLookupByLibrary.simpleMessage("Purchase Price"),
+    "perSqft": MessageLookupByLibrary.simpleMessage("/sqft"),
+    "peopleInvested": MessageLookupByLibrary.simpleMessage(
+      "53 people have invested in the last day!",
+    ),
+    "howItWorks": MessageLookupByLibrary.simpleMessage("How it works"),
+    "investShare": MessageLookupByLibrary.simpleMessage(
+      "Invest in a share of this property",
+    ),
+    "viewDocuments": MessageLookupByLibrary.simpleMessage(
+      "View ownership documents",
+    ),
+    "monthlyIncome": MessageLookupByLibrary.simpleMessage(
+      "Earn monthly rental income",
+    ),
+    "managedForYou": MessageLookupByLibrary.simpleMessage(
+      "We manage everything for you",
+    ),
+    "investmentGrowth": MessageLookupByLibrary.simpleMessage(
+      "Watch your investment grow",
+    ),
+    "valueAppreciation": MessageLookupByLibrary.simpleMessage(
+      "Gain from value appreciation",
+    ),
+    "investmentStrategy": MessageLookupByLibrary.simpleMessage(
+      "Investment Strategy",
+    ),
+    "capitalGrowth": MessageLookupByLibrary.simpleMessage("Capital Growth"),
+    "capitalGrowthDesc": MessageLookupByLibrary.simpleMessage(
+      "High appreciation potential due to market trends, upcoming infrastructure, or prime locations.",
+    ),
+    "highOccupancy": MessageLookupByLibrary.simpleMessage(
+      "High rental occupancy",
+    ),
+    "occupancyDesc": MessageLookupByLibrary.simpleMessage(
+      "Typical occupancy in this building is over 95%.",
+    ),
+    "highEndAmenities": MessageLookupByLibrary.simpleMessage(
+      "High-End Amenities",
+    ),
+    "amenitiesDesc": MessageLookupByLibrary.simpleMessage(
+      "Premium amenities attract long-term tenants and higher rent yields.",
+    ),
+    "learnInvestmentStrategy": MessageLookupByLibrary.simpleMessage(
+      "Learn more about investment strategy",
+    ),
+    "investmentCalculator": MessageLookupByLibrary.simpleMessage(
+      "Investment Calculator",
+    ),
+    "projectedValue": MessageLookupByLibrary.simpleMessage(
+      "Projected Value in 5 Years",
+    ),
+    "annualIncome": MessageLookupByLibrary.simpleMessage("Annual Income"),
+    "mostPopular": MessageLookupByLibrary.simpleMessage("Most Popular"),
+    "whyInvestInEgypt": MessageLookupByLibrary.simpleMessage(
+      "Why Invest in Egypt?",
+    ),
+    "egyptOutperforming": MessageLookupByLibrary.simpleMessage(
+      "Egypt’s real-estate sector is outperforming global trends",
+    ),
+    "globalAverage": MessageLookupByLibrary.simpleMessage("Global Average"),
+    "egyptAverage": MessageLookupByLibrary.simpleMessage("Egypt Average"),
+    "viewGlobalBreakdown": MessageLookupByLibrary.simpleMessage(
+      "View global breakdown",
+    ),
+    "leasingStrategy": MessageLookupByLibrary.simpleMessage("Leasing Strategy"),
+    "leasingStrategyDesc": MessageLookupByLibrary.simpleMessage(
+      "This strategy focuses on generating stable rental income through long-term leases with tenants.",
+    ),
+    "propertyManager": MessageLookupByLibrary.simpleMessage(
+      "Property manager to be assigned",
+    ),
+    "propertyStatus": MessageLookupByLibrary.simpleMessage("Property Status"),
+    "readyForRent": MessageLookupByLibrary.simpleMessage("Ready for rent"),
+    "currentlyVacant": MessageLookupByLibrary.simpleMessage(
+      "This property is currently vacant.",
+    ),
+    "expectedGrossRent": MessageLookupByLibrary.simpleMessage(
+      "Expected gross annual rent",
+    ),
+    "rentPaid": MessageLookupByLibrary.simpleMessage(
+      "DIVIDO has paid 33M+ in rent",
+    ),
+    "rentGuarantee": MessageLookupByLibrary.simpleMessage(
+      "DIVIDO Rent Guarantee",
+    ),
+    "firstRentPayout": MessageLookupByLibrary.simpleMessage(
+      "First Rent Payout: Guaranteed by July 31, 2025",
+    ),
+    "firstRentEstimate": MessageLookupByLibrary.simpleMessage(
+      "We expect the first rent payment by June 30, 2025, with a guaranteed payout no later than July 31, 2025.",
+    ),
+    "financialBreakdown": MessageLookupByLibrary.simpleMessage(
+      "Financial Breakdown",
+    ),
+    "acquisitionPrice": MessageLookupByLibrary.simpleMessage(
+      "Acquisition Price",
+    ),
+    "showBreakdown": MessageLookupByLibrary.simpleMessage("Show breakdown"),
+    "annualRentalIncome": MessageLookupByLibrary.simpleMessage(
+      "Annual Rental Income",
+    ),
+    "fundingTimeline": MessageLookupByLibrary.simpleMessage("Funding Timeline"),
+    "fundingDeadline": MessageLookupByLibrary.simpleMessage("Funding Deadline"),
+    "conservativeEstimate": MessageLookupByLibrary.simpleMessage(
+      "This is a conservative estimate for the closing date of the property funding.",
+    ),
+    "shareCertificates": MessageLookupByLibrary.simpleMessage(
+      "Share Certificates Issued",
+    ),
+    "certificatesIssuedTime": MessageLookupByLibrary.simpleMessage(
+      "Your property share certificates will be issued 2 weeks after the property is funded.",
+    ),
+    "exitOptions": MessageLookupByLibrary.simpleMessage("Exit Options"),
+    "exitWindow": MessageLookupByLibrary.simpleMessage("Exit Window"),
+    "exitWindowDesc": MessageLookupByLibrary.simpleMessage(
+      "Sell your shares after 1 year via our biannual exit program.",
+    ),
+    "fullPropertySale": MessageLookupByLibrary.simpleMessage(
+      "Full Property Sale",
+    ),
+    "fullSaleDesc": MessageLookupByLibrary.simpleMessage(
+      "You’ll receive your payout after the property is sold.",
+    ),
+    "developer": MessageLookupByLibrary.simpleMessage("Developer"),
+    "developerDesc": MessageLookupByLibrary.simpleMessage(
+      "Focused on creating modern, high-quality residential projects in emerging Dubai neighborhoods, with an emphasis on design excellence.",
+    ),
+    "documents": MessageLookupByLibrary.simpleMessage("Documents (4)"),
+    "haveQuestions": MessageLookupByLibrary.simpleMessage(
+      "Have any Questions?",
+    ),
+    "speakExpert": MessageLookupByLibrary.simpleMessage(
+      "Speak to a real estate expert",
+    ),
+    "contactUs": MessageLookupByLibrary.simpleMessage("Contact Us"),
+    "similarProperties": MessageLookupByLibrary.simpleMessage(
+      "Similar Properties",
+    ),
+    "startInvesting": MessageLookupByLibrary.simpleMessage("Start Investing"),
+    "virtualTour": MessageLookupByLibrary.simpleMessage("Virtual Tour"),
   };
 
         "agreeAndSubmit":

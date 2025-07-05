@@ -49,6 +49,7 @@ class VerificationBox extends StatelessWidget {
                       ),
                     ],
                   ),
+
                   AppSVG(assetName: Assets.arrowRight),
                 ],
               ),

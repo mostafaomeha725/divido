@@ -1,3 +1,4 @@
+import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/features/home/presentation/data/model/property_data_model.dart';
 import 'package:divido/features/home/presentation/screens/widgets/info_item_property_card.dart';
 import 'package:divido/generated/l10n.dart';
@@ -18,11 +19,16 @@ class InformationPropertyCard extends StatelessWidget {
             child: Column(
               children: [
                 InfoItemPropertyCard(
+                  assetName: Assets.investmentTerm,
                   title: S().investmentTerm,
                   value: data.investmentTerm,
                 ),
                 SizedBox(height: 16.h),
-                InfoItemPropertyCard(title: "Net Yield", value: data.netYield),
+                InfoItemPropertyCard(
+                  title: S().netYield,
+                  value: data.netYield,
+                  assetName: Assets.clock,
+                ),
               ],
             ),
           ),
@@ -32,9 +38,11 @@ class InformationPropertyCard extends StatelessWidget {
                 InfoItemPropertyCard(
                   title: S().totalReturn,
                   value: data.totalReturn,
+                  assetName: Assets.totalReturn,
                 ),
                 SizedBox(height: 16.h),
                 InfoItemPropertyCard(
+                  assetName: Assets.annualizedReturn,
                   title: S().annualizedReturn,
                   value: data.annualizedReturn,
                 ),

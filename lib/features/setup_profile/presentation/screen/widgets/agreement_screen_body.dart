@@ -62,6 +62,7 @@ class _AgreementScreenBodyState extends State<AgreementScreenBody> {
         Padding(
           padding: EdgeInsets.all(20.0.w),
           child: ButtonLeftIcon.icon(
+            width: double.infinity,
             text: S().agreeAndSubmit,
             onPressed: allChecked
                 ? () {

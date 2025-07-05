@@ -8,11 +8,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class InfoItemPropertyCard extends StatelessWidget {
   final String title;
   final String value;
+  final String assetName;
 
   const InfoItemPropertyCard({
     super.key,
     required this.title,
     required this.value,
+    required this.assetName,
   });
 
   @override
@@ -28,7 +30,7 @@ class InfoItemPropertyCard extends StatelessWidget {
           ),
           child: Padding(
             padding: EdgeInsets.all(4.w),
-            child: AppSVG(assetName: Assets.investmentTerm),
+            child: AppSVG(assetName: assetName),
           ),
         ),
         SizedBox(width: 8.w),

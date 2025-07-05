@@ -1,4 +1,5 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_button.dart';
@@ -12,6 +13,7 @@ import 'package:divido/features/home/presentation/screens/widgets/tag_icon_prope
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PropertyCard extends StatefulWidget {
@@ -115,6 +117,7 @@ class _PropertyCardState extends State<PropertyCard> {
                 child: CustomHomeIcon(
                   assetName: Assets.coines,
                   text: 'High Yield',
+                  text2: '',
                 ),
               ),
               Positioned(
@@ -162,7 +165,10 @@ class _PropertyCardState extends State<PropertyCard> {
             location: data.location,
           ),
           22.verticalSpace,
-          InformationPropertyCard(data: data),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: InformationPropertyCard(data: data),
+          ),
           22.verticalSpace,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -182,7 +188,10 @@ class _PropertyCardState extends State<PropertyCard> {
             ),
           ),
           8.verticalSpace,
-          LinePricePropertyCard(funded: data.funded),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: LinePricePropertyCard(funded: data.funded),
+          ),
           12.verticalSpace,
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -190,10 +199,12 @@ class _PropertyCardState extends State<PropertyCard> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 TagIconPropertyCard(
+                  text2: '',
                   assetName: Assets.investors,
                   text: data.investors,
                 ),
                 TagIconPropertyCard(
+                  text2: '',
                   text: data.daysLeft,
                   assetName: Assets.clock,
                 ),
@@ -214,7 +225,9 @@ class _PropertyCardState extends State<PropertyCard> {
             padding: EdgeInsets.symmetric(horizontal: 24.w),
             child: AppButton(
               text: S().investNow,
-              onPressed: () {},
+              onPressed: () {
+                GoRouter.of(context).push(Routes.propertyScreen);
+              },
               height: 36.h,
               textSize: 14.sp,
               textWeight: FontWeight.w500,
