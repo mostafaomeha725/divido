@@ -270,5 +270,10 @@
   "similarProperties": "Similar Properties",
   "startInvesting": "Start Investing",
   "virtualTour": "Virtual Tour",
+  "personalInformation": "Personal Information",
+  "notCropped": "غير مقصوصة",
+  "notBlurry": "غير ضبابية",
+  "noReflections": "بدون انعكاسات",
+  "alreadyHaveAccount": "Already have an account?",
   "properties": "Properties"
 }

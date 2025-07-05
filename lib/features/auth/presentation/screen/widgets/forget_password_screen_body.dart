@@ -35,7 +35,7 @@ class _ForgetPasswordScreenBodyState extends State<ForgetPasswordScreenBody> {
           AppText(S.of(context).forgotPassword, style: font24w700),
           SizedBox(height: 8.h),
           AppText(
-            S().enterPhoneNumberToReset,
+            S().enterPhone,
             style: font18w500,
             overflow: TextOverflow.visible,
           ),
