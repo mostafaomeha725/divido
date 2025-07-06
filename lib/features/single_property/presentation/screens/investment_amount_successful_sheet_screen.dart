@@ -13,7 +13,6 @@ class InvestmentAmountSuccessfulSheetScreen {
       onPressed: () {
         GoRouter.of(context).pop();
       },
-      // height: MediaQuery.of(context).size.height * 0.7,
     );
   }
 }

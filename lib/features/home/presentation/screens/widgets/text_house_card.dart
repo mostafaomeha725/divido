@@ -27,9 +27,10 @@ class TextHouseCard extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(right: 64.w),
             child: AppButton(
+              contentPadding: EdgeInsets.zero,
               text: S().learnMore,
               onPressed: () {},
-              height: 32.h,
+              height: 36.h,
               textSize: 14.sp,
               textWeight: FontWeight.w400,
               color: const Color(0xffFF7000),

@@ -13,7 +13,7 @@ class LocationAndPriceProperty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8),
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
       child: Column(
         children: [
           Center(
@@ -26,23 +26,21 @@ class LocationAndPriceProperty extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: 28),
+          SizedBox(height: 28.h),
           AppText('Blissful Living Studio', style: font18w500),
-          SizedBox(height: 8),
+          SizedBox(height: 8.h),
           Row(
             children: [
               AppSVG(assetName: Assets.egypt),
               SizedBox(width: 6.w),
               AppText('Cairo, Egypt', style: font12w400),
               SizedBox(width: 16.w),
-
-              Icon(Icons.apartment_outlined, size: 18),
+              Icon(Icons.apartment_outlined, size: 18.sp),
               SizedBox(width: 6.w),
               AppText('Apartment', style: font12w400),
             ],
           ),
-          SizedBox(height: 18),
-
+          SizedBox(height: 18.h),
           Align(
             alignment: Alignment.centerLeft,
             child: Row(
@@ -53,22 +51,20 @@ class LocationAndPriceProperty extends StatelessWidget {
                   'EGP',
                   style: font12w700.copyWith(color: const Color(0xffFF7000)),
                 ),
-                const SizedBox(width: 4),
+                SizedBox(width: 4.w),
                 AppText(
                   '670,000',
                   style: font18w700.copyWith(color: const Color(0xffFF7000)),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12.w),
                 AppText(
-                  'purchase price',
+                  S().purchasePrice,
                   style: font12w500.copyWith(color: Colors.black),
                 ),
               ],
             ),
           ),
-
-          SizedBox(height: 6),
-
+          SizedBox(height: 6.h),
           Row(
             children: [
               TagIconPropertyCard(
@@ -77,21 +73,19 @@ class LocationAndPriceProperty extends StatelessWidget {
                 assetName: '',
                 isIcon: false,
               ),
-              SizedBox(width: 6),
-
+              SizedBox(width: 6.w),
               TagIconPropertyCard(
                 text2: S().investor,
                 assetName: Assets.investors,
                 text: '164',
               ),
-              SizedBox(width: 6),
-
+              SizedBox(width: 6.w),
               TagIconPropertyCard(
                 text2: S().daysLeft,
                 text: '18',
                 assetName: Assets.clock,
               ),
-              SizedBox(width: 6),
+              SizedBox(width: 6.w),
             ],
           ),
         ],

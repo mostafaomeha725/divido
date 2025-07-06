@@ -31,7 +31,6 @@ class DocumentItem extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Left SVG Icon
             AppSVG(assetName: iconPath),
             SizedBox(width: 16.w),
             Expanded(
@@ -42,22 +41,23 @@ class DocumentItem extends StatelessWidget {
                   SizedBox(height: 4.h),
                   AppText(
                     subtitle,
-                    style: font16w400.copyWith(color: Color(0xff676767)),
+                    style: font16w400.copyWith(color: const Color(0xff676767)),
                   ),
                 ],
               ),
             ),
             Container(
-              width: 24,
-              height: 24,
+              width: 24.w,
+              height: 24.h,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
+                // ignore: deprecated_member_use
                 color: Colors.grey.withOpacity(0.1),
               ),
-              child: const Center(
+              child: Center(
                 child: Icon(
                   Icons.arrow_forward_ios,
-                  size: 14,
+                  size: 14.sp,
                   color: Colors.black45,
                 ),
               ),

@@ -12,7 +12,7 @@ class TimelineItem extends StatelessWidget {
   final String date;
   final String description;
   final bool isActive;
-  final bool showLine; // ← متغير جديد
+  final bool showLine;
   final String? badge;
 
   const TimelineItem({
@@ -21,7 +21,7 @@ class TimelineItem extends StatelessWidget {
     required this.date,
     required this.description,
     this.isActive = false,
-    this.showLine = true, // ← القيمة الافتراضية
+    this.showLine = true,
     this.badge,
   });
 
@@ -53,18 +53,18 @@ class TimelineItem extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 6),
+            SizedBox(height: 6.h),
             if (showLine)
               CustomPaint(
                 painter: isActive
                     ? DottedLinePainter(color: Color(0xffFF7000))
+                    // ignore: deprecated_member_use
                     : SolidLinePainter(color: Colors.grey.withOpacity(0.4)),
                 child: SizedBox(height: 120.h, width: 2.w),
               ),
           ],
         ),
         SizedBox(width: 12.w),
-        // النصوص
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,5 +1,6 @@
 import 'package:divido/core/widgets/app_asset.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class MoreImagesGrid extends StatelessWidget {
@@ -15,15 +16,15 @@ class MoreImagesGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 400,
+      height: 400.h,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16.w),
         child: GridView.builder(
           itemCount: images.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
+            crossAxisSpacing: 12.w,
+            mainAxisSpacing: 12.h,
           ),
           itemBuilder: (context, index) {
             return GestureDetector(
@@ -32,7 +33,7 @@ class MoreImagesGrid extends StatelessWidget {
                 GoRouter.of(context).pop();
               },
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(12.r),
                 child: AppAsset(assetName: images[index], fit: BoxFit.cover),
               ),
             );

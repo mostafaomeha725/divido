@@ -2233,6 +2233,298 @@ class S {
       args: [],
     );
   }
+
+  String get addedToWishlist {
+    return Intl.message(
+      'تمت الإضافة إلى المفضلة',
+      name: 'addedToWishlist',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get propertySaved {
+    return Intl.message(
+      'تم حفظ هذا العقار. يمكنك مشاهدته في أي وقت ضمن المفضلة',
+      name: 'propertySaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get swipeUpDown {
+    return Intl.message(
+      'اسحب لأعلى أو لأسفل\nبأصبع واحد',
+      name: 'swipeUpDown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get swipeLeftRight {
+    return Intl.message(
+      'اسحب لليسار أو لليمين\nبأصبع واحد',
+      name: 'swipeLeftRight',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get pinchZoom {
+    return Intl.message(
+      'قرّب أو بعد بأصبعين',
+      name: 'pinchZoom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get defaultText {
+    return Intl.message('افتراضي', name: 'defaultText', desc: '', args: []);
+  }
+
+  String get masterCard {
+    return Intl.message('ماستركارد', name: 'masterCard', desc: '', args: []);
+  }
+
+  String get investmentStrategies {
+    return Intl.message(
+      'استراتيجيات الاستثمار لدينا',
+      name: 'investmentStrategies',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get highYield {
+    return Intl.message('عائد مرتفع', name: 'highYield', desc: '', args: []);
+  }
+
+  String get highYieldDesc {
+    return Intl.message(
+      'عقارات توفر دخلًا إيجاريًا أعلى من المتوسط لزيادة التدفق النقدي.',
+      name: 'highYieldDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get balanced {
+    return Intl.message('متوازن', name: 'balanced', desc: '', args: []);
+  }
+
+  String get balancedDesc {
+    return Intl.message(
+      'نهج متوازن يجمع بين دخل ثابت، ونمو قوي، وحماية رأس المال.',
+      name: 'balancedDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get fixNFlip {
+    return Intl.message('شراء وتجديد', name: 'fixNFlip', desc: '', args: []);
+  }
+
+  String get fixNFlipDesc {
+    return Intl.message(
+      'شراء عقارات بأقل من قيمتها، تجديدها، وبيعها لتحقيق ربح سريع.',
+      name: 'fixNFlipDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get okay {
+    return Intl.message('حسنًا', name: 'okay', desc: '', args: []);
+  }
+
+  String get congratulations {
+    return Intl.message(
+      'تهانينا!',
+      name: 'congratulations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get investmentPlaced {
+    return Intl.message(
+      'تم تنفيذ استثمارك بنجاح.\nيمكنك الآن متابعة الأداء.',
+      name: 'investmentPlaced',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get transactionCompleteTime {
+    return Intl.message(
+      'سيتم إتمام معاملتك خلال ~4 أيام',
+      name: 'transactionCompleteTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get amount {
+    return Intl.message('المبلغ', name: 'amount', desc: '', args: []);
+  }
+
+  String get dividoProperty {
+    return Intl.message(
+      'عقار Divido',
+      name: 'dividoProperty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get errorSharingImage {
+    return Intl.message(
+      'حدث خطأ أثناء مشاركة الصورة',
+      name: 'errorSharingImage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get errorSharingImageMsg {
+    return Intl.message(
+      'خطأ أثناء مشاركة الصورة:',
+      name: 'errorSharingImageMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get addBookmark {
+    return Intl.message(
+      'إضافة إلى العلامات',
+      name: 'addBookmark',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get addToReadingList {
+    return Intl.message(
+      'إضافة إلى قائمة القراءة',
+      name: 'addToReadingList',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get firstRentPayouttext {
+    return Intl.message(
+      'أول دفعة إيجار',
+      name: 'firstRentPayouttext',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get guaranteedDate {
+    return Intl.message(
+      'مضمونة بحلول 31 يوليو 2025',
+      name: 'guaranteedDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get estimateInfo {
+    return Intl.message(
+      'هذا تقدير للسنة الأولى من التملك.',
+      name: 'estimateInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get netIncome {
+    return Intl.message('صافي الدخل', name: 'netIncome', desc: '', args: []);
+  }
+
+  String get maintenance {
+    return Intl.message('الصيانة', name: 'maintenance', desc: '', args: []);
+  }
+
+  String get serviceCharges {
+    return Intl.message(
+      'رسوم الخدمة',
+      name: 'serviceCharges',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get grossRent {
+    return Intl.message(
+      'الإيجار الإجمالي',
+      name: 'grossRent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get serviceFeeNote {
+    return Intl.message(
+      'تشمل رسوم خدمة Divido بنسبة 1.5%',
+      name: 'serviceFeeNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get exploreExitOptions {
+    return Intl.message(
+      'استكشف خيارات الخروج',
+      name: 'exploreExitOptions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get annualAppreciation {
+    return Intl.message(
+      'النمو السنوي',
+      name: 'annualAppreciation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get hideBreakdown {
+    return Intl.message(
+      'إخفاء التفاصيل',
+      name: 'hideBreakdown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get viewProperties {
+    return Intl.message(
+      'عرض العقارات',
+      name: 'viewProperties',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get investmentPlacedMessage {
+    return Intl.message(
+      'تم تنفيذ استثمارك بنجاح.\nيمكنك الآن متابعة أدائه.',
+      name: 'investmentPlacedMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get map {
+    return Intl.message('الخريطة', name: 'map', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

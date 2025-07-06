@@ -2,6 +2,7 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -21,7 +22,6 @@ class ExitOptionsCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header
           Container(
             width: double.infinity,
             padding: EdgeInsets.symmetric(vertical: 12.h),
@@ -33,17 +33,15 @@ class ExitOptionsCard extends StatelessWidget {
               ),
             ),
             child: AppText(
-              'Exit options',
+              S().exitOptions,
               style: font14w700,
               alignment: AlignmentDirectional.center,
             ),
           ),
-
           Padding(
             padding: EdgeInsets.all(32.w),
             child: Column(
               children: [
-                // Exit Window Option
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -53,12 +51,12 @@ class ExitOptionsCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          AppText('Exit Window', style: font14w700),
+                          AppText(S().exitWindow, style: font14w700),
                           SizedBox(height: 4.h),
                           AppText(
-                            'Sell your shares after 1 year via our biannual exit program.',
+                            S().exitWindowDesc,
                             style: font14w500.copyWith(
-                              color: Color(0xff8A8A8A),
+                              color: const Color(0xff8A8A8A),
                             ),
                             overflow: TextOverflow.visible,
                           ),
@@ -66,16 +64,16 @@ class ExitOptionsCard extends StatelessWidget {
                           Row(
                             children: [
                               AppText(
-                                'Explore exit options',
+                                S().exploreExitOptions,
                                 style: font14w400.copyWith(
-                                  color: Color(0xffFF7000),
+                                  color: const Color(0xffFF7000),
                                 ),
                               ),
-                              SizedBox(width: 10),
+                              SizedBox(width: 10.w),
                               Icon(
                                 Icons.arrow_forward_ios,
-                                size: 14,
-                                color: Color(0xffFF7000),
+                                size: 14.sp,
+                                color: const Color(0xffFF7000),
                               ),
                             ],
                           ),
@@ -84,14 +82,11 @@ class ExitOptionsCard extends StatelessWidget {
                     ),
                   ],
                 ),
-
                 SizedBox(height: 20.h),
-
-                // Divider with OR
                 Stack(
                   alignment: Alignment.center,
                   children: [
-                    Divider(color: Colors.grey.shade300, thickness: 1),
+                    Divider(color: Colors.grey.shade300, thickness: 1.h),
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 12.w,
@@ -101,30 +96,26 @@ class ExitOptionsCard extends StatelessWidget {
                         color: Colors.grey.shade200,
                         borderRadius: BorderRadius.circular(20.r),
                       ),
-                      child: Text('or', style: font12w400),
+                      child: Text(S().or, style: font12w400),
                     ),
                   ],
                 ),
-
                 SizedBox(height: 20.h),
-
-                // Full Property Sale
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppSVG(assetName: Assets.twotone),
-
                     SizedBox(width: 12.w),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          AppText('Full Property Sale', style: font14w700),
+                          AppText(S().fullPropertySale, style: font14w700),
                           SizedBox(height: 4.h),
                           AppText(
-                            'You’ll receive your payout after the property is sold.',
+                            S().fullSaleDesc,
                             style: font14w500.copyWith(
-                              color: Color(0xff8A8A8A),
+                              color: const Color(0xff8A8A8A),
                             ),
                             overflow: TextOverflow.visible,
                           ),

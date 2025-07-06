@@ -26,6 +26,7 @@ import 'package:divido/features/setup_profile/presentation/screen/personal_infor
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_face.dart';
 import 'package:divido/features/single_property/presentation/screens/financial_breakdown_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/property_screen.dart';
+import 'package:divido/features/single_property/presentation/screens/virtual_tour_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/full_image_viewer_overlay.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/image_property_galary.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/property_screen_body.dart';

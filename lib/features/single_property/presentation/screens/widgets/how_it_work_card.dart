@@ -21,37 +21,39 @@ class HowItWorkCard extends StatelessWidget {
       },
       {
         'title': S().step2,
-        'description': 'Earn monthly rental income',
-        'actionText': 'We manage everything for you',
+        'description': S().monthlyIncome,
+        'actionText': S().managedForYou,
         'icon': Assets.locationCheck,
         'illustration': Assets.earnMoney,
       },
       {
-        'title': 'Step 3',
-        'description': 'Watch your investment grow',
-        'actionText': 'Gain from value appreciation',
+        'title': S().step3,
+        'description': S().investmentGrowth,
+        'actionText': S().valueAppreciation,
         'icon': Assets.chart,
         'illustration': Assets.investmentGrow,
       },
     ];
 
     return Container(
-      padding: EdgeInsets.only(left: 24.w, right: 24.w, top: 20.h, bottom: 26),
+      padding: EdgeInsets.only(
+        left: 24.w,
+        right: 24.w,
+        top: 20.h,
+        bottom: 26.h,
+      ),
       color: const Color(0xfff4f3f3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header
           Row(
             children: [
-              const Icon(Icons.info_outline_rounded),
+              Icon(Icons.info_outline_rounded, size: 20.sp),
               SizedBox(width: 10.w),
-              AppText('How it works', style: font18w500),
+              AppText(S().howItWorks, style: font18w500),
             ],
           ),
           SizedBox(height: 15.h),
-
-          // Horizontal Steps List
           SizedBox(
             height: 140.h,
             child: ListView.separated(
@@ -63,10 +65,13 @@ class HowItWorkCard extends StatelessWidget {
                 final step = steps[index];
                 return Container(
                   width: 240.w,
-                  padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 18.w,
+                    vertical: 12.h,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(16.r),
                     border: Border.all(color: const Color(0xffCECECE)),
                   ),
                   child: Column(
@@ -74,7 +79,6 @@ class HowItWorkCard extends StatelessWidget {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Step Info
                           Expanded(
                             child: Row(
                               children: [
@@ -109,7 +113,6 @@ class HowItWorkCard extends StatelessWidget {
                           ),
                         ],
                       ),
-
                       SizedBox(height: 22.h),
                       Row(
                         children: [
@@ -118,7 +121,6 @@ class HowItWorkCard extends StatelessWidget {
                           Expanded(
                             child: AppText(
                               step['actionText'],
-                              //  overflow: TextOverflow.visible,
                               style: font10w400.copyWith(
                                 color: const Color(0xFFFF7000),
                               ),

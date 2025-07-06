@@ -2,7 +2,9 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/payment_option_selection_method.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PaymentMethodSectionDefault extends StatefulWidget {
   const PaymentMethodSectionDefault({super.key});
@@ -14,50 +16,45 @@ class PaymentMethodSectionDefault extends StatefulWidget {
 
 class _PaymentMethodSectionDefaultState
     extends State<PaymentMethodSectionDefault> {
-  String selectedMethod = 'wallet'; // wallet | mastercard
+  String selectedMethod = S().wallet;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(33),
+        borderRadius: BorderRadius.circular(33.r),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppText("Payment Method", style: font18w500),
-          const SizedBox(height: 16),
-
+          AppText(S().paymentMethod, style: font18w500),
+          SizedBox(height: 16.h),
           PaymentOptionSelectionMethod(
             isDefault: true,
             assetName: Assets.wallet,
-            title: "Wallet",
-            subtitle: "Default",
-            isSelected: selectedMethod == 'wallet',
+            title: S().wallet,
+            subtitle: S().defaultText,
+            isSelected: selectedMethod == S().wallet,
             onTap: () {
               setState(() {
-                selectedMethod = 'wallet';
+                selectedMethod = S().wallet;
               });
             },
           ),
-
-          const SizedBox(height: 14),
-
-          /// 🟠 Option 2 - Card
+          SizedBox(height: 14.h),
           PaymentOptionSelectionMethod(
             assetName: Assets.creditcard,
-            title: "MasterCard",
+            title: S().masterCard,
             subtitle: "********365",
-            isSelected: selectedMethod == 'card',
+            isSelected: selectedMethod == S().card,
             onTap: () {
               setState(() {
-                selectedMethod = 'card';
+                selectedMethod = S().card;
               });
             },
           ),
-
-          const SizedBox(height: 32),
+          SizedBox(height: 32.h),
         ],
       ),
     );
