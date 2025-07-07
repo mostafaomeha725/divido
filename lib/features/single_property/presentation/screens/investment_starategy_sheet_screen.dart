@@ -14,7 +14,6 @@ class InvestmentStarategySheetScreen {
       onPressed: () {
         GoRouter.of(context).pop();
       },
-      // height: MediaQuery.of(context).size.height * 0.90,
     );
   }
 }

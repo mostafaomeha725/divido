@@ -1,6 +1,8 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void showWishlistMessage(BuildContext context) {
   final overlay = Overlay.of(context);
@@ -10,7 +12,6 @@ void showWishlistMessage(BuildContext context) {
 
   overlay.insert(entry);
 
-  // إخفاء بعد 2.5 ثانية
   Future.delayed(const Duration(seconds: 2), () {
     entry.remove();
   });
@@ -28,54 +29,57 @@ class WishlistMessage extends StatelessWidget {
           color: Colors.transparent,
           child: Container(
             width: MediaQuery.of(context).size.width,
-            margin: const EdgeInsets.only(top: 12, right: 16, left: 16),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            margin: EdgeInsets.only(top: 12.h, right: 16.w, left: 16.w),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+
             decoration: BoxDecoration(
               border: Border.all(color: Colors.grey.shade300),
               color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(16.r),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // ✅ الدائرة الخارجية + الداخلية + الأيقونة
                 Container(
-                  width: 32,
-                  height: 32,
+                  width: 32.w,
+                  height: 32.h,
                   decoration: const BoxDecoration(
-                    color: Color(0xffe9f9f0), // الأخضر الفاتح الخارجي
+                    color: Color(0xffe9f9f0),
                     shape: BoxShape.circle,
                   ),
                   child: Center(
                     child: Container(
-                      width: 20,
-                      height: 20,
+                      width: 20.w,
+                      height: 20.h,
                       decoration: const BoxDecoration(
-                        color: Color(0xff00C566), // الأخضر الداكن الداخلي
+                        color: Color(0xff00C566),
                         shape: BoxShape.circle,
                       ),
-                      child: const Center(
-                        child: Icon(Icons.check, color: Colors.white, size: 14),
+                      child: Center(
+                        child: Icon(
+                          Icons.check,
+                          color: Colors.white,
+                          size: 14.sp,
+                        ),
                       ),
                     ),
                   ),
                 ),
 
-                const SizedBox(width: 12),
+                SizedBox(width: 12.w),
 
-                // ✅ النصوص
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       AppText(
-                        "Added to Wishlist",
+                        S().addedToWishlist,
                         style: font18w500.copyWith(color: Color(0xff1FC16B)),
                       ),
                       SizedBox(height: 4),
                       AppText(
-                        "This property has been saved. You can view it anytime in your wishlist",
+                        S().propertySaved,
                         style: font16w400,
                         overflow: TextOverflow.visible,
                       ),

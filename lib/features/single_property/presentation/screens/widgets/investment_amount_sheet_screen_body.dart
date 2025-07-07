@@ -5,6 +5,7 @@ import 'package:divido/features/single_property/presentation/screens/investment_
 import 'package:divido/features/single_property/presentation/screens/widgets/amount_and_most_popular.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/details_investment_calcaulator.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/payment_method_section_default.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,25 +15,24 @@ class InvestmentAmountSheetScreenBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.w),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AppText(
-              'Amount',
+              S().amount,
               style: font16w400,
               alignment: AlignmentDirectional.center,
             ),
-            SizedBox(height: 28),
-            AmountAndMostPopular(),
-            SizedBox(height: 22),
-
-            DetailsInvestmentCalculator(isSheet: true),
-            SizedBox(height: 36),
-            PaymentMethodSectionDefault(),
+            SizedBox(height: 28.h),
+            const AmountAndMostPopular(),
+            SizedBox(height: 22.h),
+            const DetailsInvestmentCalculator(isSheet: true),
+            SizedBox(height: 36.h),
+            const PaymentMethodSectionDefault(),
             AppButton(
-              text: 'Invest Now (5,000 EGP)',
+              text: S().investNow,
               onPressed: () {
                 InvestmentAmountSuccessfulSheetScreen.investmentAmountSuccessfulSheetScreen(
                   context: context,

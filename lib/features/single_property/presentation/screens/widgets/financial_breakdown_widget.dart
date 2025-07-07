@@ -4,6 +4,7 @@ import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/break_down_text.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -19,19 +20,18 @@ class FinancialBreakdownWidget extends StatelessWidget {
       },
       child: Column(
         children: [
-          SizedBox(height: 16),
+          SizedBox(height: 16.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Row(
               children: [
                 AppSVG(assetName: Assets.coines, color: Colors.black),
                 SizedBox(width: 8.w),
-                AppText('Financial Breakdown', style: font18w700),
+                AppText(S().financialBreakdown, style: font18w700),
               ],
             ),
           ),
-          SizedBox(height: 4),
-
+          SizedBox(height: 4.h),
           Container(
             margin: EdgeInsets.all(16.w),
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -42,11 +42,10 @@ class FinancialBreakdownWidget extends StatelessWidget {
             child: Column(
               children: [
                 SizedBox(height: 12.h),
-                BreakdownText(text: 'Acquisition Price', price: 783.538),
+                BreakdownText(text: S().acquisitionPrice, price: 783.538),
                 Divider(color: Color(0xffDCDCDC)),
                 SizedBox(height: 12.h),
-
-                BreakdownText(text: 'Annual Rental Income', price: 783.538),
+                BreakdownText(text: S().annualIncome, price: 783.538),
               ],
             ),
           ),

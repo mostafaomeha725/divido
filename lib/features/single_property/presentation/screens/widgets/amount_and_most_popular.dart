@@ -3,6 +3,7 @@ import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/price_card_most_popular.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,27 +33,16 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
     });
   }
 
-  Widget _buildCounterButton(IconData icon) {
-    return Container(
-      padding: const EdgeInsets.all(6),
-      decoration: const BoxDecoration(
-        color: Colors.black,
-        shape: BoxShape.circle,
-      ),
-      child: Icon(icon, color: Colors.white, size: 24),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           decoration: BoxDecoration(
             color: const Color(0xfff7f7f7),
             border: Border.all(color: const Color(0xffDCDCDC)),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(16.r),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -85,7 +75,7 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
             AppSVG(assetName: Assets.electric),
             SizedBox(width: 12.w),
             AppText(
-              'Most Popular',
+              S().mostPopular,
               style: font16w700.copyWith(color: const Color(0xffFF7000)),
             ),
           ],
@@ -101,6 +91,14 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
           },
         ),
       ],
+    );
+  }
+
+  Widget _buildCounterButton(IconData icon) {
+    return Container(
+      padding: EdgeInsets.all(6.w),
+      decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+      child: Icon(icon, color: Colors.white, size: 24.sp),
     );
   }
 }

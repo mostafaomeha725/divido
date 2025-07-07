@@ -2,7 +2,9 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DeveloperCard extends StatelessWidget {
   const DeveloperCard({super.key});
@@ -10,33 +12,28 @@ class DeveloperCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16.0),
-
+      padding: EdgeInsets.all(16.w),
       child: Container(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.all(24.w),
         width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Color(0xffDCDCDC)),
+          borderRadius: BorderRadius.circular(20.r),
+          border: Border.all(color: const Color(0xffDCDCDC)),
         ),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AppText('Developer', style: font14w700),
-            const SizedBox(height: 12),
-
+            AppText(S().developer, style: font14w700),
+            SizedBox(height: 12.h),
             ClipRRect(
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(6.r),
               child: AppSVG(assetName: Assets.developerCard),
             ),
-
-            const SizedBox(height: 12),
-
+            SizedBox(height: 12.h),
             AppText(
-              'Focused on creating modern, high-quality residential projects in emerging Dubai neighborhoods, with an emphasis on design excellence.',
-              style: font14w500.copyWith(color: Color(0xff8A8A8A)),
+              S().developerDesc,
+              style: font14w500.copyWith(color: const Color(0xff8A8A8A)),
               overflow: TextOverflow.visible,
             ),
           ],

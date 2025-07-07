@@ -1,4 +1,6 @@
+import 'package:divido/features/single_property/presentation/screens/widgets/break_down_item.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/break_down_section.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -18,50 +20,38 @@ class FinancialBreakdownScreenBody extends StatelessWidget {
         children: [
           SizedBox(height: 16.h),
           BreakdownSection(
-            title: 'Acquisition Price',
+            title: S().acquisitionPrice,
             amount: 'EGP 783,538',
-            breakdownItems: const [
-              BreakdownItem(label: 'Gross Rent', amount: 'EGP 52,250'),
-              BreakdownItem(label: 'Service Charges', amount: '-EGP 6,300'),
-              BreakdownItem(label: 'Maintenance', amount: '-EGP 8,461'),
+            breakdownItems: [
+              BreakdownItem(label: S().grossRent, amount: 'EGP 52,250'),
+              BreakdownItem(label: S().serviceCharges, amount: '-EGP 6,300'),
+              BreakdownItem(label: S().maintenance, amount: '-EGP 8,461'),
               BreakdownItem(
-                label: 'Net income',
+                label: S().netIncome,
                 amount: 'EGP 37,489',
                 highlight: true,
               ),
             ],
-            note: "Includes Divido’s 1.5% service fee",
+            note: S().serviceFeeNote,
           ),
           SizedBox(height: 16.h),
           BreakdownSection(
-            title: 'Annual Income',
+            title: S().annualIncome,
             amount: 'EGP 37,489',
-            breakdownItems: const [
-              BreakdownItem(label: 'Gross rent', amount: 'EGP 52,250'),
-              BreakdownItem(label: 'Service charges', amount: '-EGP 6,300'),
-              BreakdownItem(label: 'Maintenance', amount: '-EGP 8,461'),
+            breakdownItems: [
+              BreakdownItem(label: S().grossRent, amount: 'EGP 52,250'),
+              BreakdownItem(label: S().serviceCharges, amount: '-EGP 6,300'),
+              BreakdownItem(label: S().maintenance, amount: '-EGP 8,461'),
               BreakdownItem(
-                label: 'Net income',
+                label: S().netIncome,
                 amount: 'EGP 37,489',
                 highlight: true,
               ),
             ],
-            note: "This is an estimate for the 1st year of ownership.",
+            note: S().estimateInfo,
           ),
         ],
       ),
     );
   }
-}
-
-class BreakdownItem {
-  final String label;
-  final String amount;
-  final bool highlight;
-
-  const BreakdownItem({
-    required this.label,
-    required this.amount,
-    this.highlight = false,
-  });
 }

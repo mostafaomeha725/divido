@@ -1,10 +1,16 @@
+import 'dart:io';
 import 'package:divido/core/widgets/app_asset.dart';
+import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/appbar_icon_property.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/ios_share_sheet.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/property_galary.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/wishlist_message.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 class FullImageViewerOverlay extends StatefulWidget {
   final List<String> images;
@@ -37,7 +43,7 @@ class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
     );
 
     _offsetAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.2),
+      begin: Offset(0, 0.2),
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
@@ -68,6 +74,24 @@ class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
     }
   }
 
+  Future<void> _shareSelectedImage() async {
+    try {
+      final byteData = await rootBundle.load(selectedImage);
+      final tempDir = await getTemporaryDirectory();
+      final file = File('${tempDir.path}/shared_image.jpg');
+      await file.writeAsBytes(byteData.buffer.asUint8List());
+
+      // ignore: deprecated_member_use
+      await Share.shareXFiles([XFile(file.path)], subject: S().dividoProperty);
+    } catch (e) {
+      debugPrint('${S().errorSharingImage} $e');
+      ScaffoldMessenger.of(
+        // ignore: use_build_context_synchronously
+        context,
+      ).showSnackBar(SnackBar(content: AppText(S().errorSharingImage)));
+    }
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -90,23 +114,26 @@ class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
               ),
             ),
           ),
-
           Positioned(
-            left: 16,
-            top: MediaQuery.of(context).size.height / 2 - 24,
+            left: 16.w,
+            top: MediaQuery.of(context).size.height / 2 - 24.h,
             child: GestureDetector(
               onTap: _goToPreviousImage,
-              child: const CircleAvatar(
+              child: CircleAvatar(
                 backgroundColor: Colors.black45,
-                child: Icon(Icons.arrow_back_ios_new, color: Colors.white),
+                radius: 24.r,
+                child: Icon(
+                  Icons.arrow_back_ios_new,
+                  color: Colors.white,
+                  size: 18.sp,
+                ),
               ),
             ),
           ),
-
           Positioned(
-            top: 50,
-            left: 16,
-            right: 16,
+            top: 50.h,
+            left: 16.w,
+            right: 16.w,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -114,9 +141,7 @@ class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
                   isgalary: true,
                   icon: Icons.arrow_back_ios_new,
                   color: Colors.black,
-                  onTap: () {
-                    GoRouter.of(context).pop();
-                  },
+                  onTap: () => GoRouter.of(context).pop(),
                 ),
                 Row(
                   children: [
@@ -124,50 +149,38 @@ class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
                       icon: Icons.bookmark_border_sharp,
                       isgalary: true,
                       color: Colors.black,
-                      onTap: () {
-                        showWishlistMessage(context);
-                      },
+                      onTap: () => showWishlistMessage(context),
                     ),
-                    SizedBox(width: 12),
+                    SizedBox(width: 12.w),
                     AppbarIconProperty(
                       icon: Icons.share,
                       color: Colors.black,
                       isgalary: true,
-                      onTap: () {
-                        showModalBottomSheet(
-                          context: context,
-                          backgroundColor: Color(0xffe9e9e9),
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(20),
-                            ),
-                          ),
-                          isScrollControlled: true,
-                          builder: (context) => const IOSShareSheet(),
-                        );
-                      },
+                      onTap: _shareSelectedImage,
                     ),
                   ],
                 ),
               ],
             ),
           ),
-          // Right Arrow
           Positioned(
-            right: 16,
-            top: MediaQuery.of(context).size.height / 2 - 24,
+            right: 16.w,
+            top: MediaQuery.of(context).size.height / 2 - 24.h,
             child: GestureDetector(
               onTap: _goToNextImage,
-              child: const CircleAvatar(
+              child: CircleAvatar(
                 backgroundColor: Colors.black45,
-                child: Icon(Icons.arrow_forward_ios, color: Colors.white),
+                radius: 24.r,
+                child: Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.white,
+                  size: 18.sp,
+                ),
               ),
             ),
           ),
-
-          // Gallery thumbnails
           Positioned(
-            bottom: 60,
+            bottom: 60.h,
             left: 0,
             right: 0,
             child: SlideTransition(

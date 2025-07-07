@@ -11,46 +11,43 @@ class InformationPropertyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              children: [
-                InfoItemPropertyCard(
-                  assetName: Assets.investmentTerm,
-                  title: S().investmentTerm,
-                  value: data.investmentTerm,
-                ),
-                SizedBox(height: 16.h),
-                InfoItemPropertyCard(
-                  title: S().netYield,
-                  value: data.netYield,
-                  assetName: Assets.clock,
-                ),
-              ],
-            ),
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            children: [
+              InfoItemPropertyCard(
+                assetName: Assets.investmentTerm,
+                title: S().investmentTerm,
+                value: data.investmentTerm,
+              ),
+              SizedBox(height: 16.h),
+              InfoItemPropertyCard(
+                title: S().netYield,
+                value: data.netYield,
+                assetName: Assets.clock,
+              ),
+            ],
           ),
-          Expanded(
-            child: Column(
-              children: [
-                InfoItemPropertyCard(
-                  title: S().totalReturn,
-                  value: data.totalReturn,
-                  assetName: Assets.totalReturn,
-                ),
-                SizedBox(height: 16.h),
-                InfoItemPropertyCard(
-                  assetName: Assets.annualizedReturn,
-                  title: S().annualizedReturn,
-                  value: data.annualizedReturn,
-                ),
-              ],
-            ),
+        ),
+        Expanded(
+          child: Column(
+            children: [
+              InfoItemPropertyCard(
+                title: S().totalReturn,
+                value: data.totalReturn,
+                assetName: Assets.totalReturn,
+              ),
+              SizedBox(height: 16.h),
+              InfoItemPropertyCard(
+                assetName: Assets.annualizedReturn,
+                title: S().annualizedReturn,
+                value: data.annualizedReturn,
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

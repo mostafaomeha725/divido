@@ -1,6 +1,7 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/financial_breakdown_screen_body.dart';
+import 'package:divido/features/single_property/presentation/screens/widgets/break_down_item.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -46,7 +47,7 @@ class _BreakdownSectionState extends State<BreakdownSection> {
           child: Row(
             children: [
               AppText(
-                isExpanded ? 'Hide breakdown' : 'Show breakdown',
+                isExpanded ? S().hideBreakdown : S().showBreakdown,
                 style: font14w400.copyWith(color: const Color(0xffFF7000)),
               ),
               SizedBox(width: 8.w),
@@ -98,7 +99,7 @@ class _BreakdownSectionState extends State<BreakdownSection> {
                               fontSize: 13.sp,
                             ),
                           ),
-                          if (item.label.toLowerCase() != 'net income') ...[
+                          if (item.label.toLowerCase() != S().netIncome) ...[
                             SizedBox(width: 4.w),
                             Icon(
                               Icons.info_outline,
@@ -109,7 +110,7 @@ class _BreakdownSectionState extends State<BreakdownSection> {
                         ],
                       ),
                     ),
-                    if (item.label.toLowerCase() == 'maintenance')
+                    if (item.label.toLowerCase() == S().maintenance)
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: 8.h),
                         child: Divider(
@@ -133,12 +134,12 @@ class _BreakdownSectionState extends State<BreakdownSection> {
             child: Row(
               children: [
                 Expanded(child: AppText(widget.note, style: font12w500)),
-                if (widget.note != "Includes Divido’s 1.5% service fee")
+                if (widget.note != S().serviceFeeNote)
                   Icon(Icons.info_outline, size: 18.sp, color: Colors.black),
               ],
             ),
           ),
-          if (widget.note == "Includes Divido’s 1.5% service fee")
+          if (widget.note == S().serviceFeeNote)
             Padding(
               padding: EdgeInsets.symmetric(vertical: 8.h),
               child: Divider(color: Colors.grey.shade400, thickness: 0.8),

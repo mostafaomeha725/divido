@@ -2,6 +2,7 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -36,7 +37,7 @@ class GuaranteedCard extends StatelessWidget {
                   AppSVG(assetName: Assets.safety, width: 35.w, height: 35.h),
                   SizedBox(width: 8.w),
                   AppText(
-                    'DIVIDO Rent Guarantee',
+                    S().rentGuarantee,
                     style: font16w600.copyWith(color: Color(0xffFF7000)),
                   ),
                 ],
@@ -44,13 +45,13 @@ class GuaranteedCard extends StatelessWidget {
               Icon(
                 Icons.keyboard_arrow_down_rounded,
                 color: Colors.black,
-                size: 24,
+                size: 24.sp,
               ),
             ],
           ),
           SizedBox(height: 8.h),
           AppText(
-            'First Rent Payout: Guaranteed by July 31, 2025',
+            S().firstRentPayout,
             style: font14w400.copyWith(color: Color(0xffFF7000)),
           ),
         ],

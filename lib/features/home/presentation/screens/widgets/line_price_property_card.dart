@@ -12,36 +12,33 @@ class LinePricePropertyCard extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final totalWidth = constraints.maxWidth;
-        return Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: Stack(
-            children: [
-              Container(
-                height: 8.h,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(4.r),
-                ),
+        return Stack(
+          children: [
+            Container(
+              height: 8.h,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(4.r),
               ),
-              Container(
-                height: 8.h,
-                width: totalWidth * progress,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [
-                      Color(0xFF994300),
-                      Color(0xFFFF7000),
-                      Color(0xFFFF9F54),
-                    ],
-                    stops: [0.0, 0.5481, 0.8798],
-                  ),
-                  borderRadius: BorderRadius.circular(4.r),
+            ),
+            Container(
+              height: 8.h,
+              width: totalWidth * progress,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  colors: [
+                    Color(0xFF994300),
+                    Color(0xFFFF7000),
+                    Color(0xFFFF9F54),
+                  ],
+                  stops: [0.0, 0.5481, 0.8798],
                 ),
+                borderRadius: BorderRadius.circular(4.r),
               ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );

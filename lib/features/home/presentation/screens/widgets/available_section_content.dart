@@ -24,9 +24,20 @@ class AvailableSectionContent extends StatelessWidget {
           style: font18w700,
           textPadding: EdgeInsets.symmetric(horizontal: 28.w),
         ),
-        PropertyCard(),
-        PropertyCard(),
-        PropertyCard(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            children: [
+              PropertyCard(),
+
+              SizedBox(height: 16.h),
+              PropertyCard(),
+              SizedBox(height: 16.h),
+              PropertyCard(),
+              SizedBox(height: 16.h),
+            ],
+          ),
+        ),
       ],
     );
   }

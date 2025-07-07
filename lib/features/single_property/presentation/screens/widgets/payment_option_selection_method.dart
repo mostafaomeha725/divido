@@ -2,6 +2,7 @@ import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PaymentOptionSelectionMethod extends StatelessWidget {
   final String assetName;
@@ -25,61 +26,51 @@ class PaymentOptionSelectionMethod extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        // Icon Box
         Container(
-          width: 32,
-          height: 32,
-          padding: const EdgeInsets.all(4),
+          width: 32.w,
+          height: 32.h,
+          padding: EdgeInsets.all(4.w),
           decoration: BoxDecoration(
+            // ignore: deprecated_member_use
             color: Colors.grey.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(7),
+            borderRadius: BorderRadius.circular(7.r),
           ),
           child: AppSVG(
             assetName: assetName,
             color: Colors.grey,
-            width: 20,
-            height: 18,
+            width: 20.w,
+            height: 18.h,
           ),
         ),
-        const SizedBox(width: 12),
-
-        // Title
+        SizedBox(width: 12.w),
         AppText(title, style: font14w400),
-        const SizedBox(width: 12),
-
-        // Subtitle or badge
+        SizedBox(width: 12.w),
         isDefault
             ? Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
                   color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: BorderRadius.circular(30.r),
                 ),
                 child: AppText(subtitle, style: font12w400),
               )
             : AppText(subtitle, style: font14w400),
-
         const Spacer(),
-
-        // ✅ Equal-size Selection Circle
         GestureDetector(
           onTap: onTap,
           child: Container(
-            width: 22,
-            height: 22,
+            width: 22.w,
+            height: 22.h,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
                 color: isSelected ? const Color(0xFFFF6B00) : Colors.grey,
-                width: 2,
+                width: 2.w,
               ),
               color: isSelected ? const Color(0xFFFF6B00) : Colors.transparent,
             ),
             child: isSelected
-                ? const Icon(Icons.check, color: Colors.white, size: 16)
+                ? Icon(Icons.check, color: Colors.white, size: 16.sp)
                 : null,
           ),
         ),

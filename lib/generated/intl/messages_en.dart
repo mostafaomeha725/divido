@@ -584,5 +584,85 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterPhone": MessageLookupByLibrary.simpleMessage(
       "Enter your phone number to get a reset code.",
     ),
+    "addedToWishlist": MessageLookupByLibrary.simpleMessage(
+      "Added to Wishlist",
+    ),
+    "propertySaved": MessageLookupByLibrary.simpleMessage(
+      "This property has been saved. You can view it anytime in your wishlist",
+    ),
+    "swipeUpDown": MessageLookupByLibrary.simpleMessage(
+      "Swipe up or down\nwith one finger",
+    ),
+    "swipeLeftRight": MessageLookupByLibrary.simpleMessage(
+      "Swipe left or right\nwith one finger",
+    ),
+    "pinchZoom": MessageLookupByLibrary.simpleMessage(
+      "Pinch in or out with\ntwo fingers",
+    ),
+    "default": MessageLookupByLibrary.simpleMessage("Default"),
+    "masterCard": MessageLookupByLibrary.simpleMessage("MasterCard"),
+    "investmentStrategies": MessageLookupByLibrary.simpleMessage(
+      "Our investment strategies",
+    ),
+    "highYield": MessageLookupByLibrary.simpleMessage("High Yield"),
+    "highYieldDesc": MessageLookupByLibrary.simpleMessage(
+      "Properties offering above-average rental income, designed to maximize cash flow.",
+    ),
+    "balanced": MessageLookupByLibrary.simpleMessage("Balanced"),
+    "balancedDesc": MessageLookupByLibrary.simpleMessage(
+      "A well-rounded approach blending consistent income, strong growth potential, and capital protection.",
+    ),
+    "fixNFlip": MessageLookupByLibrary.simpleMessage("Fix n' Flip"),
+    "fixNFlipDesc": MessageLookupByLibrary.simpleMessage(
+      "Buy undervalued properties, renovate, and resell for short-term profit at a higher market price.",
+    ),
+    "okay": MessageLookupByLibrary.simpleMessage("Okay"),
+    "congratulations": MessageLookupByLibrary.simpleMessage("Congratulations!"),
+    "investmentPlaced": MessageLookupByLibrary.simpleMessage(
+      "Your investment has been placed successfully.\nYou can now track its performance.",
+    ),
+    "transactionCompleteTime": MessageLookupByLibrary.simpleMessage(
+      "Your transaction will be completed in ~4 days",
+    ),
+    "amount": MessageLookupByLibrary.simpleMessage("Amount"),
+    "dividoProperty": MessageLookupByLibrary.simpleMessage("Divido Property"),
+    "errorSharingImage": MessageLookupByLibrary.simpleMessage(
+      "Error sharing image",
+    ),
+    "errorSharingImageMsg": MessageLookupByLibrary.simpleMessage(
+      "Error sharing image:",
+    ),
+    "addBookmark": MessageLookupByLibrary.simpleMessage("Add Bookmark"),
+    "addToReadingList": MessageLookupByLibrary.simpleMessage(
+      "Add to Reading List",
+    ),
+    "firstRentPayouttext": MessageLookupByLibrary.simpleMessage(
+      "First Rent Payout",
+    ),
+    "guaranteedDate": MessageLookupByLibrary.simpleMessage(
+      "Guaranteed by July 31, 2025",
+    ),
+    "estimateInfo": MessageLookupByLibrary.simpleMessage(
+      "This is an estimate for the 1st year of ownership.",
+    ),
+    "netIncome": MessageLookupByLibrary.simpleMessage("Net income"),
+    "maintenance": MessageLookupByLibrary.simpleMessage("Maintenance"),
+    "serviceCharges": MessageLookupByLibrary.simpleMessage("Service charges"),
+    "grossRent": MessageLookupByLibrary.simpleMessage("Gross rent"),
+    "serviceFeeNote": MessageLookupByLibrary.simpleMessage(
+      "Includes Divido’s 1.5% service fee",
+    ),
+    "exploreExitOptions": MessageLookupByLibrary.simpleMessage(
+      "Explore exit options",
+    ),
+    "annualAppreciation": MessageLookupByLibrary.simpleMessage(
+      "Annual Appreciation",
+    ),
+    "hideBreakdown": MessageLookupByLibrary.simpleMessage("Hide breakdown"),
+    "viewProperties": MessageLookupByLibrary.simpleMessage("View Properties"),
+    "investmentPlacedMessage": MessageLookupByLibrary.simpleMessage(
+      "Your investment has been placed successfully.\nYou can now track its performance.",
+    ),
+    "map": MessageLookupByLibrary.simpleMessage("Map"),
   };
 }

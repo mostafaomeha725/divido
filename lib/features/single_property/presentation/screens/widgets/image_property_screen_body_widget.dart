@@ -1,12 +1,18 @@
+import 'dart:io';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/widgets/app_asset.dart';
+import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/appbar_icon_property.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/image_property_galary.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/ios_share_sheet.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/property_galary.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/wishlist_message.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:path_provider/path_provider.dart';
 
 class ImagePropertyScreenBodyWidget extends StatefulWidget {
   const ImagePropertyScreenBodyWidget({super.key});
@@ -22,7 +28,7 @@ class _ImagePropertyScreenBodyWidgetState
   late AnimationController _controller;
   late Animation<Offset> _offsetAnimation;
 
-  final double imageHeight = 460;
+  final double imageHeight = 460.h;
   String selectedImage = ImagePropertyGalary.singleProperty[0];
 
   @override
@@ -56,13 +62,30 @@ class _ImagePropertyScreenBodyWidgetState
     context.push(Routes.fullImageViewerScreen, extra: imagePath);
   }
 
+  Future<void> _shareSelectedImage() async {
+    try {
+      final byteData = await rootBundle.load(selectedImage);
+      final tempDir = await getTemporaryDirectory();
+      final file = File('${tempDir.path}/shared_image.jpg');
+      await file.writeAsBytes(byteData.buffer.asUint8List());
+
+      // ignore: deprecated_member_use
+      await Share.shareXFiles([XFile(file.path)], subject: S().dividoProperty);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: AppText(S().errorSharingImage)));
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: imageHeight,
       child: Stack(
         children: [
-          // Background Image
           Positioned(
             top: 0,
             left: 0,
@@ -77,10 +100,8 @@ class _ImagePropertyScreenBodyWidgetState
               ),
             ),
           ),
-
-          // Gallery with Slide Animation
           Positioned(
-            top: imageHeight - 120,
+            top: imageHeight - 120.h,
             left: 0,
             right: 0,
             child: SlideTransition(
@@ -92,12 +113,10 @@ class _ImagePropertyScreenBodyWidgetState
               ),
             ),
           ),
-
-          // Top bar
           Positioned(
-            top: 50,
-            left: 16,
-            right: 16,
+            top: 50.h,
+            left: 16.w,
+            right: 16.w,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -112,22 +131,10 @@ class _ImagePropertyScreenBodyWidgetState
                       icon: Icons.bookmark_border_sharp,
                       onTap: () => showWishlistMessage(context),
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: 12.w),
                     AppbarIconProperty(
                       icon: Icons.share,
-                      onTap: () {
-                        showModalBottomSheet(
-                          context: context,
-                          backgroundColor: const Color(0xffe9e9e9),
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(20),
-                            ),
-                          ),
-                          isScrollControlled: true,
-                          builder: (context) => const IOSShareSheet(),
-                        );
-                      },
+                      onTap: _shareSelectedImage,
                     ),
                   ],
                 ),
