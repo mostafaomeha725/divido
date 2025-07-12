@@ -2279,10 +2279,6 @@ class S {
     );
   }
 
-  String get defaultText {
-    return Intl.message('افتراضي', name: 'defaultText', desc: '', args: []);
-  }
-
   String get masterCard {
     return Intl.message('ماستركارد', name: 'masterCard', desc: '', args: []);
   }
@@ -2524,6 +2520,441 @@ class S {
 
   String get map {
     return Intl.message('الخريطة', name: 'map', desc: '', args: []);
+  }
+
+  String get viewYourInvestments {
+    return Intl.message(
+      'عرض استثماراتك',
+      name: 'viewYourInvestments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get goBack {
+    return Intl.message('الرجوع', name: 'goBack', desc: '', args: []);
+  }
+
+  String get appreciation {
+    return Intl.message(
+      'الزيادة في القيمة',
+      name: 'appreciation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get remove {
+    return Intl.message('إزالة', name: 'remove', desc: '', args: []);
+  }
+
+  String get propertyDescription {
+    return Intl.message(
+      'غرفة نوم واحدة في الغزلان، ذا جرينز (2-206)',
+      name: 'propertyDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get investToUnlock {
+    return Intl.message(
+      'استثمر 5000 جنيه مصري أو أكثر للوصول',
+      name: 'investToUnlock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get total {
+    return Intl.message('الإجمالي', name: 'total', desc: '', args: []);
+  }
+
+  String get investmentPrompt {
+    return Intl.message(
+      'كم ترغب في الاستثمار؟',
+      name: 'investmentPrompt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get keyRisks {
+    return Intl.message(
+      'المخاطر الرئيسية',
+      name: 'keyRisks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get paymentTerms {
+    return Intl.message('شروط الدفع', name: 'paymentTerms', desc: '', args: []);
+  }
+
+  String get keyFacts {
+    return Intl.message(
+      'الحقائق الرئيسية',
+      name: 'keyFacts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get confirmAgreement {
+    return Intl.message(
+      'من خلال تأكيد استثمارك، فإنك توافق على',
+      name: 'confirmAgreement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get iAgree {
+    return Intl.message('أوافق', name: 'iAgree', desc: '', args: []);
+  }
+
+  String get investmentNote {
+    return Intl.message(
+      'يتم استثمارك في عقارات فردية، كل منها يعمل بشكل مستقل وفقًا لظروف السوق. هذا ليس استثمارًا جماعيًا أو مُدارًا.',
+      name: 'investmentNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get totalRentReceived {
+    return Intl.message(
+      'إجمالي الإيجار المستلم',
+      name: 'totalRentReceived',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get lastPayment {
+    return Intl.message(
+      'آخر دفعة (28 يونيو 2025)',
+      name: 'lastPayment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get nextExpectedPayment {
+    return Intl.message(
+      'الدفعة المتوقعة التالية',
+      name: 'nextExpectedPayment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get statusActive {
+    return Intl.message('نشط (6)', name: 'statusActive', desc: '', args: []);
+  }
+
+  String get statusPending {
+    return Intl.message(
+      'قيد الانتظار (2)',
+      name: 'statusPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get likelyRange {
+    return Intl.message(
+      'النطاق المحتمل',
+      name: 'likelyRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get projection {
+    return Intl.message('التوقعات', name: 'projection', desc: '', args: []);
+  }
+
+  String get portfolioValue {
+    return Intl.message(
+      'قيمة المحفظة',
+      name: 'portfolioValue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get propertiesOwned {
+    return Intl.message(
+      'العقارات المملوكة',
+      name: 'propertiesOwned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get occupancyRate {
+    return Intl.message(
+      'معدل الإشغال',
+      name: 'occupancyRate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get totalAppreciation {
+    return Intl.message(
+      'إجمالي الزيادة في القيمة',
+      name: 'totalAppreciation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get rentalPayouts {
+    return Intl.message(
+      'عوائد الإيجار',
+      name: 'rentalPayouts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get myInvestments {
+    return Intl.message(
+      'استثماراتي',
+      name: 'myInvestments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get viewPropertyDetails {
+    return Intl.message(
+      'عرض تفاصيل العقار',
+      name: 'viewPropertyDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get propertyPrice {
+    return Intl.message(
+      'سعر العقار',
+      name: 'propertyPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get earningsOverTime {
+    return Intl.message(
+      'أرباحك مع مرور الوقت',
+      name: 'earningsOverTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get monthlyDeposits {
+    return Intl.message(
+      'الودائع الشهرية',
+      name: 'monthlyDeposits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get portfolioAfter5Years {
+    return Intl.message(
+      'القيمة المتوقعة للمحفظة بعد 5 سنوات',
+      name: 'portfolioAfter5Years',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get monthlyIncomeAfter5Years {
+    return Intl.message(
+      'الدخل الشهري بعد 5 سنوات',
+      name: 'monthlyIncomeAfter5Years',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get chartNote {
+    return Intl.message(
+      'تتضمن هذه الرسوم البيانية الودائع الشهرية، وعائدات الإيجار المعاد استثمارها، وزيادة بنسبة 30٪ في قيمة العقار كل 5 سنوات.',
+      name: 'chartNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get calculatorNote {
+    return Intl.message(
+      'تُظهر هذه الآلة الحاسبة القيم المستقبلية التقديرية بناءً على مدخلات قابلة للتعديل. وهي لغرض التوضيح فقط وليست ضمانًا للنتائج المستقبلية.',
+      name: 'calculatorNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get myProperties {
+    return Intl.message('عقاراتي', name: 'myProperties', desc: '', args: []);
+  }
+
+  String get seeAll {
+    return Intl.message('عرض الكل', name: 'seeAll', desc: '', args: []);
+  }
+
+  String get investedAmount {
+    return Intl.message(
+      'المبلغ المستثمر',
+      name: 'investedAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get currentInvestmentValue {
+    return Intl.message(
+      'قيمة الاستثمار الحالية',
+      name: 'currentInvestmentValue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get ownershipShare {
+    return Intl.message(
+      'حصة الملكية',
+      name: 'ownershipShare',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get expectedNetRentalYield {
+    return Intl.message(
+      'صافي العائد الإيجاري المتوقع',
+      name: 'expectedNetRentalYield',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get profitNote {
+    return Intl.message(
+      'توزيعات الأرباح أقل هذا الشهر بسبب انخفاض الحجوزات في مايو.',
+      name: 'profitNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get kickstartInvestment {
+    return Intl.message(
+      'ابدأ رحلتك الاستثمارية',
+      name: 'kickstartInvestment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get firstInvestmentPrompt {
+    return Intl.message(
+      'ابدأ باستثمارك الأول لتفعيل لوحة التحكم الخاصة بك.',
+      name: 'firstInvestmentPrompt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get startInvestingtohelp {
+    return Intl.message(
+      'دعنا نساعدك على البدء في الاستثمار',
+      name: 'startInvestingtohelp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get getStarted {
+    return Intl.message('ابدأ الآن', name: 'getStarted', desc: '', args: []);
+  }
+
+  String get diversificationNote {
+    return Intl.message(
+      'تم توزيع استثمارك عبر عدة عقارات. يمكنك تخصيصه في أي وقت.',
+      name: 'diversificationNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get bronzeLevel {
+    return Intl.message(
+      'المستوى البرونزي',
+      name: 'bronzeLevel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get currentValuation {
+    return Intl.message(
+      'التقييم الحالي',
+      name: 'currentValuation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get totalRentPaid {
+    return Intl.message(
+      'إجمالي الإيجار المدفوع',
+      name: 'totalRentPaid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get and {
+    return Intl.message('و', name: 'and', desc: '', args: []);
+  }
+
+  String get investmentAmount {
+    return Intl.message(
+      'قيمة الاستثمار',
+      name: 'investmentAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get currentRentalIncome {
+    return Intl.message(
+      'الدخل الإيجاري الحالي',
+      name: 'currentRentalIncome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get monthlyIncomee {
+    return Intl.message(
+      'الدخل الشهري',
+      name: 'monthlyIncomee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get defaultText {
+    return Intl.message('Default', name: 'defaultText', desc: '', args: []);
   }
 }
 

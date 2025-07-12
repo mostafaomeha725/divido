@@ -5,6 +5,11 @@ import 'package:divido/features/auth/presentation/screen/otp_screen.dart';
 import 'package:divido/features/auth/presentation/screen/register_screen.dart';
 import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
 import 'package:divido/features/home/presentation/screens/main_navigation_screen.dart';
+import 'package:divido/features/investment/presentation/screen/checkout_portfolio_screen.dart';
+import 'package:divido/features/investment/presentation/screen/get_started_portfolio_screen.dart';
+import 'package:divido/features/investment/presentation/screen/investment_screen.dart';
+import 'package:divido/features/investment/presentation/screen/portfolio_details_screen.dart';
+import 'package:divido/features/investment/presentation/screen/view_portfolio_amount_details_screen.dart';
 import 'package:divido/features/notification/presentation/screens/complete_account_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/notification_screen.dart';
@@ -26,11 +31,13 @@ import 'package:divido/features/setup_profile/presentation/screen/personal_infor
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_face.dart';
 import 'package:divido/features/single_property/presentation/screens/financial_breakdown_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/property_screen.dart';
+import 'package:divido/features/investment/presentation/screen/view_investment_amount_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/virtual_tour_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/full_image_viewer_overlay.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/image_property_galary.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/property_screen_body.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/similar_properties_section.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/view_investment_amount_screen_body.dart';
 import 'package:divido/features/splash/presentation/screen/on_boarding_screen.dart';
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/add_new_bank_screen.dart';
@@ -313,6 +320,42 @@ final routes = GoRouter(
       path: Routes.virtualTourScreen,
       builder: (context, state) {
         return VirtualTourScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.investmentScreen,
+      builder: (context, state) {
+        return InvestmentScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.viewInvestmentAmountScreen,
+      builder: (context, state) {
+        return ViewInvestmentAmountScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.portofolioDetailsScreen,
+      builder: (context, state) {
+        return PortfolioDetailsScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.getStartedPortofolioScreen,
+      builder: (context, state) {
+        return GetStartedPortfolioScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.checkoutPortofolioScreen,
+      builder: (context, state) {
+        return CheckoutPortfolioScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.viewPortfolioAmountDetailsScreen,
+      builder: (context, state) {
+        return ViewPortfolioAmountDetailsScreen();
       },
     ),
 

@@ -268,5 +268,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "youreAlmostDone": MessageLookupByLibrary.simpleMessage(
       "لقد أوشكت على الانتهاء!",
     ),
+    "and": MessageLookupByLibrary.simpleMessage("و"),
+
+    "totalRentalIncome": MessageLookupByLibrary.simpleMessage(
+      "إجمالي الدخل الإيجاري",
+    ),
+    "defaultText": MessageLookupByLibrary.simpleMessage("افتراضي"),
   };
 }

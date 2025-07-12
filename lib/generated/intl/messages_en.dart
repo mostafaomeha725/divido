@@ -599,7 +599,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "pinchZoom": MessageLookupByLibrary.simpleMessage(
       "Pinch in or out with\ntwo fingers",
     ),
-    "default": MessageLookupByLibrary.simpleMessage("Default"),
     "masterCard": MessageLookupByLibrary.simpleMessage("MasterCard"),
     "investmentStrategies": MessageLookupByLibrary.simpleMessage(
       "Our investment strategies",
@@ -664,5 +663,112 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your investment has been placed successfully.\nYou can now track its performance.",
     ),
     "map": MessageLookupByLibrary.simpleMessage("Map"),
+    "viewYourInvestments": MessageLookupByLibrary.simpleMessage(
+      "View Your Investments",
+    ),
+    "goBack": MessageLookupByLibrary.simpleMessage("Go Back"),
+    "appreciation": MessageLookupByLibrary.simpleMessage("Appreciation"),
+    "remove": MessageLookupByLibrary.simpleMessage("Remove"),
+    "propertyDescription": MessageLookupByLibrary.simpleMessage(
+      "1 Bed in Al Ghozlan, The Greens (2-206)",
+    ),
+    "investToUnlock": MessageLookupByLibrary.simpleMessage(
+      "Invest EGP 5,000 or more to unlock",
+    ),
+    "total": MessageLookupByLibrary.simpleMessage("Total"),
+    "investmentPrompt": MessageLookupByLibrary.simpleMessage(
+      "How much would you like to invest?",
+    ),
+    "keyRisks": MessageLookupByLibrary.simpleMessage("Key Risks"),
+    "paymentTerms": MessageLookupByLibrary.simpleMessage("Payment Terms"),
+    "keyFacts": MessageLookupByLibrary.simpleMessage("Key Facts"),
+    "confirmAgreement": MessageLookupByLibrary.simpleMessage(
+      "By confirming your investment, you agree to our",
+    ),
+    "iAgree": MessageLookupByLibrary.simpleMessage("I Agree"),
+    "investmentNote": MessageLookupByLibrary.simpleMessage(
+      "Your investment is made in individual properties, each performing independently based on market conditions. This is not a collective or managed investment.",
+    ),
+    "totalRentReceived": MessageLookupByLibrary.simpleMessage(
+      "Total Rent Received",
+    ),
+    "lastPayment": MessageLookupByLibrary.simpleMessage(
+      "Last Payment (28th Jun 25)",
+    ),
+    "nextExpectedPayment": MessageLookupByLibrary.simpleMessage(
+      "Next Expected Payment",
+    ),
+    "statusActive": MessageLookupByLibrary.simpleMessage("Active (6)"),
+    "statusPending": MessageLookupByLibrary.simpleMessage("Pending (2)"),
+    "likelyRange": MessageLookupByLibrary.simpleMessage("Likely range"),
+    "projection": MessageLookupByLibrary.simpleMessage("Projection"),
+    "portfolioValue": MessageLookupByLibrary.simpleMessage("Portfolio Value"),
+    "propertiesOwned": MessageLookupByLibrary.simpleMessage("Properties Owned"),
+    "occupancyRate": MessageLookupByLibrary.simpleMessage("Occupancy Rate"),
+    "totalAppreciation": MessageLookupByLibrary.simpleMessage(
+      "Total Appreciation",
+    ),
+    "rentalPayouts": MessageLookupByLibrary.simpleMessage("Rental Payouts"),
+    "myInvestments": MessageLookupByLibrary.simpleMessage("My Investments"),
+    "viewPropertyDetails": MessageLookupByLibrary.simpleMessage(
+      "View Property Details",
+    ),
+    "propertyPrice": MessageLookupByLibrary.simpleMessage("Property price"),
+    "earningsOverTime": MessageLookupByLibrary.simpleMessage(
+      "Your Earnings Over Time",
+    ),
+    "monthlyDeposits": MessageLookupByLibrary.simpleMessage("Monthly Deposits"),
+    "portfolioAfter5Years": MessageLookupByLibrary.simpleMessage(
+      "Projected Portfolio After 5 Years",
+    ),
+    "monthlyIncomeAfter5Years": MessageLookupByLibrary.simpleMessage(
+      "Monthly Income After 5 Years",
+    ),
+    "chartNote": MessageLookupByLibrary.simpleMessage(
+      "This chart includes monthly deposits, reinvested rental income, and a 30% property value increase every 5 years.",
+    ),
+    "calculatorNote": MessageLookupByLibrary.simpleMessage(
+      "This calculator shows estimated future values based on adjustable inputs. It's for illustration only and not a guarantee of future results.",
+    ),
+    "myProperties": MessageLookupByLibrary.simpleMessage("My Properties"),
+    "seeAll": MessageLookupByLibrary.simpleMessage("See All"),
+    "investedAmount": MessageLookupByLibrary.simpleMessage("Invested Amount"),
+    "currentInvestmentValue": MessageLookupByLibrary.simpleMessage(
+      "Current Investment Value",
+    ),
+    "ownershipShare": MessageLookupByLibrary.simpleMessage("Ownership Share"),
+    "expectedNetRentalYield": MessageLookupByLibrary.simpleMessage(
+      "Expected Net Rental Yield",
+    ),
+    "profitNote": MessageLookupByLibrary.simpleMessage(
+      "Profit distributions are lower this month due to decreased bookings in May.",
+    ),
+    "kickstartInvestment": MessageLookupByLibrary.simpleMessage(
+      "Kickstart Your Investment Journey",
+    ),
+    "firstInvestmentPrompt": MessageLookupByLibrary.simpleMessage(
+      "Start with your first investment to activate your dashboard.",
+    ),
+    "startInvestingtohelp": MessageLookupByLibrary.simpleMessage(
+      "Let’s help you start investing",
+    ),
+    "getStarted": MessageLookupByLibrary.simpleMessage("Get started"),
+    "diversificationNote": MessageLookupByLibrary.simpleMessage(
+      "Your investment has been spread across multiple properties. You can customize it anytime.",
+    ),
+    "bronzeLevel": MessageLookupByLibrary.simpleMessage("Bronze Level"),
+    "currentValuation": MessageLookupByLibrary.simpleMessage(
+      "Current Valuation",
+    ),
+    "totalRentPaid": MessageLookupByLibrary.simpleMessage("Total Rent Paid"),
+    "currentRentalIncome": MessageLookupByLibrary.simpleMessage(
+      "Current Rental Income",
+    ),
+    "monthlyIncomee": MessageLookupByLibrary.simpleMessage("Monthly Income"),
+
+    "investmentAmount": MessageLookupByLibrary.simpleMessage(
+      "Investment Amount",
+    ),
+    "defaultText": MessageLookupByLibrary.simpleMessage("Default"),
   };
 }

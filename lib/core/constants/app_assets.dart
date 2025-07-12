@@ -127,9 +127,21 @@ class Assets {
   static const String earnMoney = "assets/svg/earnMoney.svg";
   static const String investmentGrow = "assets/svg/investment grow.svg";
   static const String chart = "assets/svg/chart.svg";
+  //Assets for investment screen
+  static const String building = "assets/svg/building.svg";
+  static const String portfolioValue = "assets/svg/PortfolioValue.svg";
+  static const String graphup = "assets/svg/Total Appreciation.svg";
+  static const String totalRentalIncome = "assets/svg/TotalRentalIncome.svg";
+  static const String totalAppreciation = "assets/svg/TotalAppreciation.svg";
+  static const String graph = "assets/svg/graph.svg";
+  static const String monthlyIncome = "assets/svg/MonthlyIncome.svg";
+  static const String addtolist = "assets/svg/addtolist.svg";
+  static const String getStarted = "assets/svg/getStarted.png";
 
   static const String mail = "assets/svg/mail.png";
   static const String dividoShare = "assets/svg/DividoShare.svg";
+  static const String sliver = "assets/svg/sliver.png";
+  static const String delete = "assets/svg/delete.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

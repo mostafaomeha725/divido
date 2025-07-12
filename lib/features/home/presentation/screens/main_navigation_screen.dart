@@ -3,6 +3,7 @@ import 'package:divido/core/theme/styles.dart';
 import 'package:divido/features/home/presentation/screens/home_screen.dart';
 import 'package:divido/features/home/presentation/screens/widgets/all_appbar_main_navigation_screen.dart';
 import 'package:divido/features/home/presentation/screens/widgets/icon_main_navigation_screen.dart';
+import 'package:divido/features/investment/presentation/screen/investment_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/wallet_screen.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   final List<Widget> _screens = [
     HomeScreen(),
     WalletScreen(),
-    Center(child: Text('Investments')),
+    InvestmentScreen(),
     Center(child: Text('Rewards')),
     Center(child: Text('Profile')),
   ];
@@ -32,6 +33,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: buildMainAppBar(_currentIndex),
       body: _screens[_currentIndex],
       bottomNavigationBar: Container(
