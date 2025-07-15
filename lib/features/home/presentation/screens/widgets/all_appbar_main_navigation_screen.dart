@@ -13,11 +13,6 @@ PreferredSizeWidget? buildMainAppBar(int currentIndex) {
         automaticallyImplyLeading: false,
         title: WalletAppbar(),
       );
-    case 2:
-      return AppBar(
-        automaticallyImplyLeading: false,
-        title: const Text('Investments'),
-      );
     case 3:
       return AppBar(
         automaticallyImplyLeading: false,

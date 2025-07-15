@@ -8,8 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AmountAndMostPopular extends StatefulWidget {
-  const AmountAndMostPopular({super.key});
-
+  const AmountAndMostPopular({super.key, this.isinvestment = true});
+  final bool isinvestment;
   @override
   State<AmountAndMostPopular> createState() => _AmountAndMostPopularState();
 }
@@ -68,28 +68,36 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
             ],
           ),
         ),
-        SizedBox(height: 16.h),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AppSVG(assetName: Assets.electric),
-            SizedBox(width: 12.w),
-            AppText(
-              S().mostPopular,
-              style: font16w700.copyWith(color: const Color(0xffFF7000)),
-            ),
-          ],
-        ),
-        SizedBox(height: 12.h),
-        PriceCardMostPopular(
-          amounts: presetAmounts,
-          selectedAmount: selectedAmount,
-          onSelect: (int? value) {
-            setState(() {
-              selectedAmount = value ?? 0;
-            });
-          },
-        ),
+        widget.isinvestment
+            ? Column(
+                children: [
+                  SizedBox(height: 16.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AppSVG(assetName: Assets.electric),
+                      SizedBox(width: 12.w),
+                      AppText(
+                        S().mostPopular,
+                        style: font16w700.copyWith(
+                          color: const Color(0xffFF7000),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 12.h),
+                  PriceCardMostPopular(
+                    amounts: presetAmounts,
+                    selectedAmount: selectedAmount,
+                    onSelect: (int? value) {
+                      setState(() {
+                        selectedAmount = value ?? 0;
+                      });
+                    },
+                  ),
+                ],
+              )
+            : SizedBox(),
       ],
     );
   }

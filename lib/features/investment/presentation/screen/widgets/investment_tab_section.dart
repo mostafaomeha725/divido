@@ -1,0 +1,178 @@
+import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/chart_widget.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/get_started_card.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/income_summary_widget.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/mini_card.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/portfolio_chart.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/portfolio_value_card.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/projection_legend.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/property_list_screen.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/styled_dropdown.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/time_range_selector_widget.dart';
+import 'package:divido/features/investment/presentation/screen/widgets/top_numbers_row.dart';
+import 'package:divido/features/single_property/presentation/screens/widgets/amount_and_most_popular.dart';
+import 'package:divido/generated/l10n.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class InvestmentTabSection extends StatefulWidget {
+  const InvestmentTabSection({super.key});
+
+  @override
+  State<InvestmentTabSection> createState() => _InvestmentTabSectionState();
+}
+
+class _InvestmentTabSectionState extends State<InvestmentTabSection> {
+  String selectedRange = '1M';
+  int selectedNumber = 16;
+
+  Map<String, List<FlSpot>> chartDataByRange = {
+    '1D': [FlSpot(1, 100), FlSpot(2, 200), FlSpot(3, 150)],
+    '1M': [
+      FlSpot(1, 200),
+      FlSpot(2, 300),
+      FlSpot(3, 500),
+      FlSpot(4, 450),
+      FlSpot(5, 800),
+      FlSpot(6, 600),
+      FlSpot(7, 900),
+      FlSpot(8, 1000),
+      FlSpot(9, 1150),
+      FlSpot(10, 1100),
+      FlSpot(11, 1300),
+    ],
+    '3M': [FlSpot(1, 300), FlSpot(2, 400), FlSpot(3, 700), FlSpot(4, 600)],
+    '1Y': [FlSpot(1, 500), FlSpot(2, 1000), FlSpot(3, 1300)],
+    '3Y': [FlSpot(1, 800), FlSpot(2, 1200), FlSpot(3, 1500)],
+    '5Y': [FlSpot(1, 1000), FlSpot(2, 1700), FlSpot(3, 1800)],
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Container(height: 80.h, color: const Color(0xfffff7ef)),
+          PortfolioValueCard(),
+          SizedBox(height: 30.h),
+          TopNumbersRow(),
+          SizedBox(height: 20.h),
+          ChartWidget(
+            selectedRange: selectedRange,
+            chartDataByRange: chartDataByRange,
+          ),
+          SizedBox(height: 20.h),
+          Divider(color: Colors.grey.shade300),
+          SizedBox(height: 20.h),
+          TimeRangeSelectorWidget(),
+          SizedBox(height: 20.h),
+          IncomeSummaryWidget(),
+          SizedBox(height: 20.h),
+          GetStartedCard(),
+          SizedBox(height: 20.h),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: AppText(S().earningsOverTime, style: font18w700),
+          ),
+          Container(
+            margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+            padding: EdgeInsets.all(20.w),
+            decoration: BoxDecoration(
+              color: const Color(0xC2EBEBEB),
+              borderRadius: BorderRadius.circular(20.r),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(S().monthlyDeposits, style: font14w400),
+                SizedBox(height: 24.h),
+                AmountAndMostPopular(isinvestment: false),
+                SizedBox(height: 16.h),
+                Row(
+                  children: [
+                    MiniCard(
+                      title: 'EGP 397,700',
+                      subtitle: S().portfolioAfter5Years,
+                      icon: Assets.money,
+                      isearn: true,
+                    ),
+                    SizedBox(width: 12.w),
+                    MiniCard(
+                      title: 'EGP 1,711',
+                      subtitle: S().monthlyIncomeAfter5Years,
+                      icon: Assets.graph,
+                      isearn: true,
+                    ),
+                  ],
+                ),
+                SizedBox(height: 24.h),
+                const PortfolioChart(),
+                Row(children: []),
+                SizedBox(height: 20.h),
+                ProjectionLegend(),
+                SizedBox(height: 24.h),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: StyledDropdown(
+                        items: ['5 years', '10 years', '15 years'],
+                        initialValue: '5 years',
+                        onChanged: (val) {},
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: StyledDropdown(
+                        items: [
+                          '6% Net Yield',
+                          '8% Net Yield',
+                          '10% Net Yield',
+                        ],
+                        initialValue: '6% Net Yield',
+                        onChanged: (val) {},
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 16.h),
+                AppText(
+                  S().chartNote,
+                  style: font12w400,
+                  overflow: TextOverflow.visible,
+                ),
+                SizedBox(height: 12.h),
+                Divider(color: Colors.grey, thickness: 0.4),
+                SizedBox(height: 12.h),
+                AppText(
+                  S().calculatorNote,
+                  style: font12w400,
+                  overflow: TextOverflow.visible,
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 16.h),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                AppText(S().myProperties, style: font18w700),
+                AppText(
+                  S().seeAll,
+                  style: font16w400.copyWith(color: const Color(0xffFF7000)),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 6.h),
+          SizedBox(height: 460.h, child: const PropertyListScreen()),
+        ],
+      ),
+    );
+  }
+}

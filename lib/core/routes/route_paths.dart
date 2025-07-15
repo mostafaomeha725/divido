@@ -48,6 +48,13 @@ class Routes {
   static const fullImageViewerScreen = '/full-image-viewer-screen';
   static const financialBreakdownScreen = '/financial-Breakdown-screen';
   static const virtualTourScreen = '/virtual-tour-screen';
+  static const investmentScreen = '/investment-screen';
+  static const viewInvestmentAmountScreen = '/view-investment-Amount-screen';
+  static const portofolioDetailsScreen = '/portofolio-Details-screen';
+  static const getStartedPortofolioScreen = '/Getstarted-portofolio-screen';
+  static const checkoutPortofolioScreen = '/Checkout-portofolio-screen';
+  static const viewPortfolioAmountDetailsScreen =
+      '/view-portofolio-amount-details-screen';
 
   static const singleDepartmentScreen = '/sub_departments';
   static const subDepartmentsAdsScreen = '/sub_departments_ads';

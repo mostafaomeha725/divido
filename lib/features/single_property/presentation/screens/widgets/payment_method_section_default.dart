@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PaymentMethodSectionDefault extends StatefulWidget {
-  const PaymentMethodSectionDefault({super.key});
-
+  const PaymentMethodSectionDefault({super.key, this.istrue = true});
+  final bool istrue;
   @override
   State<PaymentMethodSectionDefault> createState() =>
       _PaymentMethodSectionDefaultState();
@@ -22,7 +22,7 @@ class _PaymentMethodSectionDefaultState
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: widget.istrue ? Colors.white : null,
         borderRadius: BorderRadius.circular(33.r),
       ),
       child: Column(
