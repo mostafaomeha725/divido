@@ -101,6 +101,7 @@ class ButtonLeftIcon extends StatelessWidget implements Equatable {
                       SizedBox(width: gapLeadingText!),
                     AppText(
                       text,
+                      textPadding: EdgeInsets.only(top: 4),
                       alignment: AlignmentDirectional.center,
                       maxLines: 1,
                       textHeight: textHeight.r,

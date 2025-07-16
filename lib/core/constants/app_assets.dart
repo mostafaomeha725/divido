@@ -142,6 +142,14 @@ class Assets {
   static const String dividoShare = "assets/svg/DividoShare.svg";
   static const String sliver = "assets/svg/sliver.png";
   static const String delete = "assets/svg/delete.svg";
+  //Assets for rewards screen
+  static const String silver = "assets/svg/silver.png";
+  static const String love = "assets/svg/love.png";
+  static const String gold = "assets/svg/gold.png";
+  static const String discount = "assets/svg/discount.svg";
+  static const String hugeiconsDiscount = "assets/svg/hugeicons_discount.svg";
+
+  static const String bronze = "assets/svg/bronze.png";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

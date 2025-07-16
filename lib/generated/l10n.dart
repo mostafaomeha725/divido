@@ -2956,6 +2956,203 @@ class S {
   String get defaultText {
     return Intl.message('Default', name: 'defaultText', desc: '', args: []);
   }
+
+  String get referrals {
+    return Intl.message('الإحالات', name: 'referrals', desc: '', args: []);
+  }
+
+  String get rewardsEarned {
+    return Intl.message(
+      'المكافآت المكتسبة',
+      name: 'rewardsEarned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get cashback {
+    return Intl.message('استرداد نقدي', name: 'cashback', desc: '', args: []);
+  }
+
+  String get promotions {
+    return Intl.message('العروض', name: 'promotions', desc: '', args: []);
+  }
+
+  String get bronze {
+    return Intl.message('برونزي', name: 'bronze', desc: '', args: []);
+  }
+
+  String get silver {
+    return Intl.message('فضي', name: 'silver', desc: '', args: []);
+  }
+
+  String get shareLink {
+    return Intl.message('مشاركة الرابط', name: 'shareLink', desc: '', args: []);
+  }
+
+  String get yourReferralStats {
+    return Intl.message(
+      'إحصائيات الإحالة الخاصة بك',
+      name: 'yourReferralStats',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get inviteAFriendTitle {
+    return Intl.message(
+      'ادعُ صديقًا',
+      name: 'inviteAFriendTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get inviteAFriendDesc {
+    return Intl.message(
+      'شارك رابط الدعوة أدناه.',
+      name: 'inviteAFriendDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get theyGet150Title {
+    return Intl.message(
+      'سيحصل على 150 جنيه',
+      name: 'theyGet150Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get theyGet150Desc {
+    return Intl.message(
+      'عند التسجيل وإكمال البيانات.',
+      name: 'theyGet150Desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get youGet150Title {
+    return Intl.message(
+      'ستحصل على 150 جنيه',
+      name: 'youGet150Title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get youGet150Desc {
+    return Intl.message(
+      'عند استثماره 2,000 جنيه أو أكثر.',
+      name: 'youGet150Desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get bonusNote {
+    return Intl.message(
+      'ستحصل على المكافأة بعد اكتمال التمويل.',
+      name: 'bonusNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get friendsJoined {
+    return Intl.message(
+      'الأصدقاء الذين انضموا',
+      name: 'friendsJoined',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get friendsInvested {
+    return Intl.message(
+      'الأصدقاء الذين استثمروا',
+      name: 'friendsInvested',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get referAndEarn {
+    return Intl.message('ادعُ واربح', name: 'referAndEarn', desc: '', args: []);
+  }
+
+  String get referAndEarnDesc {
+    return Intl.message(
+      'ادعُ صديقًا وستحصلان على 150 جنيه عند استثماره 2,000 جنيه أو أكثر.',
+      name: 'referAndEarnDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get invested {
+    return Intl.message('استثمر', name: 'invested', desc: '', args: []);
+  }
+
+  String get referralBonus {
+    return Intl.message(
+      'مكافأة إحالة 10 جنيه',
+      name: 'referralBonus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get cashbackRate {
+    return Intl.message(
+      '0.5% استرداد نقدي',
+      name: 'cashbackRate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get supportAccess {
+    return Intl.message(
+      'الوصول للدعم الأساسي',
+      name: 'supportAccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get gold {
+    return Intl.message('ذهبي', name: 'gold', desc: '', args: []);
+  }
+
+  String get locked {
+    return Intl.message('مقفل', name: 'locked', desc: '', args: []);
+  }
+
+  String get currents {
+    return Intl.message('الحالي', name: 'current', desc: '', args: []);
+  }
+
+  String get zeroInvested {
+    return Intl.message(
+      '٠.٠٠ جنيه مستثمر',
+      name: 'zeroInvested',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get nineNineNineInvested {
+    return Intl.message(
+      '٩٩٩ جنيه مستثمر',
+      name: 'nineNineNineInvested',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

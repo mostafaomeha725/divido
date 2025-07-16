@@ -21,6 +21,7 @@ import 'package:divido/features/contact_support/presentation/screens/chat_with_s
 
 import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
 import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
+import 'package:divido/features/rewards/presentation/screen/referrals_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/agreement_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_info_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_screen.dart';
@@ -356,6 +357,13 @@ final routes = GoRouter(
       path: Routes.viewPortfolioAmountDetailsScreen,
       builder: (context, state) {
         return ViewPortfolioAmountDetailsScreen();
+      },
+    ),
+
+    GoRoute(
+      path: Routes.referralsScreen,
+      builder: (context, state) {
+        return ReferralsScreen();
       },
     ),
 
