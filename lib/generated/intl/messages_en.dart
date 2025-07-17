@@ -770,5 +770,53 @@ class MessageLookup extends MessageLookupByLibrary {
       "Investment Amount",
     ),
     "defaultText": MessageLookupByLibrary.simpleMessage("Default"),
+    "referrals": MessageLookupByLibrary.simpleMessage("Referrals"),
+    "rewardsEarned": MessageLookupByLibrary.simpleMessage("Rewards Earned"),
+    "cashback": MessageLookupByLibrary.simpleMessage("Cashback"),
+    "promotions": MessageLookupByLibrary.simpleMessage("Promotions"),
+    "bronze": MessageLookupByLibrary.simpleMessage("Bronze"),
+    "silver": MessageLookupByLibrary.simpleMessage("Silver"),
+    "shareLink": MessageLookupByLibrary.simpleMessage("Share Link"),
+    "yourReferralStats": MessageLookupByLibrary.simpleMessage(
+      "Your Referral Stats",
+    ),
+    "inviteAFriendTitle": MessageLookupByLibrary.simpleMessage(
+      "Invite a Friend",
+    ),
+    "inviteAFriendDesc": MessageLookupByLibrary.simpleMessage(
+      "Share your invite link below.",
+    ),
+    "theyGet150Title": MessageLookupByLibrary.simpleMessage("They get 150 EGP"),
+    "theyGet150Desc": MessageLookupByLibrary.simpleMessage(
+      "When they sign up and complete onboarding.",
+    ),
+    "youGet150Title": MessageLookupByLibrary.simpleMessage("You get 150 EGP"),
+    "youGet150Desc": MessageLookupByLibrary.simpleMessage(
+      "When they invest 2,000 EGP or more.",
+    ),
+    "bonusNote": MessageLookupByLibrary.simpleMessage(
+      "You’ll receive your bonus after the investment is funded and completed.",
+    ),
+    "friendsJoined": MessageLookupByLibrary.simpleMessage("Friends Joined"),
+    "friendsInvested": MessageLookupByLibrary.simpleMessage("Friends Invested"),
+    "referAndEarn": MessageLookupByLibrary.simpleMessage("Refer & Earn"),
+    "referAndEarnDesc": MessageLookupByLibrary.simpleMessage(
+      "Invite a friend and you’ll both earn 150 EGP when they invest 2,000 EGP or more.",
+    ),
+    "invested": MessageLookupByLibrary.simpleMessage("invested"),
+    "referralBonus": MessageLookupByLibrary.simpleMessage(
+      "EGP 10 Referral Bonus",
+    ),
+    "cashbackRate": MessageLookupByLibrary.simpleMessage("0.5% Cashback"),
+    "supportAccess": MessageLookupByLibrary.simpleMessage(
+      "Basic support access",
+    ),
+    "gold": MessageLookupByLibrary.simpleMessage("Gold"),
+    "locked": MessageLookupByLibrary.simpleMessage("Locked"),
+    "current": MessageLookupByLibrary.simpleMessage("Current"),
+    "zeroInvested": MessageLookupByLibrary.simpleMessage("0.00 EGP invested"),
+    "nineNineNineInvested": MessageLookupByLibrary.simpleMessage(
+      "999 EGP invested",
+    ),
   };
 }

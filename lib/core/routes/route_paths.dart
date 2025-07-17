@@ -55,6 +55,7 @@ class Routes {
   static const checkoutPortofolioScreen = '/Checkout-portofolio-screen';
   static const viewPortfolioAmountDetailsScreen =
       '/view-portofolio-amount-details-screen';
+  static const referralsScreen = '/referrals-screen';
 
   static const singleDepartmentScreen = '/sub_departments';
   static const subDepartmentsAdsScreen = '/sub_departments_ads';
