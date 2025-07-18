@@ -36,4 +36,12 @@ class PreferencesStorage {
   bool isEnglish() => getCurrentLanguage() == "en";
 
   bool isArabic() => getCurrentLanguage() == "ar";
+
+  String getCurrentCurrency() {
+    return _preferences.getString(PreferencesKeys.currentCurrency.name) ??
+        "EGP";
+  }
+
+  bool isEGP() => getCurrentCurrency() == "EGP";
+  bool isUSD() => getCurrentCurrency() == "USD";
 }

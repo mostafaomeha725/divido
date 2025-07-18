@@ -1,5 +1,6 @@
 enum PreferencesKeys {
   currentLanguage,
+  currentCurrency,
   fcmToken,
   uuid,
   name,

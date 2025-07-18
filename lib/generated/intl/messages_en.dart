@@ -818,5 +818,85 @@ class MessageLookup extends MessageLookupByLibrary {
     "nineNineNineInvested": MessageLookupByLibrary.simpleMessage(
       "999 EGP invested",
     ),
+    "securityPrivacy": MessageLookupByLibrary.simpleMessage(
+      "Security & Privacy",
+    ),
+    "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+    "learnWithDivido": MessageLookupByLibrary.simpleMessage(
+      "Learn with Divido",
+    ),
+    "savedProperties": MessageLookupByLibrary.simpleMessage("Saved Properties"),
+    "myAccount": MessageLookupByLibrary.simpleMessage("My Account"),
+    "sendUsMessage": MessageLookupByLibrary.simpleMessage("Send us a message"),
+    "needHelpUpdatingInfo": MessageLookupByLibrary.simpleMessage(
+      "Need help updating information?",
+    ),
+    "deleteAccount": MessageLookupByLibrary.simpleMessage(
+      "Delete Your Account?",
+    ),
+    "deleteAccountWarning": MessageLookupByLibrary.simpleMessage(
+      "This will permanently remove your account data.",
+    ),
+    "deleteAccountConfirm": MessageLookupByLibrary.simpleMessage(
+      "This action cannot be undone.",
+    ),
+    "keepMyAccount": MessageLookupByLibrary.simpleMessage("Keep My Account"),
+    "deleteMyAccount": MessageLookupByLibrary.simpleMessage(
+      "Delete My Account",
+    ),
+    "logout": MessageLookupByLibrary.simpleMessage("Logout"),
+    "version": MessageLookupByLibrary.simpleMessage("Version"),
+    "update": MessageLookupByLibrary.simpleMessage("Update"),
+    "lessonsCompleted": MessageLookupByLibrary.simpleMessage(
+      "Lessons Completed",
+    ),
+    "language": MessageLookupByLibrary.simpleMessage("Language"),
+    "currency": MessageLookupByLibrary.simpleMessage("Currency"),
+    "enablePushNotifications": MessageLookupByLibrary.simpleMessage(
+      "Enable Push Notifications",
+    ),
+    "enablePushNotificationsDesc": MessageLookupByLibrary.simpleMessage(
+      "Enable push notifications to stay updated on your investments in real time.",
+    ),
+    "learn": MessageLookupByLibrary.simpleMessage("Learn"),
+    "stories": MessageLookupByLibrary.simpleMessage("Stories"),
+    "insights": MessageLookupByLibrary.simpleMessage("Insights"),
+    "dividoVoices": MessageLookupByLibrary.simpleMessage("Divido’s Voices"),
+
+    "seeOthersGoals": MessageLookupByLibrary.simpleMessage(
+      "See how others reached their goals.",
+    ),
+    "selectCurrency": MessageLookupByLibrary.simpleMessage(
+      "Select Your Currency",
+    ),
+    "preferences": MessageLookupByLibrary.simpleMessage("Preferences"),
+    "occupation": MessageLookupByLibrary.simpleMessage("Occupation"),
+    "employe": MessageLookupByLibrary.simpleMessage("I’m Employed"),
+    "mobileNumber": MessageLookupByLibrary.simpleMessage("Mobile number"),
+    "emailAddress": MessageLookupByLibrary.simpleMessage("Email address"),
+    "deactivateAccount": MessageLookupByLibrary.simpleMessage(
+      "Deactivate Account",
+    ),
+    "profileDetails": MessageLookupByLibrary.simpleMessage("Profile Details"),
+    "egyptianPound": MessageLookupByLibrary.simpleMessage("Egyptian Pound"),
+    "saudiRiyal": MessageLookupByLibrary.simpleMessage("Saudi Riyal"),
+    "usDollar": MessageLookupByLibrary.simpleMessage("US Dollar"),
+    "uaeDirham": MessageLookupByLibrary.simpleMessage("UAE Dirham"),
+    "euro": MessageLookupByLibrary.simpleMessage("Euro (€)"),
+    "britishPound": MessageLookupByLibrary.simpleMessage("British Pound (£)"),
+    "learnWith": MessageLookupByLibrary.simpleMessage("Learn with"),
+    "investmentPotentialCalculator": MessageLookupByLibrary.simpleMessage(
+      "Investment Potential Calculator",
+    ),
+    "aboutDivido": MessageLookupByLibrary.simpleMessage("About Divido"),
+    "helpSupport": MessageLookupByLibrary.simpleMessage("Help & Support"),
+    "referFriend": MessageLookupByLibrary.simpleMessage("Refer a friend"),
+    "rateUs": MessageLookupByLibrary.simpleMessage("Rate Us"),
+    "feedbackSurvey": MessageLookupByLibrary.simpleMessage("Feedback survey"),
+    "introToDivido": MessageLookupByLibrary.simpleMessage("Intro to Divido"),
+    "meetTheFounders": MessageLookupByLibrary.simpleMessage(
+      "Meet the founders and the story behind Divido",
+    ),
+    "howDividoWorks": MessageLookupByLibrary.simpleMessage("How Divido Works"),
   };
 }

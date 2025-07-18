@@ -1,4 +1,5 @@
 import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
+import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
 
 class Routes {
@@ -56,6 +57,11 @@ class Routes {
   static const viewPortfolioAmountDetailsScreen =
       '/view-portofolio-amount-details-screen';
   static const referralsScreen = '/referrals-screen';
+  static const accountInfoScreen = '/account-info-screen';
+  static const bookMarksScreen = '/bookmark-screen';
+  static const preferencesScreen = '/Preferences-screen';
+  static const securityAndPrivacyScreen = '/Security-And-Privacy-screen';
+  static const learnWithDividoScreen = '/learn-With-Divido-screen';
 
   static const singleDepartmentScreen = '/sub_departments';
   static const subDepartmentsAdsScreen = '/sub_departments_ads';

@@ -1,0 +1,126 @@
+import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/routes/route_paths.dart';
+import 'package:divido/features/profile/presentation/screen/widgets/feature_profile.dart';
+import 'package:divido/generated/l10n.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+class AllFeatureProfile extends StatelessWidget {
+  const AllFeatureProfile({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 22.w),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12.r),
+            color: const Color(0xffF6F6F6),
+          ),
+          child: Column(
+            children: [
+              FeatureProfile(
+                assetName: Assets.user,
+                title: S.of(context).myAccount,
+                onTap: () {
+                  GoRouter.of(context).push(Routes.accountInfoScreen);
+                },
+              ),
+              FeatureProfile(
+                title: S.of(context).savedProperties,
+                assetName: Assets.savedProperties,
+                onTap: () {
+                  GoRouter.of(context).push(Routes.bookMarksScreen);
+                },
+              ),
+              FeatureProfile(
+                title: S.of(context).preferences,
+                assetName: Assets.preferences,
+                onTap: () {
+                  GoRouter.of(context).push(Routes.preferencesScreen);
+                },
+              ),
+              FeatureProfile(
+                title: S.of(context).securityPrivacy,
+                assetName: Assets.securitylock,
+                onTap: () {
+                  GoRouter.of(context).push(Routes.securityAndPrivacyScreen);
+                },
+              ),
+              SizedBox(height: 16.h),
+            ],
+          ),
+        ),
+        SizedBox(height: 20.h),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 22.w),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12.r),
+            color: const Color(0xffF6F6F6),
+          ),
+          child: Column(
+            children: [
+              FeatureProfile(
+                title: S.of(context).investmentPotentialCalculator,
+                assetName: Assets.investmentPotentialCalculator,
+              ),
+              SizedBox(height: 14.h),
+            ],
+          ),
+        ),
+        SizedBox(height: 20.h),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 22.w),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12.r),
+            color: const Color(0xffF6F6F6),
+          ),
+          child: Column(
+            children: [
+              FeatureProfile(
+                title: S.of(context).aboutDivido,
+                assetName: Assets.aboutDivido,
+              ),
+              FeatureProfile(
+                title: S.of(context).howDividoWorks,
+                assetName: Assets.howDividoWorks,
+              ),
+              FeatureProfile(
+                title: S.of(context).helpSupport,
+                assetName: Assets.helpAndSupport,
+              ),
+              SizedBox(height: 16.h),
+            ],
+          ),
+        ),
+        SizedBox(height: 20.h),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 22.w),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12.r),
+            color: const Color(0xffF6F6F6),
+          ),
+          child: Column(
+            children: [
+              FeatureProfile(
+                assetName: Assets.referAfriend,
+                title: S.of(context).referFriend,
+              ),
+              FeatureProfile(
+                title: S.of(context).rateUs,
+                assetName: Assets.rateUs,
+              ),
+              FeatureProfile(
+                title: S.of(context).feedbackSurvey,
+                assetName: Assets.feedbackSurvey,
+              ),
+              SizedBox(height: 16.h),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
