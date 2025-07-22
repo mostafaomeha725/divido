@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:divido/core/currency/currency_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,19 +13,16 @@ class ServicesLocator {
   Future<void> init() async {
     /// Storage
     _initFlutterSecureStorage();
-
     await _initSharedPreferencesStorage();
 
-    /// DioService
+    /// Dio Service
     _initDioService();
 
-    /// AppLayout
+    /// Currency Notifier
+    sl.registerLazySingleton(() => CurrencyNotifier());
+
+    /// Other feature inits (if needed later)
     // _initAppLayout();
-
-    /// Home
-    // _initHome();
-
-    /// login
     // _initLogin();
   }
 
@@ -42,29 +40,3 @@ class ServicesLocator {
 void _initDioService() {
   sl.registerLazySingleton(() => NetworkService(Dio()));
 }
-
-// void _initAppLayout() {
-//   // Cubit
-//   sl.registerLazySingleton(() => MainCubit());
-// }
-
-// void _initLogin() {
-//   sl.registerLazySingleton<LoginRemoteDataSource>(
-//     () => LoginRemoteDataSourceImp(sl()),
-//   );
-//   sl.registerLazySingleton<LoginLocalDataSource>(
-//     () => LoginLocalDataSourceImp(sl()),
-//   );
-//   sl.registerLazySingleton<LoginRepo>(
-//     () => LoginRepoImp(
-//       loginLocalDataSource: sl(),
-//       loginDataSource: sl(),
-//     ),
-//   );
-//   sl.registerLazySingleton<LoginUseCase>(
-//     () => LoginUseCase(loginBaseRepo: sl()),
-//   );
-//   sl.registerLazySingleton<LoginCubit>(
-//     () => LoginCubit(sl()),
-//   );
-// }

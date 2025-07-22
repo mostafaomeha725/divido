@@ -21,7 +21,7 @@ class _CustomToggleSwitchState extends State<CustomToggleSwitch> {
         height: 34.h,
         padding: EdgeInsets.symmetric(horizontal: 4.w),
         decoration: BoxDecoration(
-          color: const Color(0xFFD1D1D6),
+          color: isToggled ? const Color(0xffFF7000) : const Color(0xFFD1D1D6),
           borderRadius: BorderRadius.circular(34.r),
         ),
         child: Align(

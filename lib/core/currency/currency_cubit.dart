@@ -1,17 +1,22 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/foundation.dart';
 import '/core/cache/preferences_storage.dart';
 import '/core/cache/preferences_storage_keys.dart';
 import '/core/di/services_locator.dart';
-import 'currency_state.dart';
 
-class CurrencyCubit extends Cubit<CurrencyState> {
-  CurrencyCubit() : super(CurrencyInitial());
+class CurrencyNotifier extends ValueNotifier<String> {
+  CurrencyNotifier()
+    : super(
+        sl<PreferencesStorage>().getString(
+              key: PreferencesKeys.currentCurrency,
+            ) ??
+            'EGP',
+      );
 
-  Future<void> changeCurrency(String currencyCode) async {
-    await sl<PreferencesStorage>().putString(
+  void changeCurrency(String currencyCode) {
+    value = currencyCode;
+    sl<PreferencesStorage>().putString(
       key: PreferencesKeys.currentCurrency,
       value: currencyCode,
     );
-    emit(UpdateCurrencyState(currencyCode));
   }
 }

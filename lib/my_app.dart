@@ -1,17 +1,14 @@
-import 'package:divido/core/currency/currency_cubit.dart';
+import 'package:divido/core/localization/localization_cubit.dart';
+import 'package:divido/core/localization/localization_state.dart';
+import 'package:divido/core/cache/preferences_storage.dart';
+import 'package:divido/core/di/services_locator.dart';
+import 'package:divido/core/routes/app_routes.dart';
+import 'package:divido/core/theme/light_theme.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '/core/cache/preferences_storage.dart';
-import '/core/di/services_locator.dart';
-import '/core/localization/localization_cubit.dart';
-import '/core/localization/localization_state.dart';
-import '/core/routes/app_routes.dart';
-import '/core/theme/light_theme.dart';
-
-import 'generated/l10n.dart';
 
 class MyApp extends StatelessWidget {
   MyApp({super.key});
@@ -25,7 +22,11 @@ class MyApp extends StatelessWidget {
       useInheritedMediaQuery: true,
       builder: (context, child) {
         return MultiBlocProvider(
-          providers: providers,
+          providers: [
+            BlocProvider<LocalizationCubit>(
+              create: (context) => LocalizationCubit(),
+            ),
+          ],
           child: BlocBuilder<LocalizationCubit, LocalizationState>(
             buildWhen: (previous, current) =>
                 current is UpdateLocalizationState,
@@ -52,10 +53,4 @@ class MyApp extends StatelessWidget {
       },
     );
   }
-
-  final providers = [
-    BlocProvider<LocalizationCubit>(create: (context) => LocalizationCubit()),
-    BlocProvider<CurrencyCubit>(create: (context) => CurrencyCubit()),
-  ];
-  final supportedLocales = const [Locale('ar'), Locale('en')];
 }

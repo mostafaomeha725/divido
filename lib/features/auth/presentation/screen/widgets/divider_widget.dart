@@ -1,3 +1,4 @@
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,7 +15,7 @@ class DividerWidget extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 12.w),
             child: Text(
-              'OR',
+              S().or,
               style: TextStyle(fontSize: 14.sp, color: Colors.grey),
             ),
           ),

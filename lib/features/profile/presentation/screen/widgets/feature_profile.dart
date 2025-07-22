@@ -41,7 +41,7 @@ class FeatureProfile extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.only(left: 12.w),
+                  padding: EdgeInsets.only(left: 12.w, right: 12.w),
                   child: AppText(title, style: font16w600),
                 ),
               ],

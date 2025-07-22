@@ -269,11 +269,6 @@ class S {
     );
   }
 
-  /// `or`
-  String get or {
-    return Intl.message('or', name: 'or', desc: '', args: []);
-  }
-
   /// `Create Account`
   String get createAccount {
     return Intl.message(
@@ -828,13 +823,6 @@ class S {
       args: [],
     );
   }
-
-  String get notCropped => Intl.message('Not Cropped', name: 'notCropped');
-
-  String get notBlurry => Intl.message('Not blurry', name: 'notBlurry');
-
-  String get noReflections =>
-      Intl.message('No reflections', name: 'noReflections');
 
   String get alreadyHaveAccount {
     return Intl.message(
@@ -3498,6 +3486,27 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  String get notCropped {
+    return Intl.message('غير مقصوصة', name: 'notCropped', desc: '', args: []);
+  }
+
+  String get notBlurry {
+    return Intl.message('غير ضبابية', name: 'notBlurry', desc: '', args: []);
+  }
+
+  String get noReflections {
+    return Intl.message(
+      'بدون انعكاسات',
+      name: 'noReflections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get or {
+    return Intl.message('او', name: 'or', desc: '', args: []);
   }
 }
 

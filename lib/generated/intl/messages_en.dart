@@ -73,7 +73,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "continueWithFacebook": MessageLookupByLibrary.simpleMessage(
       "Continue with Facebook",
     ),
-    "or": MessageLookupByLibrary.simpleMessage("or"),
     "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
     "startOwningRealEstate": MessageLookupByLibrary.simpleMessage(
       "Start owning real estate today.",
@@ -185,9 +184,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "resendAfter": MessageLookupByLibrary.simpleMessage(
       "You can resend code in",
     ),
-    "notCropped": MessageLookupByLibrary.simpleMessage("Not Cropped"),
-    "notBlurry": MessageLookupByLibrary.simpleMessage("Not blurry"),
-    "noReflections": MessageLookupByLibrary.simpleMessage("No reflections"),
+
     "gotIt": MessageLookupByLibrary.simpleMessage("Got it"),
     "flipYourNationalId": MessageLookupByLibrary.simpleMessage(
       "Now Flip Your National Id",
@@ -898,5 +895,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Meet the founders and the story behind Divido",
     ),
     "howDividoWorks": MessageLookupByLibrary.simpleMessage("How Divido Works"),
+    "notCropped": MessageLookupByLibrary.simpleMessage("Not Cropped"),
+    "notBlurry": MessageLookupByLibrary.simpleMessage("Not blurry"),
+    "noReflections": MessageLookupByLibrary.simpleMessage("No reflections"),
+    "or": MessageLookupByLibrary.simpleMessage("or"),
   };
 }

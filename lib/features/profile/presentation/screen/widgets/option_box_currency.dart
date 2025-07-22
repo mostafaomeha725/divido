@@ -1,13 +1,12 @@
 import 'package:divido/core/cache/preferences_storage.dart';
 import 'package:divido/core/cache/preferences_storage_keys.dart';
+import 'package:divido/core/currency/currency_cubit.dart';
 import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:divido/core/currency/currency_cubit.dart';
 
 class OptionBoxCurrency extends StatefulWidget {
   const OptionBoxCurrency({super.key});
@@ -55,7 +54,8 @@ class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
               setState(() {
                 selectedCurrency = currency['code']!;
               });
-              context.read<CurrencyCubit>().changeCurrency(currency['code']!);
+
+              sl<CurrencyNotifier>().changeCurrency(currency['code']!);
             },
             child: Container(
               margin: EdgeInsets.symmetric(vertical: 8.h),

@@ -1,6 +1,5 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/currency/currency_cubit.dart';
-import 'package:divido/core/currency/currency_state.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
@@ -10,8 +9,8 @@ import 'package:divido/features/profile/presentation/screen/widgets/custom_toggl
 import 'package:divido/features/profile/presentation/screen/widgets/feature_preferences.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:divido/core/di/services_locator.dart';
 
 class PreferencesScreenBody extends StatelessWidget {
   const PreferencesScreenBody({super.key});
@@ -37,12 +36,9 @@ class PreferencesScreenBody extends StatelessWidget {
             },
           ),
           SizedBox(height: 16.h),
-          BlocBuilder<CurrencyCubit, CurrencyState>(
-            builder: (context, state) {
-              String currentCurrency = 'EGP';
-              if (state is UpdateCurrencyState) {
-                currentCurrency = state.currencyCode;
-              }
+          ValueListenableBuilder<String>(
+            valueListenable: sl<CurrencyNotifier>(),
+            builder: (context, currentCurrency, _) {
               return FeaturePreferences(
                 assetName: Assets.currency,
                 title: S().currency,
