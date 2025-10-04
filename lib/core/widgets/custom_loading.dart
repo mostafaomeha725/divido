@@ -5,7 +5,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import '../theme/light_colors.dart';
 
 class CustomLoading {
-  static showLoadingView() {
+  static AbsorbPointer showLoadingView() {
     return AbsorbPointer(
       absorbing: true,
       child: SizedBox(
@@ -21,7 +21,7 @@ class CustomLoading {
     );
   }
 
-  static showLoader() {
+  static AbsorbPointer showLoader() {
     return AbsorbPointer(
       absorbing: true,
       child: Center(

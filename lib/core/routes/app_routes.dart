@@ -17,10 +17,7 @@ import 'package:divido/features/notification/presentation/screens/notification_s
 import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
 import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
 
-import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
 
-import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
-import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
 import 'package:divido/features/profile/presentation/screen/Preferences_screen.dart';
 import 'package:divido/features/profile/presentation/screen/account_info_screen.dart';
 import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
@@ -41,9 +38,6 @@ import 'package:divido/features/investment/presentation/screen/view_investment_a
 import 'package:divido/features/single_property/presentation/screens/virtual_tour_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/full_image_viewer_overlay.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/image_property_galary.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/property_screen_body.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/similar_properties_section.dart';
-import 'package:divido/features/investment/presentation/screen/widgets/view_investment_amount_screen_body.dart';
 import 'package:divido/features/splash/presentation/screen/on_boarding_screen.dart';
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/add_new_bank_screen.dart';

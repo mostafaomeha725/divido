@@ -78,7 +78,7 @@ class _AddNewBankScreenBodyState extends State<AddNewBankScreenBody> {
                       SizedBox(height: 8.h),
                       DropdownButtonFormField<String>(
                         iconEnabledColor: Colors.black,
-                        value: selectedBank,
+                        initialValue: selectedBank,
                         isExpanded: true,
                         decoration: InputDecoration(
                           filled: true,
