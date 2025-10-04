@@ -8,7 +8,7 @@ class EndPoints {
 
   static const String sendOtp = 'send-otp';
 
-  static const String verifyOtp = 'verify-otp';
+  static const String verifyOtp = 'auth/verify-otp';
 
   static const String mainDepartments = 'mainDepartments';
   static const String subDepartments = 'subDepartments';

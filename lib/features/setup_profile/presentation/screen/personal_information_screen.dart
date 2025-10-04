@@ -8,7 +8,10 @@ class PersonalInformationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(automaticallyImplyLeading: false, title: AppbarProfile()),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: AppbarProfile(),
+      ),
       body: const SafeArea(child: PersonalInformationBodyScreen()),
     );
   }

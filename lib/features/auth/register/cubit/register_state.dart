@@ -10,7 +10,8 @@ final class RegisterLoading extends RegisterState {}
 
 final class RegisterSuccess extends RegisterState {
   final String message;
-  RegisterSuccess(this.message);
+  final String phoneNumber;
+  RegisterSuccess(this.message, this.phoneNumber);
 }
 
 final class RegisterFailure extends RegisterState {

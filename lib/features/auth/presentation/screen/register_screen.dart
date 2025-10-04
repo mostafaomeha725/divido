@@ -14,15 +14,28 @@ class RegisterScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-
         centerTitle: false,
         title: BackWidget(),
       ),
       body: BlocListener<RegisterCubit, RegisterState>(
-        listener: (context, state) {
+        listener: (context, state) async {
           if (state is RegisterSuccess) {
-            // Navigate to OTP screen after successful registration
-            context.go(Routes.otpScreen);
+            // The phone number will be passed through the state
+            final phoneNumber = state.phoneNumber;
+
+            if (context.mounted) {
+              final verified =
+                  await context.push(
+                        Routes.otpScreen,
+                        extra: phoneNumber,
+                      )
+                      as bool? ??
+                  false;
+
+              if (context.mounted && verified) {
+                context.go(Routes.personalInformationScreen);
+              }
+            }
           }
         },
         child: RegisterScreenBody(),

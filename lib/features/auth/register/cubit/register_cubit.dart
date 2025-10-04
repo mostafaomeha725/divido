@@ -41,7 +41,9 @@ class RegisterCubit extends Cubit<RegisterState> {
       (response) {
         final registerResponse = RegisterResponse.fromJson(response);
         if (registerResponse.success) {
-          emit(RegisterSuccess(registerResponse.message));
+          emit(
+            RegisterSuccess(registerResponse.message, phoneNumber),
+          );
         } else {
           showError(registerResponse.message);
           emit(RegisterFailure(registerResponse.message));

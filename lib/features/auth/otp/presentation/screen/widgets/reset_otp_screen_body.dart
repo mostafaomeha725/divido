@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/otp/presentation/screen/widgets/pin_code_field.dart';
+import 'package:divido/features/auth/otp/presentation/screen/widgets/pin_code_field.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

@@ -1,10 +1,14 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 
 class PinCodeField extends StatefulWidget {
-  const PinCodeField({super.key});
+  final Function(String)? onChanged;
+  final Function(String)? onCompleted;
+
+  const PinCodeField({super.key, this.onChanged, this.onCompleted});
 
   @override
   State<PinCodeField> createState() => _PinCodeFieldState();
@@ -17,7 +21,8 @@ class _PinCodeFieldState extends State<PinCodeField> {
   @override
   void initState() {
     super.initState();
-    _errorController = StreamController<ErrorAnimationType>.broadcast();
+    _errorController =
+        StreamController<ErrorAnimationType>.broadcast();
   }
 
   @override
@@ -45,7 +50,10 @@ class _PinCodeFieldState extends State<PinCodeField> {
             showCursor: false,
             cursorColor: Colors.transparent,
             keyboardType: TextInputType.number,
-            textStyle: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.w500),
+            textStyle: TextStyle(
+              fontSize: 24.sp,
+              fontWeight: FontWeight.w500,
+            ),
             pinTheme: PinTheme(
               shape: PinCodeFieldShape.box,
               borderRadius: BorderRadius.circular(12.r),
@@ -61,8 +69,12 @@ class _PinCodeFieldState extends State<PinCodeField> {
             ),
             backgroundColor: const Color(0xFFF9F9FB),
             onChanged: (value) {
-              if (!mounted) return; // حماية
-              // logic
+              if (!mounted) return;
+              widget.onChanged?.call(value);
+            },
+            onCompleted: (value) {
+              if (!mounted) return;
+              widget.onCompleted?.call(value);
             },
           ),
         ),

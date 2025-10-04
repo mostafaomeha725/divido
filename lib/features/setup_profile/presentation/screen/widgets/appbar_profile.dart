@@ -1,12 +1,9 @@
-import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
-import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/help_icon.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 class AppbarProfile extends StatelessWidget {
   const AppbarProfile({
@@ -21,21 +18,24 @@ class AppbarProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 12.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              GestureDetector(
-                onTap: () {
-                  GoRouter.of(context).pop();
-                },
-                child: AppSVG(assetName: Assets.chevronLeft),
+              // GestureDetector(
+              //   onTap: () {
+              //     GoRouter.of(context).pop();
+              //   },
+              //   child: AppSVG(assetName: Assets.chevronLeft),
+              // ),
+              // SizedBox(width: 8.w),
+              AppText(
+                text ?? S().setupProfileTitle,
+                style: font18w700,
               ),
-              SizedBox(width: 8.w),
-              AppText(text ?? S().setupProfileTitle, style: font18w700),
             ],
           ),
           if (iswidget)
