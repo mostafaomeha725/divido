@@ -4,12 +4,14 @@ import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_form_field.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/auth/login/cubit/login_cubit.dart';
 import 'package:divido/features/auth/presentation/screen/widgets/Bouncing_Social_Button.dart';
 import 'package:divido/features/auth/presentation/screen/widgets/divider_widget.dart';
 import 'package:divido/features/auth/presentation/screen/widgets/phone_number_text_field.dart';
 import 'package:divido/features/auth/presentation/screen/widgets/title_textfield.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,8 +23,19 @@ class LoginScreenBody extends StatefulWidget {
 }
 
 class _LoginScreenBodyState extends State<LoginScreenBody> {
-  final TextEditingController phoneController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  String countryCode = '+20';
+  final TextEditingController phoneController =
+      TextEditingController();
+  final TextEditingController passwordController =
+      TextEditingController();
+
+  late LoginCubit loginCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    loginCubit = context.read<LoginCubit>();
+  }
 
   @override
   void dispose() {
@@ -41,13 +54,21 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
             SizedBox(height: 22.h),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w),
-              child: AppText(S.of(context).welcomeBack, style: font24w700),
+              child: AppText(
+                S.of(context).welcomeBack,
+                style: font24w700,
+              ),
             ),
             SizedBox(height: 26.h),
 
             TitleTextfield(text: S.of(context).phoneNumber),
             SizedBox(height: 4.h),
-            PhoneNumberTextField(phonecontroller: phoneController),
+            PhoneNumberTextField(
+              phonecontroller: phoneController,
+              onCountrySelected: (country) {
+                countryCode = country.phoneCode;
+              },
+            ),
 
             SizedBox(height: 22.h),
             TitleTextfield(text: S().password),
@@ -70,12 +91,16 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
             SizedBox(height: 16.h),
             GestureDetector(
               onTap: () {
-                GoRouter.of(context).push(Routes.forgetPassowrdScreen);
+                GoRouter.of(
+                  context,
+                ).push(Routes.forgetPassowrdScreen);
               },
               child: AppText(
                 alignment: AlignmentDirectional.center,
                 S().forgotPassword,
-                style: font16w400.copyWith(color: const Color(0xffFF7000)),
+                style: font16w400.copyWith(
+                  color: const Color(0xffFF7000),
+                ),
               ),
             ),
 
@@ -86,7 +111,10 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
               textWeight: FontWeight.w500,
               color: const Color(0xffFF7000),
               onPressed: () {
-                GoRouter.of(context).push(Routes.personalInformationScreen);
+                // GoRouter.of(
+                //   context,
+                // ).push(Routes.personalInformationScreen);
+                login();
               },
             ),
 
@@ -96,7 +124,9 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
               children: [
                 AppText(
                   "${S().dontHaveAccount} ",
-                  style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
+                  style: font18w400.copyWith(
+                    color: const Color(0xff8a8a8a),
+                  ),
                 ),
                 GestureDetector(
                   onTap: () {
@@ -137,6 +167,14 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
           ],
         ),
       ),
+    );
+  }
+
+  void login() {
+    loginCubit.login(
+      countryCode,
+      phoneController.text,
+      passwordController.text,
     );
   }
 }

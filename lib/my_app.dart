@@ -7,6 +7,7 @@ import 'package:divido/core/theme/light_theme.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -34,6 +35,7 @@ class MyApp extends StatelessWidget {
               return MaterialApp.router(
                 key: ValueKey(sl<PreferencesStorage>().getCurrentLanguage()),
                 title: 'Divido',
+                builder: EasyLoading.init(),
                 routerConfig: routes,
                 debugShowCheckedModeBanner: false,
                 themeMode: ThemeMode.light,

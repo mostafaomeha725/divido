@@ -6,15 +6,14 @@ import 'package:crypto/crypto.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+
 import '/core/cache/preferences_storage.dart';
 import '/core/cache/secure_storage.dart';
 import '/core/constants/strings.dart';
 import '/core/di/services_locator.dart';
-import '/core/env.dart';
 import '/core/error/failure.dart';
 import '/core/network/endpoints.dart';
 import '/core/utils/safe_print.dart';
-
 import 'authorization_interceptor.dart';
 
 class NetworkService {
@@ -36,17 +35,18 @@ class NetworkService {
   void addInterceptors() {
     dio.interceptors.add(AuthorizationInterceptor());
 
-    if (isDevEnviroment()) {
-      dio.interceptors.add(ChuckerDioInterceptor());
-      dio.interceptors.add(
-        PrettyDioLogger(requestBody: true, requestHeader: true),
-      );
-    }
+    // if (isDevEnviroment()) {
+    dio.interceptors.add(ChuckerDioInterceptor());
+    dio.interceptors.add(
+      PrettyDioLogger(requestBody: true, requestHeader: true),
+    );
+    // }
   }
 
   void addHeaders() async {
     dio.options.headers = {
-      "Accept-Language": sl<PreferencesStorage>().getCurrentLanguage(),
+      "Accept-Language": sl<PreferencesStorage>()
+          .getCurrentLanguage(),
       "Accept": "application/json",
       "Accept-Encoding": "gzip, deflate, br",
       // "X-Guest-Uuid": MyShared.getString(key: MySharedKeys.uuid),
@@ -73,7 +73,8 @@ class NetworkService {
         queryParameters: queryParameters,
       );
 
-      if (response.statusCode! >= 200 && response.statusCode! <= 299) {
+      if (response.statusCode! >= 200 &&
+          response.statusCode! <= 299) {
         if (response.data['status'] == false) {
           return Left(Failure(response.data['message']));
         }
@@ -121,7 +122,8 @@ class NetworkService {
         queryParameters: queryParameters,
       );
 
-      if (response.statusCode! >= 200 && response.statusCode! <= 299) {
+      if (response.statusCode! >= 200 &&
+          response.statusCode! <= 299) {
         return Right(response.data);
       } else {
         return Left(Failure(response.data['message'].toString()));
@@ -298,8 +300,12 @@ class NetworkService {
     String? token,
   }) async {
     try {
-      var response = await dio.get(endPoint, queryParameters: queryParameters);
-      if (response.statusCode! >= 200 && response.statusCode! <= 299) {
+      var response = await dio.get(
+        endPoint,
+        queryParameters: queryParameters,
+      );
+      if (response.statusCode! >= 200 &&
+          response.statusCode! <= 299) {
         return Right(response.data);
       } else {
         return Left(Failure(response.data['message']));

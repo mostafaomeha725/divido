@@ -1,6 +1,8 @@
 import 'package:chucker_flutter/chucker_flutter.dart';
+import 'package:divido/core/di/services_locator.dart';
+import 'package:divido/features/auth/login/cubit/login_cubit.dart';
+import 'package:divido/features/auth/login/login_screen.dart';
 import 'package:divido/features/auth/presentation/screen/forget_password_screen.dart';
-import 'package:divido/features/auth/presentation/screen/login_screen.dart';
 import 'package:divido/features/auth/presentation/screen/otp_screen.dart';
 import 'package:divido/features/auth/presentation/screen/register_screen.dart';
 import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
@@ -9,15 +11,13 @@ import 'package:divido/features/investment/presentation/screen/checkout_portfoli
 import 'package:divido/features/investment/presentation/screen/get_started_portfolio_screen.dart';
 import 'package:divido/features/investment/presentation/screen/investment_screen.dart';
 import 'package:divido/features/investment/presentation/screen/portfolio_details_screen.dart';
+import 'package:divido/features/investment/presentation/screen/view_investment_amount_screen.dart';
 import 'package:divido/features/investment/presentation/screen/view_portfolio_amount_details_screen.dart';
 import 'package:divido/features/notification/presentation/screens/complete_account_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/notification_screen.dart';
-
 import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
 import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
-
-
 import 'package:divido/features/profile/presentation/screen/Preferences_screen.dart';
 import 'package:divido/features/profile/presentation/screen/account_info_screen.dart';
 import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
@@ -28,13 +28,12 @@ import 'package:divido/features/setup_profile/presentation/screen/agreement_scre
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_info_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_back_id_screen.dart';
+import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_face.dart';
+import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_method.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_passport_screen.dart';
-import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
-import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_face.dart';
 import 'package:divido/features/single_property/presentation/screens/financial_breakdown_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/property_screen.dart';
-import 'package:divido/features/investment/presentation/screen/view_investment_amount_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/virtual_tour_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/full_image_viewer_overlay.dart';
 import 'package:divido/features/single_property/presentation/screens/widgets/image_property_galary.dart';
@@ -46,16 +45,18 @@ import 'package:divido/features/wallet/presentation/screens/currency_screen.dart
 import 'package:divido/features/wallet/presentation/screens/deposit_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/withdraw_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import '/core/env.dart';
 
+import '/core/env.dart';
 import 'route_observer.dart';
 import 'route_paths.dart';
 
 GlobalKey<NavigatorState>? navigatorKey = GlobalKey<NavigatorState>();
 
-final CustomGoRouterObserver customGoRouterObserver = CustomGoRouterObserver();
+final CustomGoRouterObserver customGoRouterObserver =
+    CustomGoRouterObserver();
 
 final routes = GoRouter(
   initialLocation: Routes.splashScreen,
@@ -82,7 +83,10 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.loginScreen,
       builder: (context, state) {
-        return LoginScreen();
+        return BlocProvider(
+          create: (context) => sl<LoginCubit>(),
+          child: LoginScreen(),
+        );
       },
     ),
     GoRoute(
@@ -300,9 +304,13 @@ final routes = GoRouter(
         return CustomTransitionPage(
           opaque: false,
           barrierColor: Colors.black.withOpacity(0.5),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
+          transitionsBuilder:
+              (context, animation, secondaryAnimation, child) {
+                return FadeTransition(
+                  opacity: animation,
+                  child: child,
+                );
+              },
           child: FullImageViewerOverlay(
             images: ImagePropertyGalary.singleProperty,
             initialImage: imagePath,

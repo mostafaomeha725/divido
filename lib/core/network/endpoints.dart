@@ -4,7 +4,7 @@ class EndPoints {
   /// Auth endpoints
   static const String register = 'register';
 
-  static const String login = 'login';
+  static const String login = 'auth/login';
 
   static const String sendOtp = 'send-otp';
 

@@ -15,7 +15,7 @@ class SplashScreenBody extends StatefulWidget {
 void excuteNaviagtion(BuildContext context) {
   Future.delayed(const Duration(seconds: 3), () {
     // ignore: use_build_context_synchronously
-    GoRouter.of(context).pushReplacement(Routes.mainNavigationScreen);
+    GoRouter.of(context).pushReplacement(Routes.onboardingScreen);
   });
 }
 
@@ -42,7 +42,12 @@ class _SplashScreenBodyState extends State<SplashScreenBody> {
           ),
         ),
         IconSplash(),
-        Positioned(bottom: 60.w, left: 0, right: 0, child: ForbesSplash()),
+        Positioned(
+          bottom: 60.w,
+          left: 0,
+          right: 0,
+          child: ForbesSplash(),
+        ),
       ],
     );
   }

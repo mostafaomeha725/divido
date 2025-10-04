@@ -5,11 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PhoneNumberTextField extends StatefulWidget {
-  const PhoneNumberTextField({super.key, required this.phonecontroller});
+  const PhoneNumberTextField({
+    super.key,
+    required this.phonecontroller,
+    required this.onCountrySelected,
+  });
   final TextEditingController phonecontroller;
+  final Function(Country) onCountrySelected;
 
   @override
-  State<PhoneNumberTextField> createState() => _PhoneNumberTextFieldState();
+  State<PhoneNumberTextField> createState() =>
+      _PhoneNumberTextFieldState();
 }
 
 class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
@@ -35,7 +41,10 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
       fillColor: Colors.grey.shade200,
       borderColor: Colors.transparent,
 
-      contentPadding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 16.w),
+      contentPadding: EdgeInsets.symmetric(
+        vertical: 24.h,
+        horizontal: 16.w,
+      ),
       prefixIcon: InkWell(
         onTap: () {
           showCountryPicker(
@@ -44,6 +53,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
             onSelect: (Country country) {
               setState(() {
                 selectedCountry = country;
+                widget.onCountrySelected(country);
               });
             },
           );
