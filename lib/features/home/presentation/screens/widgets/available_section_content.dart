@@ -17,7 +17,10 @@ class AvailableSectionContent extends StatelessWidget {
         SizedBox(height: 24.h),
         HouseCard(),
         SizedBox(height: 24.h),
-        ProfileCompletionCard(currentStep: 2, totalSteps: 4),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: ProfileCompletionCard(currentStep: 2, totalSteps: 4),
+        ),
         SizedBox(height: 24.h),
         AppText(
           S().properties,

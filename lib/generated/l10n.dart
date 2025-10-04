@@ -269,11 +269,6 @@ class S {
     );
   }
 
-  /// `or`
-  String get or {
-    return Intl.message('or', name: 'or', desc: '', args: []);
-  }
-
   /// `Create Account`
   String get createAccount {
     return Intl.message(
@@ -828,13 +823,6 @@ class S {
       args: [],
     );
   }
-
-  String get notCropped => Intl.message('Not Cropped', name: 'notCropped');
-
-  String get notBlurry => Intl.message('Not blurry', name: 'notBlurry');
-
-  String get noReflections =>
-      Intl.message('No reflections', name: 'noReflections');
 
   String get alreadyHaveAccount {
     return Intl.message(
@@ -3152,6 +3140,373 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  String get securityPrivacy {
+    return Intl.message(
+      'الأمان والخصوصية',
+      name: 'securityPrivacy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get settings {
+    return Intl.message('الإعدادات', name: 'settings', desc: '', args: []);
+  }
+
+  String get learnWithDivido {
+    return Intl.message(
+      'تعلّم مع ديفيدو',
+      name: 'learnWithDivido',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get savedProperties {
+    return Intl.message(
+      'العقارات المحفوظة',
+      name: 'savedProperties',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get myAccount {
+    return Intl.message('حسابي', name: 'myAccount', desc: '', args: []);
+  }
+
+  String get sendUsMessage {
+    return Intl.message('راسلنا', name: 'sendUsMessage', desc: '', args: []);
+  }
+
+  String get needHelpUpdatingInfo {
+    return Intl.message(
+      'تحتاج مساعدة في تحديث المعلومات؟',
+      name: 'needHelpUpdatingInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get deleteAccount {
+    return Intl.message(
+      'هل تريد حذف حسابك؟',
+      name: 'deleteAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get deleteAccountWarning {
+    return Intl.message(
+      'سيتم حذف بيانات حسابك نهائيًا.',
+      name: 'deleteAccountWarning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get deleteAccountConfirm {
+    return Intl.message(
+      'هذا الإجراء لا يمكن التراجع عنه.',
+      name: 'deleteAccountConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get keepMyAccount {
+    return Intl.message(
+      'الاحتفاظ بالحساب',
+      name: 'keepMyAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get deleteMyAccount {
+    return Intl.message(
+      'حذف الحساب',
+      name: 'deleteMyAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get logout {
+    return Intl.message('تسجيل الخروج', name: 'logout', desc: '', args: []);
+  }
+
+  String get version {
+    return Intl.message('الإصدار', name: 'version', desc: '', args: []);
+  }
+
+  String get update {
+    return Intl.message('تحديث', name: 'update', desc: '', args: []);
+  }
+
+  String get lessonsCompleted {
+    return Intl.message(
+      'الدروس المكتملة',
+      name: 'lessonsCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get language {
+    return Intl.message('اللغة', name: 'language', desc: '', args: []);
+  }
+
+  String get currency {
+    return Intl.message('العملة', name: 'currency', desc: '', args: []);
+  }
+
+  String get enablePushNotifications {
+    return Intl.message(
+      'تفعيل الإشعارات',
+      name: 'enablePushNotifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get enablePushNotificationsDesc {
+    return Intl.message(
+      'فعّل الإشعارات لتصلك تحديثات استثماراتك لحظيًا.',
+      name: 'enablePushNotificationsDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get learn {
+    return Intl.message('تعلّم', name: 'learn', desc: '', args: []);
+  }
+
+  String get stories {
+    return Intl.message('قصص', name: 'stories', desc: '', args: []);
+  }
+
+  String get insights {
+    return Intl.message('رؤى', name: 'insights', desc: '', args: []);
+  }
+
+  String get dividoVoices {
+    return Intl.message(
+      'أصوات ديفيدو',
+      name: 'dividoVoices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get seeOthersGoals {
+    return Intl.message(
+      'شاهد كيف حقق الآخرون أهدافهم.',
+      name: 'seeOthersGoals',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get selectCurrency {
+    return Intl.message(
+      'اختر عملتك',
+      name: 'selectCurrency',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get preferences {
+    return Intl.message('التفضيلات', name: 'preferences', desc: '', args: []);
+  }
+
+  String get occupation {
+    return Intl.message('الوظيفة', name: 'occupation', desc: '', args: []);
+  }
+
+  String get employe {
+    return Intl.message('أنا موظف', name: 'employe', desc: '', args: []);
+  }
+
+  String get mobileNumber {
+    return Intl.message('رقم الجوال', name: 'mobileNumber', desc: '', args: []);
+  }
+
+  String get egyptianPound {
+    return Intl.message(
+      'الجنيه المصري',
+      name: 'egyptianPound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get saudiRiyal {
+    return Intl.message(
+      'الريال السعودي',
+      name: 'saudiRiyal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get usDollar {
+    return Intl.message(
+      'الدولار الأمريكي',
+      name: 'usDollar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get uaeDirham {
+    return Intl.message(
+      'الدرهم الإماراتي',
+      name: 'uaeDirham',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get euro {
+    return Intl.message('اليورو (€)', name: 'euro', desc: '', args: []);
+  }
+
+  String get britishPound {
+    return Intl.message(
+      'الجنيه الإسترليني (£)',
+      name: 'britishPound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get learnWith {
+    return Intl.message('تعلّم مع', name: 'learnWith', desc: '', args: []);
+  }
+
+  String get investmentPotentialCalculator {
+    return Intl.message(
+      'حاسبة العائد الاستثماري',
+      name: 'investmentPotentialCalculator',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aboutDivido {
+    return Intl.message('عن ديفيدو', name: 'aboutDivido', desc: '', args: []);
+  }
+
+  String get helpSupport {
+    return Intl.message(
+      'الدعم والمساعدة',
+      name: 'helpSupport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get referFriend {
+    return Intl.message(
+      'أوصِ أحد أصدقائك',
+      name: 'referFriend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get rateUs {
+    return Intl.message('قيّمنا', name: 'rateUs', desc: '', args: []);
+  }
+
+  String get introToDivido {
+    return Intl.message(
+      'مقدمة عن ديفيدو',
+      name: 'introToDivido',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get meetTheFounders {
+    return Intl.message(
+      'تعرف على المؤسسين والقصة وراء ديفيدو',
+      name: 'meetTheFounders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get howDividoWorks {
+    return Intl.message(
+      'كيف يعمل ديفيدو',
+      name: 'howDividoWorks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get feedbackSurvey {
+    return Intl.message(
+      'استبيان الملاحظات',
+      name: 'feedbackSurvey',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get emailAddress {
+    return Intl.message(
+      'البريد الإلكتروني',
+      name: 'emailAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get deactivateAccount {
+    return Intl.message(
+      'إلغاء تنشيط الحساب',
+      name: 'deactivateAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get profileDetails {
+    return Intl.message(
+      'تفاصيل الملف الشخصي',
+      name: 'profileDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get notCropped {
+    return Intl.message('غير مقصوصة', name: 'notCropped', desc: '', args: []);
+  }
+
+  String get notBlurry {
+    return Intl.message('غير ضبابية', name: 'notBlurry', desc: '', args: []);
+  }
+
+  String get noReflections {
+    return Intl.message(
+      'بدون انعكاسات',
+      name: 'noReflections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get or {
+    return Intl.message('او', name: 'or', desc: '', args: []);
   }
 }
 

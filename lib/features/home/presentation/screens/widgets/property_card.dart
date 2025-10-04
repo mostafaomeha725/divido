@@ -17,7 +17,8 @@ import 'package:go_router/go_router.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PropertyCard extends StatefulWidget {
-  const PropertyCard({super.key});
+  const PropertyCard({super.key, this.issaved = false});
+  final bool issaved;
 
   @override
   State<PropertyCard> createState() => _PropertyCardState();
@@ -120,8 +121,8 @@ class _PropertyCardState extends State<PropertyCard> {
                     backgroundColor: Colors.white,
                     radius: 16.r,
                     child: Icon(
-                      Icons.bookmark_outline,
-                      color: Colors.black,
+                      widget.issaved ? Icons.bookmark : Icons.bookmark_outline,
+                      color: widget.issaved ? Color(0xffFF7000) : Colors.black,
                       size: 18.sp,
                     ),
                   ),

@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class ProfileCompletionCard extends StatelessWidget {
+class ProfileCompletionCard extends StatefulWidget {
   final int currentStep;
   final int totalSteps;
 
@@ -19,22 +19,18 @@ class ProfileCompletionCard extends StatelessWidget {
   });
 
   @override
+  State<ProfileCompletionCard> createState() => _ProfileCompletionCardState();
+}
+
+class _ProfileCompletionCardState extends State<ProfileCompletionCard> {
+  @override
   Widget build(BuildContext context) {
-    double progress = currentStep / totalSteps;
+    double progress = widget.currentStep / widget.totalSteps;
 
     return Container(
       padding: EdgeInsets.all(16.w),
-      margin: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.centerRight,
-          end: Alignment.centerLeft,
-          colors: [
-            const Color(0x1AFF7000),
-            const Color.fromRGBO(255, 255, 255, 0.3),
-          ],
-          stops: [0.31, 1.0],
-        ),
+        color: Color(0xfffff1e6),
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Row(
@@ -58,7 +54,7 @@ class ProfileCompletionCard extends StatelessWidget {
                   children: [
                     FittedBox(
                       child: AppText(
-                        "$currentStep/$totalSteps",
+                        "${widget.currentStep}/${widget.totalSteps}",
                         alignment: AlignmentDirectional.center,
                         style: font22w700.copyWith(
                           color: const Color(0xffFF7000),
@@ -68,7 +64,7 @@ class ProfileCompletionCard extends StatelessWidget {
                     SizedBox(height: 2.h),
                     FittedBox(
                       child: AppText(
-                        S().complete,
+                        S.of(context).complete,
                         alignment: AlignmentDirectional.center,
                         style: font10w400.copyWith(
                           color: const Color(0xffFF7000),
@@ -81,7 +77,7 @@ class ProfileCompletionCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: 16.w),
-          const TextProfileCompleteCard(),
+          TextProfileCompleteCard(),
           SizedBox(width: 8.w),
           GestureDetector(
             onTap: () {

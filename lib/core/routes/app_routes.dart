@@ -21,6 +21,11 @@ import 'package:divido/features/contact_support/presentation/screens/chat_with_s
 
 import 'package:divido/features/otp/presentation/screen/reset_otp_screen.dart';
 import 'package:divido/features/otp/presentation/screen/reset_password_screen.dart';
+import 'package:divido/features/profile/presentation/screen/Preferences_screen.dart';
+import 'package:divido/features/profile/presentation/screen/account_info_screen.dart';
+import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
+import 'package:divido/features/profile/presentation/screen/learn_with_divido_screen.dart';
+import 'package:divido/features/profile/presentation/screen/security_and_privacy_screen.dart';
 import 'package:divido/features/rewards/presentation/screen/referrals_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/agreement_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_info_screen.dart';
@@ -364,6 +369,36 @@ final routes = GoRouter(
       path: Routes.referralsScreen,
       builder: (context, state) {
         return ReferralsScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.accountInfoScreen,
+      builder: (context, state) {
+        return AccountInfoScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.bookMarksScreen,
+      builder: (context, state) {
+        return BookMarksScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.preferencesScreen,
+      builder: (context, state) {
+        return PreferencesScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.securityAndPrivacyScreen,
+      builder: (context, state) {
+        return SecurityAndPrivacyScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.learnWithDividoScreen,
+      builder: (context, state) {
+        return LearnWithDividoScreen();
       },
     ),
 

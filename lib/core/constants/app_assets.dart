@@ -151,6 +151,40 @@ class Assets {
 
   static const String bronze = "assets/svg/bronze.png";
 
+  //Assets for profile screen
+  static const String aboutDivido = "assets/svg/About Divido.svg";
+  static const String feedbackSurvey = "assets/svg/Feedback survey.svg";
+  static const String helpAndSupport = "assets/svg/Help & Support.svg";
+  static const String howDividoWorks = "assets/svg/How Divido Works.svg";
+  static const String hugeiconsfacebook =
+      "assets/svg/hugeicons_facebook-02.svg";
+  static const String hugeiconsInstagram = "assets/svg/hugeicons_instagram.svg";
+  static const String hugeiconslinkedin =
+      "assets/svg/hugeicons_linkedin-02.svg";
+  static const String hugeiconsNewTwitter =
+      "assets/svg/hugeicons_new-twitter.svg";
+  static const String hugeiconsYoutube = "assets/svg/hugeicons_youtube.svg";
+  static const String investmentPotentialCalculator =
+      "assets/svg/Investment Potential Calculator.svg";
+  static const String logout = "assets/svg/logout.svg";
+  static const String preferences = "assets/svg/Preferences.svg";
+  static const String rateUs = "assets/svg/Rate Us.svg";
+  static const String referAfriend = "assets/svg/Refer a friend.svg";
+  static const String savedProperties = "assets/svg/Saved Properties.svg";
+  static const String emailAddress = "assets/svg/emailAddress.svg";
+  static const String hugeiconsCall = "assets/svg/hugeicons_call.svg";
+  static const String hugeiconsPermanentJob =
+      "assets/svg/hugeicons_permanent-job.svg";
+  static const String privacyPolicy = "assets/svg/hugeicons_certificate-01.svg";
+  static const String language = "assets/svg/hugeicons_global.svg";
+  static const String currency = "assets/svg/hugeicons_money-02.svg";
+  static const String pushNotification =
+      "assets/svg/hugeicons_notification-03.svg";
+  static const String starup = "assets/svg/starup.svg";
+  static const String stardown = "assets/svg/stardown.svg";
+  static const String medicalHub = "assets/svg/medical.webp";
+  static const String hugeiconsVideo = "assets/svg/hugeicons_video-02 (1).svg";
+
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg
   static const String svgsAddressMarker = "assets/svgs/address_marker.svg";
