@@ -2,7 +2,7 @@ class EndPoints {
   static const String apiSecret = 'kJ5kHX2vCfiy0zc2mWulKgZy0TFo6pTF';
 
   /// Auth endpoints
-  static const String register = 'register';
+  static const String register = 'auth/register';
 
   static const String login = 'auth/login';
 

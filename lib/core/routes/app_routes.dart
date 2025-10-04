@@ -5,6 +5,7 @@ import 'package:divido/features/auth/login/login_screen.dart';
 import 'package:divido/features/auth/presentation/screen/forget_password_screen.dart';
 import 'package:divido/features/auth/presentation/screen/otp_screen.dart';
 import 'package:divido/features/auth/presentation/screen/register_screen.dart';
+import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
 import 'package:divido/features/home/presentation/screens/main_navigation_screen.dart';
 import 'package:divido/features/investment/presentation/screen/checkout_portfolio_screen.dart';
@@ -92,7 +93,10 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.registerScreen,
       builder: (context, state) {
-        return RegisterScreen();
+        return BlocProvider(
+          create: (context) => sl<RegisterCubit>(),
+          child: RegisterScreen(),
+        );
       },
     ),
     GoRoute(

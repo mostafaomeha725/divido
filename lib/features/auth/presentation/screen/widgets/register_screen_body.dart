@@ -9,8 +9,10 @@ import 'package:divido/features/auth/presentation/screen/widgets/Bouncing_Social
 import 'package:divido/features/auth/presentation/screen/widgets/divider_widget.dart';
 import 'package:divido/features/auth/presentation/screen/widgets/phone_number_text_field.dart';
 import 'package:divido/features/auth/presentation/screen/widgets/title_textfield.dart';
+import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,6 +35,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
       TextEditingController();
 
   bool obscurePassword = true;
+  String countryCode = '+20'; // Default to Egypt
 
   @override
   void initState() {
@@ -113,7 +116,11 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
             SizedBox(height: 4.h),
             PhoneNumberTextField(
               phonecontroller: phoneController,
-              onCountrySelected: (country) {},
+              onCountrySelected: (country) {
+                setState(() {
+                  countryCode = '+${country.phoneCode}';
+                });
+              },
             ),
 
             SizedBox(height: 22.h),
@@ -182,9 +189,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
               textSize: 20.sp,
               textWeight: FontWeight.w500,
               color: const Color(0xffFF7000),
-              onPressed: () {
-                GoRouter.of(context).push(Routes.otpScreen);
-              },
+              onPressed: _isFormValid() ? () => _register() : null,
             ),
 
             SizedBox(height: 22.h),
@@ -236,6 +241,27 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
           ],
         ),
       ),
+    );
+  }
+
+  bool _isFormValid() {
+    return fullnameController.text.isNotEmpty &&
+        emailController.text.isNotEmpty &&
+        Validators.isValidEmail(emailController.text) &&
+        phoneController.text.isNotEmpty &&
+        Validators.isPhoneNumberValid(phoneController.text, countryCode) &&
+        passwordController.text.isNotEmpty &&
+        Validators.getPasswordValidationErrors(passwordController.text).isEmpty;
+  }
+
+  void _register() {
+    final registerCubit = context.read<RegisterCubit>();
+    registerCubit.register(
+      fullName: fullnameController.text.trim(),
+      email: emailController.text.trim(),
+      countryCode: countryCode,
+      phoneNumber: phoneController.text.trim(),
+      password: passwordController.text,
     );
   }
 }

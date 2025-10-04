@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:divido/core/currency/currency_cubit.dart';
 import 'package:divido/features/auth/login/cubit/login_cubit.dart';
+import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,10 +27,15 @@ class ServicesLocator {
     /// Other feature inits (if needed later)
     // _initAppLayout();
     _initLogin();
+    _initRegister();
   }
 
   Future<void> _initLogin() async {
     sl.registerFactory(() => LoginCubit(sl()));
+  }
+
+  Future<void> _initRegister() async {
+    sl.registerFactory(() => RegisterCubit(sl()));
   }
 
   Future<void> _initSharedPreferencesStorage() async {
