@@ -3,6 +3,8 @@ import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/features/auth/login/cubit/login_cubit.dart';
 import 'package:divido/features/auth/login/login_screen.dart';
 import 'package:divido/features/auth/otp/cubit/verify_otp_cubit.dart';
+import 'package:divido/features/auth/otp/presentation/screen/reset_otp_screen.dart';
+import 'package:divido/features/auth/otp/presentation/screen/reset_password_screen.dart';
 import 'package:divido/features/auth/presentation/screen/forget_password_screen.dart';
 import 'package:divido/features/auth/presentation/screen/otp_screen.dart';
 import 'package:divido/features/auth/presentation/screen/register_screen.dart';
@@ -18,8 +20,6 @@ import 'package:divido/features/investment/presentation/screen/view_portfolio_am
 import 'package:divido/features/notification/presentation/screens/complete_account_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/notification_screen.dart';
-import 'package:divido/features/auth/otp/presentation/screen/reset_otp_screen.dart';
-import 'package:divido/features/auth/otp/presentation/screen/reset_password_screen.dart';
 import 'package:divido/features/profile/presentation/screen/Preferences_screen.dart';
 import 'package:divido/features/profile/presentation/screen/account_info_screen.dart';
 import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';

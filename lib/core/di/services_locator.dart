@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:divido/core/currency/currency_cubit.dart';
 import 'package:divido/features/auth/login/cubit/login_cubit.dart';
-import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:divido/features/auth/otp/cubit/verify_otp_cubit.dart';
+import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
