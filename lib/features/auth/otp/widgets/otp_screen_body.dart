@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/bouncing_widgets.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/auth/otp/cubit/verify_otp_cubit.dart';
-import 'package:divido/features/auth/otp/presentation/screen/widgets/pin_code_field.dart';
+import 'package:divido/features/auth/otp/model/otp_args.dart';
+import 'package:divido/features/auth/otp/widgets/pin_code_field.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,9 +14,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class OtpScreenBody extends StatefulWidget {
-  final String phoneNumber;
+  final OtpArgs args;
 
-  const OtpScreenBody({super.key, required this.phoneNumber});
+  const OtpScreenBody({super.key, required this.args});
 
   @override
   State<OtpScreenBody> createState() => _OtpScreenBodyState();
@@ -22,6 +24,7 @@ class OtpScreenBody extends StatefulWidget {
 
 class _OtpScreenBodyState extends State<OtpScreenBody> {
   int _secondsRemaining = 120;
+  bool canResend = false;
   Timer? _timer;
   String _otpCode = '';
 
@@ -35,9 +38,12 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_secondsRemaining == 0) {
         timer.cancel();
+        canResend = true;
+        setState(() {});
       } else {
         setState(() {
           _secondsRemaining--;
+          canResend = false;
         });
       }
     });
@@ -52,7 +58,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
   void _verifyOtp() {
     if (_otpCode.length == 4) {
       context.read<VerifyOtpCubit>().verifyOtp(
-        phoneNumber: widget.phoneNumber.replaceAll('+', ''),
+        phoneNumber: widget.args.phoneNumber.replaceAll('+', ''),
         code: _otpCode,
       );
     }
@@ -65,6 +71,11 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
         if (state is VerifyOtpSuccess) {
           // Navigate to next screen after successful verification
           context.pop(true);
+        }
+        if (state is ResendOtpSuccess) {
+          canResend = false;
+          setState(() {});
+          _startTimer();
         }
       },
       child: Padding(
@@ -83,7 +94,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
               overflow: TextOverflow.visible,
             ),
             AppText(
-              widget.phoneNumber,
+              widget.args.phoneNumber,
               style: font16w400.copyWith(
                 color: const Color(0xffFF7000),
               ),
@@ -127,32 +138,49 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
               alignment: AlignmentDirectional.center,
             ),
             SizedBox(height: 8.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AppText(
-                  S().resendAfter,
-                  style: font18w400.copyWith(
-                    color: const Color(0xff8a8a8a),
-                  ),
-                  alignment: AlignmentDirectional.center,
-                ),
-                AppText(
-                  " $_secondsRemaining",
+            if (canResend)
+              BounceIt(
+                onPressed: () {
+                  context.read<VerifyOtpCubit>().resendOtp(
+                    countryCode: widget.args.countryCode,
+                    phoneNumber: widget.args.phoneNumber,
+                  );
+                },
+                child: AppText(
+                  S().resendCode,
                   style: font18w400.copyWith(
                     color: const Color(0xffFF7000),
                   ),
                   alignment: AlignmentDirectional.center,
                 ),
-                AppText(
-                  " s",
-                  style: font18w400.copyWith(
-                    color: const Color(0xff8a8a8a),
+              )
+            else
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AppText(
+                    S().resendAfter,
+                    style: font18w400.copyWith(
+                      color: const Color(0xff8a8a8a),
+                    ),
+                    alignment: AlignmentDirectional.center,
                   ),
-                  alignment: AlignmentDirectional.center,
-                ),
-              ],
-            ),
+                  AppText(
+                    " $_secondsRemaining",
+                    style: font18w400.copyWith(
+                      color: const Color(0xffFF7000),
+                    ),
+                    alignment: AlignmentDirectional.center,
+                  ),
+                  AppText(
+                    " s",
+                    style: font18w400.copyWith(
+                      color: const Color(0xff8a8a8a),
+                    ),
+                    alignment: AlignmentDirectional.center,
+                  ),
+                ],
+              ),
           ],
         ),
       ),

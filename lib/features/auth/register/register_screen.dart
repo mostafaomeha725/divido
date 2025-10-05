@@ -1,4 +1,5 @@
 import 'package:divido/core/routes/route_paths.dart';
+import 'package:divido/features/auth/otp/model/otp_args.dart';
 import 'package:divido/features/auth/presentation/screen/widgets/back_widget.dart';
 import 'package:divido/features/auth/presentation/screen/widgets/register_screen_body.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';
@@ -21,13 +22,15 @@ class RegisterScreen extends StatelessWidget {
         listener: (context, state) async {
           if (state is RegisterSuccess) {
             // The phone number will be passed through the state
-            final phoneNumber = state.phoneNumber;
 
             if (context.mounted) {
               final verified =
                   await context.push(
                         Routes.otpScreen,
-                        extra: phoneNumber,
+                        extra: OtpArgs(
+                          phoneNumber: state.phoneNumber,
+                          countryCode: state.countryCode,
+                        ),
                       )
                       as bool? ??
                   false;

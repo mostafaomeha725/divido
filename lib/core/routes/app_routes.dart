@@ -3,11 +3,12 @@ import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/features/auth/login/cubit/login_cubit.dart';
 import 'package:divido/features/auth/login/login_screen.dart';
 import 'package:divido/features/auth/otp/cubit/verify_otp_cubit.dart';
-import 'package:divido/features/auth/otp/presentation/screen/reset_otp_screen.dart';
-import 'package:divido/features/auth/otp/presentation/screen/reset_password_screen.dart';
+import 'package:divido/features/auth/otp/model/otp_args.dart';
+import 'package:divido/features/auth/otp/reset_otp_screen.dart';
+import 'package:divido/features/auth/otp/reset_password_screen.dart';
 import 'package:divido/features/auth/presentation/screen/forget_password_screen.dart';
-import 'package:divido/features/auth/presentation/screen/otp_screen.dart';
-import 'package:divido/features/auth/presentation/screen/register_screen.dart';
+import 'package:divido/features/auth/otp/otp_screen.dart';
+import 'package:divido/features/auth/register/register_screen.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
 import 'package:divido/features/home/presentation/screens/main_navigation_screen.dart';
@@ -115,10 +116,11 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.otpScreen,
       builder: (context, state) {
-        final phoneNumber = state.extra as String? ?? '';
+        final args = state.extra as OtpArgs;
+
         return BlocProvider(
           create: (context) => sl<VerifyOtpCubit>(),
-          child: OtpScreen(phoneNumber: phoneNumber),
+          child: OtpScreen(args: args),
         );
       },
     ),

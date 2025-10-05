@@ -3,6 +3,8 @@ import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/core/network/endpoints.dart';
 import 'package:divido/core/network/network_service.dart';
 import 'package:divido/core/utils/easy_loading.dart';
+import 'package:divido/features/auth/otp/model/resend_otp_request.dart';
+import 'package:divido/features/auth/otp/model/resend_otp_response.dart';
 import 'package:divido/features/auth/otp/model/verify_otp_request.dart';
 import 'package:divido/features/auth/otp/model/verify_otp_response.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -44,7 +46,6 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
         );
         if (verifyOtpResponse.success &&
             verifyOtpResponse.data?.verified == true) {
-          
           saveUserToken(verifyOtpResponse.data!.token);
 
           emit(
@@ -63,5 +64,50 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
 
   void saveUserToken(String token) {
     sl<SecureStorage>().write(SecureStorageKeys.userToken, token);
+  }
+
+  void resendOtp({
+    required String countryCode,
+    required String phoneNumber,
+  }) async {
+    emit(ResendOtpLoading());
+    showLoading();
+
+    final request = ResendOtpRequest(
+      countryCode: countryCode,
+      phoneNumber: phoneNumber,
+    );
+
+    final response = await networkService.postData(
+      endPoint: EndPoints.resendOtp,
+      data: request.toJson(),
+    );
+
+    hideLoading();
+
+    response.fold(
+      (failure) {
+        showError(failure.message);
+        emit(ResendOtpFailure(failure.message));
+      },
+      (response) {
+        final resendOtpResponse = ResendOtpResponse.fromJson(
+          response,
+        );
+        if (resendOtpResponse.success &&
+            resendOtpResponse.data?.otpSent == true) {
+          showSuccess(resendOtpResponse.message);
+          emit(
+            ResendOtpSuccess(
+              message: resendOtpResponse.message,
+              expiresIn: resendOtpResponse.data!.expiresIn,
+            ),
+          );
+        } else {
+          showError(resendOtpResponse.message);
+          emit(ResendOtpFailure(resendOtpResponse.message));
+        }
+      },
+    );
   }
 }

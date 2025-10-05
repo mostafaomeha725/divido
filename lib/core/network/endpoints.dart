@@ -10,6 +10,8 @@ class EndPoints {
 
   static const String verifyOtp = 'auth/verify-otp';
 
+  static const String resendOtp = 'auth/receive-otp';
+
   static const String mainDepartments = 'mainDepartments';
   static const String subDepartments = 'subDepartments';
   static const String subDepartmentsAds = 'subDepartmentAds';

@@ -1,11 +1,12 @@
-import 'package:divido/features/auth/otp/presentation/screen/widgets/otp_screen_body.dart';
+import 'package:divido/features/auth/otp/model/otp_args.dart';
+import 'package:divido/features/auth/otp/widgets/otp_screen_body.dart';
 import 'package:divido/features/auth/presentation/screen/widgets/back_widget.dart';
 import 'package:flutter/material.dart';
 
 class OtpScreen extends StatelessWidget {
-  final String phoneNumber;
+  final OtpArgs args;
 
-  const OtpScreen({super.key, required this.phoneNumber});
+  const OtpScreen({super.key, required this.args});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,7 @@ class OtpScreen extends StatelessWidget {
         centerTitle: false,
         title: BackWidget(),
       ),
-      body: OtpScreenBody(phoneNumber: phoneNumber),
+      body: OtpScreenBody(args: args),
     );
   }
 }

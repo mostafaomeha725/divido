@@ -11,7 +11,9 @@ final class RegisterLoading extends RegisterState {}
 final class RegisterSuccess extends RegisterState {
   final String message;
   final String phoneNumber;
-  RegisterSuccess(this.message, this.phoneNumber);
+  final String countryCode;
+  
+  RegisterSuccess(this.message, this.phoneNumber, this.countryCode);
 }
 
 final class RegisterFailure extends RegisterState {
