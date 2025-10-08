@@ -74,7 +74,7 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
     showLoading();
 
     final request = ResendOtpRequest(
-      countryCode: countryCode,
+      countryCode: '+$countryCode',
       phoneNumber: phoneNumber,
     );
 

@@ -12,6 +12,8 @@ class EndPoints {
 
   static const String resendOtp = 'auth/receive-otp';
 
+  static const String forgotPassword = 'auth/forgot-password';
+
   static const String mainDepartments = 'mainDepartments';
   static const String subDepartments = 'subDepartments';
   static const String subDepartmentsAds = 'subDepartmentAds';

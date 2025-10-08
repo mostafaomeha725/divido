@@ -1,15 +1,16 @@
 import 'package:chucker_flutter/chucker_flutter.dart';
 import 'package:divido/core/di/services_locator.dart';
+import 'package:divido/features/auth/forget_password/cubit/forgot_password_cubit.dart';
+import 'package:divido/features/auth/forget_password/forget_password_screen.dart';
 import 'package:divido/features/auth/login/cubit/login_cubit.dart';
 import 'package:divido/features/auth/login/login_screen.dart';
 import 'package:divido/features/auth/otp/cubit/verify_otp_cubit.dart';
 import 'package:divido/features/auth/otp/model/otp_args.dart';
+import 'package:divido/features/auth/otp/otp_screen.dart';
 import 'package:divido/features/auth/otp/reset_otp_screen.dart';
 import 'package:divido/features/auth/otp/reset_password_screen.dart';
-import 'package:divido/features/auth/forget_password/forget_password_screen.dart';
-import 'package:divido/features/auth/otp/otp_screen.dart';
-import 'package:divido/features/auth/register/register_screen.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';
+import 'package:divido/features/auth/register/register_screen.dart';
 import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
 import 'package:divido/features/home/presentation/screens/main_navigation_screen.dart';
 import 'package:divido/features/investment/presentation/screen/checkout_portfolio_screen.dart';
@@ -104,7 +105,10 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.forgetPassowrdScreen,
       builder: (context, state) {
-        return ForgetPasswordScreen();
+        return BlocProvider(
+          create: (context) => sl<ForgotPasswordCubit>(),
+          child: ForgetPasswordScreen(),
+        );
       },
     ),
     GoRoute(

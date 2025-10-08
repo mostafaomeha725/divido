@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:divido/core/currency/currency_cubit.dart';
+import 'package:divido/features/auth/forget_password/cubit/forgot_password_cubit.dart' show ForgotPasswordCubit;
 import 'package:divido/features/auth/login/cubit/login_cubit.dart';
 import 'package:divido/features/auth/otp/cubit/verify_otp_cubit.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';
@@ -30,6 +31,7 @@ class ServicesLocator {
     _initLogin();
     _initRegister();
     _initVerifyOtp();
+    _initForgotPassword();
   }
 
   Future<void> _initLogin() async {
@@ -42,6 +44,10 @@ class ServicesLocator {
 
   Future<void> _initVerifyOtp() async {
     sl.registerFactory(() => VerifyOtpCubit(sl()));
+  }
+
+  Future<void> _initForgotPassword() async {
+    sl.registerFactory(() => ForgotPasswordCubit(sl()));
   }
 
   Future<void> _initSharedPreferencesStorage() async {
