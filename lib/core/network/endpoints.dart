@@ -14,6 +14,8 @@ class EndPoints {
 
   static const String forgotPassword = 'auth/forgot-password';
 
+  static const String resetPassword = 'auth/reset-password';
+
   static const String mainDepartments = 'mainDepartments';
   static const String subDepartments = 'subDepartments';
   static const String subDepartmentsAds = 'subDepartmentAds';

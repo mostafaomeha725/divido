@@ -4,6 +4,7 @@ import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/auth/forget_password/cubit/forgot_password_cubit.dart';
 import 'package:divido/features/auth/otp/model/otp_args.dart';
+import 'package:divido/features/auth/reset_password/model/reset_password_args.dart';
 import 'package:divido/features/auth/widgets/phone_number_text_field.dart';
 import 'package:divido/features/auth/widgets/title_textfield.dart';
 import 'package:divido/generated/l10n.dart';
@@ -27,6 +28,7 @@ class _ForgetPasswordScreenBodyState
       TextEditingController();
 
   late ForgotPasswordCubit forgotPasswordCubit;
+  String? resetToken;
 
   @override
   void initState() {
@@ -45,6 +47,7 @@ class _ForgetPasswordScreenBodyState
     return BlocListener<ForgotPasswordCubit, ForgotPasswordState>(
       listener: (context, state) async {
         if (state is ForgotPasswordSuccess) {
+          resetToken = state.resetToken;
           final verified =
               await context.push(
                     Routes.otpScreen,
@@ -56,8 +59,11 @@ class _ForgetPasswordScreenBodyState
                   as bool? ??
               false;
 
-          if (context.mounted && verified) {
-            context.push(Routes.resetPasswordScreen);
+          if (context.mounted && verified && resetToken != null) {
+            context.push(
+              Routes.resetPasswordScreen,
+              extra: ResetPasswordArgs(resetToken: resetToken!),
+            );
           }
         }
       },

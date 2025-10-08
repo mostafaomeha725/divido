@@ -8,9 +8,11 @@ import 'package:divido/features/auth/otp/cubit/verify_otp_cubit.dart';
 import 'package:divido/features/auth/otp/model/otp_args.dart';
 import 'package:divido/features/auth/otp/otp_screen.dart';
 import 'package:divido/features/auth/otp/reset_otp_screen.dart';
-import 'package:divido/features/auth/otp/reset_password_screen.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:divido/features/auth/register/register_screen.dart';
+import 'package:divido/features/auth/reset_password/cubit/reset_password_cubit.dart';
+import 'package:divido/features/auth/reset_password/model/reset_password_args.dart';
+import 'package:divido/features/auth/reset_password/reset_password_screen.dart';
 import 'package:divido/features/contact_support/presentation/screens/chat_with_support_screen.dart';
 import 'package:divido/features/home/presentation/screens/main_navigation_screen.dart';
 import 'package:divido/features/investment/presentation/screen/checkout_portfolio_screen.dart';
@@ -114,7 +116,11 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.resetPasswordScreen,
       builder: (context, state) {
-        return ResetPasswordScreen();
+        final args = state.extra as ResetPasswordArgs?;
+        return BlocProvider(
+          create: (context) => sl<ResetPasswordCubit>(),
+          child: ResetPasswordScreen(args: args),
+        );
       },
     ),
     GoRoute(
