@@ -1,4 +1,4 @@
-import 'package:divido/features/auth/presentation/screen/widgets/back_widget.dart';
+import 'package:divido/features/auth/widgets/back_widget.dart';
 import 'package:divido/features/auth/otp/widgets/reset_otp_screen_body.dart';
 import 'package:flutter/material.dart';
 

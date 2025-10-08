@@ -6,7 +6,7 @@ import 'package:divido/features/auth/otp/cubit/verify_otp_cubit.dart';
 import 'package:divido/features/auth/otp/model/otp_args.dart';
 import 'package:divido/features/auth/otp/reset_otp_screen.dart';
 import 'package:divido/features/auth/otp/reset_password_screen.dart';
-import 'package:divido/features/auth/presentation/screen/forget_password_screen.dart';
+import 'package:divido/features/auth/forget_password/forget_password_screen.dart';
 import 'package:divido/features/auth/otp/otp_screen.dart';
 import 'package:divido/features/auth/register/register_screen.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';

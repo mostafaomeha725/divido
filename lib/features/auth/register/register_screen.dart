@@ -1,7 +1,7 @@
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/features/auth/otp/model/otp_args.dart';
-import 'package:divido/features/auth/presentation/screen/widgets/back_widget.dart';
-import 'package:divido/features/auth/presentation/screen/widgets/register_screen_body.dart';
+import 'package:divido/features/auth/widgets/back_widget.dart';
+import 'package:divido/features/auth/widgets/register_screen_body.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

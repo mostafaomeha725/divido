@@ -1,7 +1,7 @@
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/features/auth/login/cubit/login_cubit.dart';
-import 'package:divido/features/auth/presentation/screen/widgets/back_widget.dart';
-import 'package:divido/features/auth/presentation/screen/widgets/login_screen_body.dart';
+import 'package:divido/features/auth/widgets/back_widget.dart';
+import 'package:divido/features/auth/widgets/login_screen_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
