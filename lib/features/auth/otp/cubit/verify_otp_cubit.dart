@@ -19,6 +19,7 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
   Future<void> verifyOtp({
     required String phoneNumber,
     required String code,
+    required String otpType,
   }) async {
     emit(VerifyOtpLoading());
     showLoading();
@@ -26,6 +27,7 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
     final request = VerifyOtpRequest(
       phoneNumber: phoneNumber,
       code: code,
+      otpType: otpType,
     );
 
     final response = await networkService.postData(

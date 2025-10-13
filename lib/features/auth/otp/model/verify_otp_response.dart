@@ -45,7 +45,7 @@ class VerifyOtpData {
   factory VerifyOtpData.fromJson(Map<String, dynamic> json) {
     return VerifyOtpData(
       verified: json['verified'] ?? false,
-      token: json['token'] ?? '',
+      token: json['reset_token'] ?? '',
     );
   }
 

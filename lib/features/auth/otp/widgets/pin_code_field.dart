@@ -40,6 +40,7 @@ class _PinCodeFieldState extends State<PinCodeField> {
         child: SizedBox(
           width: 320.w,
           child: PinCodeTextField(
+            autoDisposeControllers: false,
             appContext: context,
             controller: _controller,
             length: 4,

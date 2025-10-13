@@ -1,3 +1,4 @@
+import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_form_field.dart';
 import 'package:divido/core/widgets/custom_button.dart';
@@ -91,7 +92,7 @@ class _ResetPasswordScreenBodyState
             context,
           ).showSnackBar(SnackBar(content: Text(state.message)));
           // Navigate back to login screen
-          context.go('/login');
+          context.go(Routes.loginScreen);
         }
       },
       child: Padding(

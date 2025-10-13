@@ -23,7 +23,7 @@ class LoginScreenBody extends StatefulWidget {
 }
 
 class _LoginScreenBodyState extends State<LoginScreenBody> {
-  String countryCode = '+20';
+  String countryCode = '20';
   final TextEditingController phoneController =
       TextEditingController();
   final TextEditingController passwordController =

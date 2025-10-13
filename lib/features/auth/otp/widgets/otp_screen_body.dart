@@ -60,6 +60,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
       context.read<VerifyOtpCubit>().verifyOtp(
         phoneNumber: widget.args.phoneNumber.replaceAll('+', ''),
         code: _otpCode,
+        otpType: widget.args.otpType,
       );
     }
   }
@@ -70,7 +71,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
       listener: (context, state) {
         if (state is VerifyOtpSuccess) {
           // Navigate to next screen after successful verification
-          context.pop(true);
+          context.pop(state.token);
         }
         if (state is ResendOtpSuccess) {
           canResend = false;

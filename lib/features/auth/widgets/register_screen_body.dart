@@ -5,11 +5,11 @@ import 'package:divido/core/utils/validators.dart';
 import 'package:divido/core/widgets/app_form_field.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:divido/features/auth/widgets/Bouncing_Social_Button.dart';
 import 'package:divido/features/auth/widgets/divider_widget.dart';
 import 'package:divido/features/auth/widgets/phone_number_text_field.dart';
 import 'package:divido/features/auth/widgets/title_textfield.dart';
-import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,7 +35,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
       TextEditingController();
 
   bool obscurePassword = true;
-  String countryCode = '+20'; // Default to Egypt
+  String countryCode = '20'; // Default to Egypt
 
   @override
   void initState() {
@@ -249,9 +249,14 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
         emailController.text.isNotEmpty &&
         Validators.isValidEmail(emailController.text) &&
         phoneController.text.isNotEmpty &&
-        Validators.isPhoneNumberValid(phoneController.text, countryCode) &&
+        Validators.isPhoneNumberValid(
+          phoneController.text,
+          countryCode,
+        ) &&
         passwordController.text.isNotEmpty &&
-        Validators.getPasswordValidationErrors(passwordController.text).isEmpty;
+        Validators.getPasswordValidationErrors(
+          passwordController.text,
+        ).isEmpty;
   }
 
   void _register() {

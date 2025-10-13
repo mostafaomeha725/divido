@@ -25,7 +25,7 @@ class RegisterCubit extends Cubit<RegisterState> {
       data: {
         'full_name': fullName,
         'email': email,
-        'country_code': countryCode,
+        'country_code': '+$countryCode',
         'phone_number': phoneNumber,
         'password': password,
       },

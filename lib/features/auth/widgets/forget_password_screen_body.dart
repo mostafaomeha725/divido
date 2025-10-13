@@ -47,22 +47,22 @@ class _ForgetPasswordScreenBodyState
     return BlocListener<ForgotPasswordCubit, ForgotPasswordState>(
       listener: (context, state) async {
         if (state is ForgotPasswordSuccess) {
-          resetToken = state.resetToken;
-          final verified =
+          final resetToken =
               await context.push(
                     Routes.otpScreen,
                     extra: OtpArgs(
                       phoneNumber: phoneController.text,
                       countryCode: countryCode,
+                      otpType: 'password_reset',
                     ),
                   )
-                  as bool? ??
-              false;
+                  as String? ??
+              '';
 
-          if (context.mounted && verified && resetToken != null) {
+          if (context.mounted && resetToken.isNotEmpty) {
             context.push(
               Routes.resetPasswordScreen,
-              extra: ResetPasswordArgs(resetToken: resetToken!),
+              extra: ResetPasswordArgs(resetToken: resetToken),
             );
           }
         }
