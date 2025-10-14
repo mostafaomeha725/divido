@@ -24,19 +24,19 @@ class RegisterScreen extends StatelessWidget {
             // The phone number will be passed through the state
 
             if (context.mounted) {
-              final verified =
+              final token =
                   await context.push(
                         Routes.otpScreen,
                         extra: OtpArgs(
                           phoneNumber: state.phoneNumber,
                           countryCode: state.countryCode,
-                          otpType: 'login',
+                          otpType: 'register',
                         ),
                       )
-                      as bool? ??
-                  false;
+                      as String? ??
+                  '';
 
-              if (context.mounted && verified) {
+              if (context.mounted && token.isNotEmpty) {
                 context.go(Routes.personalInformationScreen);
               }
             }

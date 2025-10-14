@@ -39,13 +39,19 @@ class VerifyOtpResponse {
 class VerifyOtpData {
   final bool verified;
   final String token;
+  final String resetToken;
 
-  VerifyOtpData({required this.verified, required this.token});
+  VerifyOtpData({
+    required this.verified,
+    required this.token,
+    required this.resetToken,
+  });
 
   factory VerifyOtpData.fromJson(Map<String, dynamic> json) {
     return VerifyOtpData(
       verified: json['verified'] ?? false,
-      token: json['reset_token'] ?? '',
+      resetToken: json['reset_token'] ?? '',
+      token: json['token'] ?? '',
     );
   }
 

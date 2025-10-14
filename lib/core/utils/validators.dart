@@ -15,7 +15,8 @@ class Validators {
     ).hasMatch(password);
   }
 
-  static bool isNotValidPassword(String password) => !isValidPassword(password);
+  static bool isNotValidPassword(String password) =>
+      !isValidPassword(password);
 
   // static bool isNotValidPhone(String phone) {
   //   // if (phone.length < 8 || phone.length > 12) {
@@ -26,30 +27,35 @@ class Validators {
   //       .hasMatch(phone);
   // }
 
-  static bool isPhoneNumberValid(String phoneNumber, String countryCode) {
+  static bool isPhoneNumberValid(
+    String phoneNumber,
+    String countryCode,
+  ) {
     switch (countryCode) {
-      case '+966': // Saudi (Done)
+      case '+966' || '966': // Saudi (Done)
         return RegExp(
           r'^(50|53|54|55|56|57|58|59)[0-9]{7}$',
         ).hasMatch(phoneNumber);
-      case '+971': // Emirates (Done)
+      case '+971' || '971': // Emirates (Done)
         return RegExp(
           r'^((?:[1-9]|0(?=[1-9]))[0-9]{8})$',
         ).hasMatch(phoneNumber);
-      case '+965': // Kuwait (Done)
+      case '+965' || '965': // Kuwait (Done)
         return RegExp(r'^(5|6|9)[0-9]{7}$').hasMatch(phoneNumber);
-      case '+974': // Qatar (Done)
+      case '+974' || '974': // Qatar (Done)
         return RegExp(
           r'^(33|44|55|66|77|88|99)[0-9]{6}$',
         ).hasMatch(phoneNumber);
-      case '+973': // Bahrain (Done)
+      case '+973' || '973': // Bahrain (Done)
         return RegExp(r'^(3|4|6|8|9)[0-9]{7}$').hasMatch(phoneNumber);
-      case '+962': // Jordan
+      case '+962' || '962': // Jordan
         // 789434343
         // 795454545
         return RegExp(r'^(7[789]\d{7})$').hasMatch(phoneNumber);
-      case '+20': // Egypt
-        return RegExp(r'^(10|11|12|15)[0-9]{8}$').hasMatch(phoneNumber);
+      case '+20' || '20': // Egypt
+        return RegExp(
+          r'^(10|11|12|15)[0-9]{8}$',
+        ).hasMatch(phoneNumber);
       default:
         return false;
     }

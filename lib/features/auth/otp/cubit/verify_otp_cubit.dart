@@ -48,12 +48,12 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
         );
         if (verifyOtpResponse.success &&
             verifyOtpResponse.data?.verified == true) {
-          saveUserToken(verifyOtpResponse.data!.token);
-
           emit(
             VerifyOtpSuccess(
               message: verifyOtpResponse.message,
-              token: verifyOtpResponse.data!.token,
+              token: otpType == 'register'
+                  ? verifyOtpResponse.data!.token
+                  : verifyOtpResponse.data!.resetToken,
             ),
           );
         } else {
