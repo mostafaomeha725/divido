@@ -1,6 +1,7 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/utils/easy_loading.dart';
 import 'package:divido/core/utils/validators.dart';
 import 'package:divido/core/widgets/app_form_field.dart';
 import 'package:divido/core/widgets/custom_button.dart';
@@ -189,7 +190,11 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
               textSize: 20.sp,
               textWeight: FontWeight.w500,
               color: const Color(0xffFF7000),
-              onPressed: _isFormValid() ? () => _register() : null,
+              onPressed: () {
+                if (_isFormValid()) {
+                  _register();
+                }
+              },
             ),
 
             SizedBox(height: 22.h),
@@ -245,18 +250,55 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
   }
 
   bool _isFormValid() {
-    return fullnameController.text.isNotEmpty &&
-        emailController.text.isNotEmpty &&
-        Validators.isValidEmail(emailController.text) &&
-        phoneController.text.isNotEmpty &&
-        Validators.isPhoneNumberValid(
-          phoneController.text,
-          countryCode,
-        ) &&
-        passwordController.text.isNotEmpty &&
-        Validators.getPasswordValidationErrors(
-          passwordController.text,
-        ).isEmpty;
+    if (fullnameController.text.isEmpty) {
+      showError('Full name is required');
+      return false;
+    }
+    if (emailController.text.isEmpty) {
+      showError('Email is required');
+      return false;
+    }
+    if (!Validators.isValidEmail(emailController.text)) {
+      showError('Invalid email');
+      return false;
+    }
+
+    if (phoneController.text.isEmpty) {
+      showError('Phone number is required');
+      return false;
+    }
+    if (!Validators.isPhoneNumberValid(
+      phoneController.text,
+      countryCode,
+    )) {
+      showError('Invalid phone number');
+      return false;
+    }
+    if (passwordController.text.isEmpty) {
+      showError('Password is required');
+      return false;
+    }
+    if (Validators.getPasswordValidationErrors(
+      passwordController.text,
+    ).isNotEmpty) {
+      showError('Password does not meet the requirements');
+      return false;
+    }
+
+    return true;
+
+    // return fullnameController.text.isNotEmpty &&
+    //     emailController.text.isNotEmpty &&
+    //     Validators.isValidEmail(emailController.text) &&
+    //     phoneController.text.isNotEmpty &&
+    //     Validators.isPhoneNumberValid(
+    //       phoneController.text,
+    //       countryCode,
+    //     ) &&
+    //     passwordController.text.isNotEmpty &&
+    //     Validators.getPasswordValidationErrors(
+    //       passwordController.text,
+    //     ).isEmpty;
   }
 
   void _register() {
