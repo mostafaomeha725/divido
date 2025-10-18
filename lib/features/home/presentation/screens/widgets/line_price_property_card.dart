@@ -7,7 +7,7 @@ class LinePricePropertyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final progress = double.parse(funded.replaceAll('% Funded', '')) / 100;
+    final progress = 90 / 100;
 
     return LayoutBuilder(
       builder: (context, constraints) {

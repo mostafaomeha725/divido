@@ -19,7 +19,5 @@ class EndPoints {
   /// Profile endpoints
   static const String profileSetup = 'profile/setup';
 
-  static const String mainDepartments = 'mainDepartments';
-  static const String subDepartments = 'subDepartments';
-  static const String subDepartmentsAds = 'subDepartmentAds';
+  static const String homeProperties = 'properties';
 }

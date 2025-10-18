@@ -320,7 +320,7 @@ class NetworkService {
       return const Left(Failure("Format Exception"));
     } on DioException catch (e) {
       if (e.type == DioExceptionType.badResponse) {
-        return Left(e.response!.data['message']);
+        return Left(Failure(e.response!.data['message']));
         // return Left(_l)(e.message);
       } else if (e.type == DioExceptionType.connectionTimeout) {
         // safePrint('check your connection');

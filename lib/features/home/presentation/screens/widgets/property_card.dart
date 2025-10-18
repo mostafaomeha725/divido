@@ -1,10 +1,12 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/home/presentation/data/model/property_data_model.dart';
+import 'package:divido/features/home/presentation/data/model/property_response.dart';
 import 'package:divido/features/home/presentation/screens/widgets/custom_icon_home.dart';
 import 'package:divido/features/home/presentation/screens/widgets/information_property_card.dart';
 import 'package:divido/features/home/presentation/screens/widgets/line_price_property_card.dart';
@@ -17,8 +19,13 @@ import 'package:go_router/go_router.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PropertyCard extends StatefulWidget {
-  const PropertyCard({super.key, this.issaved = false});
+  const PropertyCard({
+    super.key,
+    this.issaved = false,
+    this.property,
+  });
   final bool issaved;
+  final Property? property;
 
   @override
   State<PropertyCard> createState() => _PropertyCardState();
@@ -28,36 +35,36 @@ class _PropertyCardState extends State<PropertyCard> {
   final PageController _pageController = PageController();
   int currentIndex = 0;
 
-  final List<PropertyDataModel> properties = [
-    PropertyDataModel(
-      image: Assets.passpord,
-      title: 'Blissful Living Studio',
-      bedrooms: 2,
-      location: 'Cairo, Egypt',
-      price: '1,546,000',
-      investmentTerm: '10-16 M',
-      totalReturn: '48.88%',
-      netYield: '5.12%',
-      annualizedReturn: '9.78%',
-      investors: '164 investors',
-      daysLeft: '18 days left',
-      funded: '20% Funded',
-    ),
-    PropertyDataModel(
-      image: Assets.passport,
-      title: 'Downtown Luxury Loft',
-      bedrooms: 3,
-      location: 'Alexandria, Egypt',
-      price: '2,120,000',
-      investmentTerm: '8-12 M',
-      totalReturn: '42.15%',
-      netYield: '4.75%',
-      annualizedReturn: '8.61%',
-      investors: '250 investors',
-      daysLeft: '10 days left',
-      funded: '50% Funded',
-    ),
-  ];
+  // final List<PropertyDataModel> properties = [
+  //   PropertyDataModel(
+  //     image: Assets.passpord,
+  //     title: 'Blissful Living Studio',
+  //     bedrooms: 2,
+  //     location: 'Cairo, Egypt',
+  //     price: '1,546,000',
+  //     investmentTerm: '10-16 M',
+  //     totalReturn: '48.88%',
+  //     netYield: '5.12%',
+  //     annualizedReturn: '9.78%',
+  //     investors: '164 investors',
+  //     daysLeft: '18 days left',
+  //     funded: '20% Funded',
+  //   ),
+  //   PropertyDataModel(
+  //     image: Assets.passport,
+  //     title: 'Downtown Luxury Loft',
+  //     bedrooms: 3,
+  //     location: 'Alexandria, Egypt',
+  //     price: '2,120,000',
+  //     investmentTerm: '8-12 M',
+  //     totalReturn: '42.15%',
+  //     netYield: '4.75%',
+  //     annualizedReturn: '8.61%',
+  //     investors: '250 investors',
+  //     daysLeft: '10 days left',
+  //     funded: '50% Funded',
+  //   ),
+  // ];
 
   @override
   void initState() {
@@ -74,7 +81,7 @@ class _PropertyCardState extends State<PropertyCard> {
 
   @override
   Widget build(BuildContext context) {
-    final data = properties[currentIndex];
+    // final data = properties[currentIndex];
 
     return Material(
       elevation: 0,
@@ -84,7 +91,10 @@ class _PropertyCardState extends State<PropertyCard> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: const Color(0xFFE6E6E6), width: 1),
+          border: Border.all(
+            color: const Color(0xFFE6E6E6),
+            width: 1,
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,9 +109,11 @@ class _PropertyCardState extends State<PropertyCard> {
                     height: 180.h,
                     child: PageView(
                       controller: _pageController,
-                      children: properties
-                          .map((e) => AppSVG(assetName: e.image))
-                          .toList(),
+                      children:
+                          widget.property?.images
+                              .map((e) => AppImage(imageUrl: e.image))
+                              .toList() ??
+                          [],
                     ),
                   ),
                 ),
@@ -121,8 +133,12 @@ class _PropertyCardState extends State<PropertyCard> {
                     backgroundColor: Colors.white,
                     radius: 16.r,
                     child: Icon(
-                      widget.issaved ? Icons.bookmark : Icons.bookmark_outline,
-                      color: widget.issaved ? Color(0xffFF7000) : Colors.black,
+                      widget.issaved
+                          ? Icons.bookmark
+                          : Icons.bookmark_outline,
+                      color: widget.issaved
+                          ? Color(0xffFF7000)
+                          : Colors.black,
                       size: 18.sp,
                     ),
                   ),
@@ -134,13 +150,13 @@ class _PropertyCardState extends State<PropertyCard> {
                   child: Center(
                     child: SmoothPageIndicator(
                       controller: _pageController,
-                      count: properties.length,
+                      count: widget.property?.images.length ?? 0,
                       effect: WormEffect(
                         dotHeight: 8.r,
                         dotWidth: 8.r,
                         spacing: 6.w,
                         activeDotColor: Colors.white,
-                        dotColor: Colors.white.withOpacity(0.5),
+                        dotColor: Colors.white.withValues(alpha: 0.5),
                       ),
                     ),
                   ),
@@ -150,18 +166,45 @@ class _PropertyCardState extends State<PropertyCard> {
             12.verticalSpace,
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.w),
-              child: AppText(data.title, style: font18w500),
+              child: AppText(
+                widget.property?.title ?? '',
+                style: font18w500,
+              ),
             ),
             4.verticalSpace,
             LocationTextPropertyCard(
-              bedroomsNumber: '${data.bedrooms}',
-              location: data.location,
+              bedroomsNumber: widget.property?.beds ?? '0',
+              location: widget.property?.region.title ?? '1',
             ),
             22.verticalSpace,
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.w),
-              child: InformationPropertyCard(data: data),
+              child: InformationPropertyCard(
+                data: PropertyDataModel(
+                  image: '',
+                  title: '',
+                  bedrooms: 0,
+                  location: '',
+                  price: '',
+                  investmentTerm:
+                      widget.property?.investmentTerm ?? '',
+                  totalReturn:
+                      widget.property?.yearlyInvestmentReturn
+                          .toString() ??
+                      '0',
+                  netYield:
+                      widget.property?.netYield.toString() ?? '0',
+                  annualizedReturn:
+                      widget.property?.annualCapitalGrowth
+                          .toString() ??
+                      '0',
+                  investors: '',
+                  daysLeft: '',
+                  funded: '',
+                ),
+              ),
             ),
+
             22.verticalSpace,
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -170,11 +213,15 @@ class _PropertyCardState extends State<PropertyCard> {
                   children: [
                     TextSpan(
                       text: "EGP  ",
-                      style: font12w700.copyWith(color: Color(0xffFF7000)),
+                      style: font12w700.copyWith(
+                        color: Color(0xffFF7000),
+                      ),
                     ),
                     TextSpan(
-                      text: data.price,
-                      style: font18w700.copyWith(color: Color(0xffFF7000)),
+                      text: widget.property?.price.toString() ?? '0',
+                      style: font18w700.copyWith(
+                        color: Color(0xffFF7000),
+                      ),
                     ),
                   ],
                 ),
@@ -183,7 +230,11 @@ class _PropertyCardState extends State<PropertyCard> {
             8.verticalSpace,
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.w),
-              child: LinePricePropertyCard(funded: data.funded),
+              child: LinePricePropertyCard(
+                funded: widget.property?.isFunded == true
+                    ? 'Funded'
+                    : 'Not Funded',
+              ),
             ),
             12.verticalSpace,
             Padding(
@@ -194,19 +245,23 @@ class _PropertyCardState extends State<PropertyCard> {
                   TagIconPropertyCard(
                     text2: '',
                     assetName: Assets.investors,
-                    text: data.investors,
+                    text:
+                        widget.property?.investorCount.toString() ??
+                        '0',
                   ),
                   TagIconPropertyCard(
                     text2: '',
-                    text: data.daysLeft,
+                    text: widget.property?.daysLeft.toString() ?? '0',
                     assetName: Assets.clock,
                   ),
                   Row(
                     children: [
                       AppSVG(assetName: Assets.electric),
                       AppText(
-                        ' ${data.funded}',
-                        style: font14w400.copyWith(color: Color(0xffFF7000)),
+                        ' ${widget.property?.isFunded == true ? 'Funded' : 'Not Funded'}',
+                        style: font14w400.copyWith(
+                          color: Color(0xffFF7000),
+                        ),
                       ),
                     ],
                   ),

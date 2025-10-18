@@ -1,3 +1,5 @@
+import 'package:divido/core/cache/secure_storage.dart';
+import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/features/splash/presentation/screen/widgets/forbes_splash.dart';
 import 'package:divido/features/splash/presentation/screen/widgets/icon_splash.dart';
@@ -13,9 +15,16 @@ class SplashScreenBody extends StatefulWidget {
 }
 
 void excuteNaviagtion(BuildContext context) {
-  Future.delayed(const Duration(seconds: 3), () {
+  Future.delayed(const Duration(seconds: 3), () async {
+    final token = await sl<SecureStorage>().read(
+      SecureStorageKeys.userToken,
+    );
     // ignore: use_build_context_synchronously
-    GoRouter.of(context).pushReplacement(Routes.onboardingScreen);
+    if (token == null) {
+      GoRouter.of(context).pushReplacement(Routes.onboardingScreen);
+    } else {
+      GoRouter.of(context).go(Routes.mainNavigationScreen);
+    }
   });
 }
 
