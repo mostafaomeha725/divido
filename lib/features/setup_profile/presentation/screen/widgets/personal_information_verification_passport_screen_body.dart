@@ -1,14 +1,18 @@
+import 'dart:io';
+
+import 'package:camera/camera.dart';
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/app_asset.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/setup_profile/data/manager/profile_setup_data_manager.dart';
-import 'package:divido/features/setup_profile/data/service/image_picker_service.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/button_left_icon.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/main_steps_widget.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/tips_image_id.dart';
 import 'package:divido/generated/l10n.dart';
+import 'package:divido/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -31,15 +35,24 @@ class _PersonalInformationVerificationPassportScreenBodyState
   bool _hasCapturedImage = false;
 
   Future<void> _captureImage() async {
-    final image = await ImagePickerService.pickImageFromCamera();
-    if (image != null) {
-      _dataManager.updatePassport(image);
+    controller?.takePicture().then((value) {
+      _dataManager.updatePassport(File(value.path));
       setState(() {
         _hasCapturedImage = true;
       });
       // Navigate to agreement screen
       GoRouter.of(context).push(Routes.agreementScreen);
-    }
+    });
+
+    // final image = await ImagePickerService.pickImageFromCamera();
+    // if (image != null) {
+    //   _dataManager.updatePassport(image);
+    //   setState(() {
+    //     _hasCapturedImage = true;
+    //   });
+    //   // Navigate to agreement screen
+    //   GoRouter.of(context).push(Routes.agreementScreen);
+    // }
   }
 
   @override
@@ -64,8 +77,29 @@ class _PersonalInformationVerificationPassportScreenBodyState
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: AppSVG(assetName: Assets.girl),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      controller?.value.isInitialized ?? false
+                          ? Container(
+                              height: 330.h,
+                              width: 380.w,
+                              padding: EdgeInsets.all(10.h),
+                              child: CameraPreview(controller!),
+                            )
+                          : SizedBox.shrink(),
+                      AppAsset(
+                        assetName: 'gril',
+                        width: 380.w,
+                        height: 330.h,
+                      ),
+                    ],
+                  ),
                 ),
+                // Padding(
+                //   padding: EdgeInsets.symmetric(horizontal: 20.w),
+                //   child: AppSVG(assetName: Assets.girl),
+                // ),
                 Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: 20.w,
@@ -118,5 +152,43 @@ class _PersonalInformationVerificationPassportScreenBodyState
         ),
       ],
     );
+  }
+
+  CameraController? controller;
+
+  @override
+  void initState() {
+    super.initState();
+    initCamera();
+  }
+
+  @override
+  void dispose() {
+    controller?.dispose();
+    super.dispose();
+  }
+
+  Future<void> initCamera() async {
+    controller = CameraController(cameras[0], ResolutionPreset.max);
+    controller
+        ?.initialize()
+        .then((_) {
+          if (!mounted) {
+            return;
+          }
+          setState(() {});
+        })
+        .catchError((Object e) {
+          if (e is CameraException) {
+            switch (e.code) {
+              case 'CameraAccessDenied':
+                // Handle access errors here.
+                break;
+              default:
+                // Handle other errors here.
+                break;
+            }
+          }
+        });
   }
 }
