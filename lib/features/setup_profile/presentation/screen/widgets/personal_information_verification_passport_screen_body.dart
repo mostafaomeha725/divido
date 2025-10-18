@@ -1,18 +1,46 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/setup_profile/data/manager/profile_setup_data_manager.dart';
+import 'package:divido/features/setup_profile/data/service/image_picker_service.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/button_left_icon.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/main_steps_widget.dart';
-import 'package:divido/features/setup_profile/presentation/screen/widgets/show_id_card_sheet.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/tips_image_id.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class PersonalInformationVerificationPassportScreenBody
-    extends StatelessWidget {
-  const PersonalInformationVerificationPassportScreenBody({super.key});
+    extends StatefulWidget {
+  const PersonalInformationVerificationPassportScreenBody({
+    super.key,
+  });
+
+  @override
+  State<PersonalInformationVerificationPassportScreenBody>
+  createState() =>
+      _PersonalInformationVerificationPassportScreenBodyState();
+}
+
+class _PersonalInformationVerificationPassportScreenBodyState
+    extends State<PersonalInformationVerificationPassportScreenBody> {
+  final _dataManager = ProfileSetupDataManager();
+  bool _hasCapturedImage = false;
+
+  Future<void> _captureImage() async {
+    final image = await ImagePickerService.pickImageFromCamera();
+    if (image != null) {
+      _dataManager.updatePassport(image);
+      setState(() {
+        _hasCapturedImage = true;
+      });
+      // Navigate to agreement screen
+      GoRouter.of(context).push(Routes.agreementScreen);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +57,10 @@ class PersonalInformationVerificationPassportScreenBody
                 SizedBox(height: 16.h),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: AppText(S().uploadYourPassport, style: font18w500),
+                  child: AppText(
+                    S().uploadYourPassport,
+                    style: font18w500,
+                  ),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -68,10 +99,8 @@ class PersonalInformationVerificationPassportScreenBody
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: ButtonLeftIcon.icon(
                     width: double.infinity,
-                    onPressed: () {
-                      ShowIdCardSheet.showIdCardSheet(context: context);
-                    },
-                    text: S().capture,
+                    onPressed: _captureImage,
+                    text: _hasCapturedImage ? 'Retake' : S().capture,
                     textSize: 20.sp,
                     color: const Color(0xffFF7000),
                     height: 52.h,

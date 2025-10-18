@@ -1,6 +1,7 @@
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/setup_profile/data/manager/profile_setup_data_manager.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/main_steps_widget.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/personal_info_under.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/show_data_sheet.dart';
@@ -22,6 +23,7 @@ class _PersonalInformationBodyScreenState
     extends State<PersonalInformationBodyScreen> {
   DateTime? _selectedDate;
   final _dateFormat = DateFormat('yyyy-MM-dd');
+  final _dataManager = ProfileSetupDataManager();
 
   Future<void> _pickDate() async {
     await ShowDataSheet.showDatePickerSheet(
@@ -31,6 +33,10 @@ class _PersonalInformationBodyScreenState
         setState(() {
           _selectedDate = pickedDate;
         });
+        // Store the date in the data manager
+        _dataManager.updateDateOfBirth(
+          _dateFormat.format(pickedDate),
+        );
       },
     );
   }
@@ -75,7 +81,8 @@ class _PersonalInformationBodyScreenState
                     ),
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment:
+                          MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           _selectedDate != null
@@ -101,7 +108,9 @@ class _PersonalInformationBodyScreenState
         ),
         PersonalInfoUnder(
           onPressed: () {
-            GoRouter.of(context).push(Routes.personalInformationInfoScreen);
+            GoRouter.of(
+              context,
+            ).push(Routes.personalInformationInfoScreen);
           },
         ),
         SizedBox(height: 16.h),

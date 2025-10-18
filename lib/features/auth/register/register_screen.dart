@@ -1,3 +1,6 @@
+import 'package:divido/core/cache/secure_storage.dart';
+import 'package:divido/core/di/services_locator.dart';
+import 'package:divido/core/network/network_service.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/features/auth/otp/model/otp_args.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';
@@ -35,6 +38,13 @@ class RegisterScreen extends StatelessWidget {
                       )
                       as String? ??
                   '';
+
+              await sl<SecureStorage>().write(
+                SecureStorageKeys.userToken,
+                token,
+              );
+
+              sl<NetworkService>().addToken(token);
 
               if (context.mounted && token.isNotEmpty) {
                 context.go(Routes.personalInformationScreen);

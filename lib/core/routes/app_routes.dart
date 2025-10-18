@@ -197,50 +197,50 @@ final routes = GoRouter(
     //     return ChatWithSupportScreen();
     //   },
     // ),
-    GoRoute(
-      path: Routes.personalInformationScreen,
-      builder: (context, state) {
-        return PersonalInformationScreen();
-      },
-    ),
-    GoRoute(
-      path: Routes.personalInformationInfoScreen,
-      builder: (context, state) {
-        return PersonalInformationInfoScreen();
-      },
-    ),
-    GoRoute(
-      path: Routes.personalInformationVerificationMethod,
-      builder: (context, state) {
-        return PersonalInformationVerificationMethod();
-      },
-    ),
-    GoRoute(
-      path: Routes.personalInformationVerificationFace,
-      builder: (context, state) {
-        return PersonalInformationVerificationFaceScreen();
-      },
-    ),
-    GoRoute(
-      path: Routes.personalInformationVerificationFrontId,
-      builder: (context, state) {
-        return PersonalInformationVerificationFrontIdScreen();
-      },
-    ),
+    // GoRoute(
+    //   path: Routes.personalInformationScreen,
+    //   builder: (context, state) {
+    //     return PersonalInformationScreen();
+    //   },
+    // ),
+    // GoRoute(
+    //   path: Routes.personalInformationInfoScreen,
+    //   builder: (context, state) {
+    //     return PersonalInformationInfoScreen();
+    //   },
+    // ),
+    // GoRoute(
+    //   path: Routes.personalInformationVerificationMethod,
+    //   builder: (context, state) {
+    //     return PersonalInformationVerificationMethod();
+    //   },
+    // ),
+    // GoRoute(
+    //   path: Routes.personalInformationVerificationFace,
+    //   builder: (context, state) {
+    //     return PersonalInformationVerificationFaceScreen();
+    //   },
+    // ),
+    // GoRoute(
+    //   path: Routes.personalInformationVerificationFrontId,
+    //   builder: (context, state) {
+    //     return PersonalInformationVerificationFrontIdScreen();
+    //   },
+    // ),
 
-    GoRoute(
-      path: Routes.personalInformationVerificationBackId,
-      builder: (context, state) {
-        return PersonalInformationVerificationBackIdScreen();
-      },
-    ),
+    // GoRoute(
+    //   path: Routes.personalInformationVerificationBackId,
+    //   builder: (context, state) {
+    //     return PersonalInformationVerificationBackIdScreen();
+    //   },
+    // ),
 
-    GoRoute(
-      path: Routes.agreementScreen,
-      builder: (context, state) {
-        return AgreementScreen();
-      },
-    ),
+    // GoRoute(
+    //   path: Routes.agreementScreen,
+    //   builder: (context, state) {
+    //     return AgreementScreen();
+    //   },
+    // ),
     GoRoute(
       path: Routes.personalInformationVerificationPasspordScreen,
       builder: (context, state) {

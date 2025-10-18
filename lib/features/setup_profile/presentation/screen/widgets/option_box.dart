@@ -1,5 +1,6 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/setup_profile/data/manager/profile_setup_data_manager.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,6 +14,7 @@ class OptionBox extends StatefulWidget {
 
 class _OptionBoxState extends State<OptionBox> {
   String selectedStatus = S().employed;
+  final _dataManager = ProfileSetupDataManager();
 
   final List<String> statuses = [
     S().employed,
@@ -20,6 +22,12 @@ class _OptionBoxState extends State<OptionBox> {
     S().student,
     S().selfEmployed,
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _dataManager.updateJobStatus('employed');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,10 +61,15 @@ class _OptionBoxState extends State<OptionBox> {
               setState(() {
                 selectedStatus = status;
               });
+              // Store the job status in the data manager
+              _dataManager.updateJobStatus(status);
             },
             child: Container(
               margin: EdgeInsets.symmetric(vertical: 8.h),
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: 16.w,
+                vertical: 20.h,
+              ),
               decoration: BoxDecoration(
                 color: backgroundColor,
                 border: Border.all(color: borderColor, width: 1.5.w),
@@ -77,7 +90,10 @@ class _OptionBoxState extends State<OptionBox> {
                     height: 22.h,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: borderColor, width: 2.w),
+                      border: Border.all(
+                        color: borderColor,
+                        width: 2.w,
+                      ),
                     ),
                     child: innerCircle,
                   ),

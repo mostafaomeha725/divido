@@ -55,6 +55,10 @@ class NetworkService {
     };
   }
 
+  void addToken(String token) {
+    dio.options.headers['Authorization'] = "Bearer $token";
+  }
+
   Future<Either<Failure, dynamic>> postData({
     required String endPoint,
     Map<String, dynamic>? data,
