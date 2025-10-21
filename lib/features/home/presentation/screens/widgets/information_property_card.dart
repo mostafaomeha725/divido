@@ -24,7 +24,7 @@ class InformationPropertyCard extends StatelessWidget {
               SizedBox(height: 16.h),
               InfoItemPropertyCard(
                 title: S().netYield,
-                value: data.netYield,
+                value: '${data.netYield}%',
                 assetName: Assets.clock,
               ),
             ],
@@ -35,14 +35,14 @@ class InformationPropertyCard extends StatelessWidget {
             children: [
               InfoItemPropertyCard(
                 title: S().totalReturn,
-                value: data.totalReturn,
+                value: '${data.totalReturn}%',
                 assetName: Assets.totalReturn,
               ),
               SizedBox(height: 16.h),
               InfoItemPropertyCard(
                 assetName: Assets.annualizedReturn,
                 title: S().annualizedReturn,
-                value: data.annualizedReturn,
+                value: '${data.annualizedReturn}%',
               ),
             ],
           ),

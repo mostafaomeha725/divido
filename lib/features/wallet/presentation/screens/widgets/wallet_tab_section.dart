@@ -1,3 +1,4 @@
+import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_button.dart';
@@ -9,7 +10,6 @@ import 'package:divido/features/wallet/presentation/screens/widgets/protecting_f
 import 'package:divido/features/wallet/presentation/screens/widgets/title_activity.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:divido/core/constants/app_assets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -30,7 +30,15 @@ class WalletTabSection extends StatelessWidget {
           const TitleActivity(),
           SizedBox(height: 22.h),
 
-          const LatestActivityCard(amount: '1.00', date: '1 Jun 2023'),
+          const LatestActivityCard(
+            amount: '1.00',
+            date: '1 Jun 2023',
+          ),
+          const LatestActivityCard(
+            amount: '1.00',
+            date: '1 Jun 2023',
+            isDeposit: false,
+          ),
           const LatestActivityCard(
             amount: '1.00',
             date: '1 Jun 2023',
@@ -39,13 +47,17 @@ class WalletTabSection extends StatelessWidget {
           const LatestActivityCard(
             amount: '1.00',
             date: '1 Jun 2023',
-            isDeposit: false,
           ),
-          const LatestActivityCard(amount: '1.00', date: '1 Jun 2023'),
-          const LatestActivityCard(amount: '1.00', date: '1 Jun 2023'),
+          const LatestActivityCard(
+            amount: '1.00',
+            date: '1 Jun 2023',
+          ),
 
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: 12.h,
+            ),
             child: AppButton(
               text: S().viewAllTransactions,
               onPressed: () {
@@ -60,7 +72,10 @@ class WalletTabSection extends StatelessWidget {
           ),
 
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: 16.h,
+            ),
             child: AppText(S().myCards, style: font18w700),
           ),
 
@@ -74,7 +89,10 @@ class WalletTabSection extends StatelessWidget {
           ),
 
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: 16.h,
+            ),
             child: AppText(S().myBankAccounts, style: font18w700),
           ),
 

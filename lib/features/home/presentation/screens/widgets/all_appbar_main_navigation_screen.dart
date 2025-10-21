@@ -5,11 +5,16 @@ import 'package:flutter/material.dart';
 PreferredSizeWidget? buildMainAppBar(int currentIndex) {
   switch (currentIndex) {
     case 0:
-      return AppBar(automaticallyImplyLeading: false, title: HomeAppbar());
+      return AppBar(
+        automaticallyImplyLeading: false,
+        scrolledUnderElevation: 0,
+        title: HomeAppbar(),
+      );
     case 1:
       return AppBar(
         backgroundColor: Color(0XFFEBEBEB),
         elevation: 0,
+        scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
         title: WalletAppbar(),
       );

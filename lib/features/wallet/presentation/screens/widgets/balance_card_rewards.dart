@@ -20,7 +20,7 @@ class BalanceCardRewards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 180,
+      width: 180.w,
       margin: EdgeInsets.symmetric(vertical: 4.h),
       decoration: BoxDecoration(
         color: const Color(0XFFEBEBEB),
@@ -28,7 +28,10 @@ class BalanceCardRewards extends StatelessWidget {
         border: Border.all(color: Colors.white),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: 16.w,
+          vertical: 4.h,
+        ),
         child: Row(
           children: [
             Row(

@@ -37,7 +37,7 @@ class InfoItemPropertyCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AppText(title, style: font10w400),
-            SizedBox(height: 6.h),
+            // SizedBox(height: 6.h),
             AppText(value, style: font12w700),
           ],
         ),

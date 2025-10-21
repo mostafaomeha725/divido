@@ -3,6 +3,7 @@ import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/app_svg.dart';
+import 'package:divido/core/widgets/bouncing_widgets.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/home/presentation/data/model/property_data_model.dart';
@@ -129,17 +130,20 @@ class _PropertyCardState extends State<PropertyCard> {
                 Positioned(
                   top: 16.h,
                   right: 18.w,
-                  child: CircleAvatar(
-                    backgroundColor: Colors.white,
-                    radius: 16.r,
-                    child: Icon(
-                      widget.issaved
-                          ? Icons.bookmark
-                          : Icons.bookmark_outline,
-                      color: widget.issaved
-                          ? Color(0xffFF7000)
-                          : Colors.black,
-                      size: 18.sp,
+                  child: BounceIt(
+                    onPressed: () {},
+                    child: CircleAvatar(
+                      backgroundColor: Colors.white,
+                      radius: 16.r,
+                      child: Icon(
+                        widget.issaved
+                            ? Icons.bookmark
+                            : Icons.bookmark_outline,
+                        color: widget.issaved
+                            ? Color(0xffFF7000)
+                            : Colors.black,
+                        size: 18.sp,
+                      ),
                     ),
                   ),
                 ),
@@ -218,7 +222,9 @@ class _PropertyCardState extends State<PropertyCard> {
                       ),
                     ),
                     TextSpan(
-                      text: widget.property?.price.toString() ?? '0',
+                      text:
+                          widget.property?.price.toStringAsFixed(0) ??
+                          '0',
                       style: font18w700.copyWith(
                         color: Color(0xffFF7000),
                       ),
@@ -243,22 +249,26 @@ class _PropertyCardState extends State<PropertyCard> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TagIconPropertyCard(
-                    text2: '',
+                    text2: ' ${S().investor}',
                     assetName: Assets.investors,
                     text:
                         widget.property?.investorCount.toString() ??
                         '0',
                   ),
                   TagIconPropertyCard(
-                    text2: '',
-                    text: widget.property?.daysLeft.toString() ?? '0',
+                    text2: ' ${S().daysLeft}',
+                    text:
+                        widget.property?.daysLeft?.toStringAsFixed(
+                          0,
+                        ) ??
+                        '0',
                     assetName: Assets.clock,
                   ),
                   Row(
                     children: [
                       AppSVG(assetName: Assets.electric),
                       AppText(
-                        ' ${widget.property?.isFunded == true ? 'Funded' : 'Not Funded'}',
+                        '${widget.property?.yearlyInvestmentReturn}% ${S().funded}',
                         style: font14w400.copyWith(
                           color: Color(0xffFF7000),
                         ),

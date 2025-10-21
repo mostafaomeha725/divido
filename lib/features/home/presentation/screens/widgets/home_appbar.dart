@@ -18,11 +18,18 @@ class HomeAppbar extends StatelessWidget {
           AppSVG(assetName: Assets.logo),
           Row(
             children: [
-              Icon(Icons.bookmark),
+              GestureDetector(
+                onTap: () {
+                  GoRouter.of(context).push(Routes.bookMarksScreen);
+                },
+                child: Icon(Icons.bookmark),
+              ),
               SizedBox(width: 12.w),
               GestureDetector(
                 onTap: () {
-                  GoRouter.of(context).push(Routes.notificationsScreen);
+                  GoRouter.of(
+                    context,
+                  ).push(Routes.notificationsScreen);
                 },
                 child: Icon(Icons.notifications),
               ),
