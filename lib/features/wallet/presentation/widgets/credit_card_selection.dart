@@ -1,8 +1,8 @@
 import 'package:divido/core/constants/app_assets.dart';
-import 'package:divido/features/wallet/presentation/screens/widgets/apple_pay_view_widget.dart';
-import 'package:divido/features/wallet/presentation/screens/widgets/bank_view_widget.dart';
-import 'package:divido/features/wallet/presentation/screens/widgets/card_tab_bar.dart';
-import 'package:divido/features/wallet/presentation/screens/widgets/card_view_widget.dart';
+import 'package:divido/features/wallet/presentation/widgets/apple_pay_view_widget.dart';
+import 'package:divido/features/wallet/presentation/widgets/bank_view_widget.dart';
+import 'package:divido/features/wallet/presentation/widgets/card_tab_bar.dart';
+import 'package:divido/features/wallet/presentation/widgets/card_view_widget.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

@@ -4,7 +4,7 @@ import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/button_left_icon.dart';
-import 'package:divido/features/wallet/presentation/screens/widgets/deposit_successful_sheet.dart';
+import 'package:divido/features/wallet/presentation/widgets/deposit_successful_sheet.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

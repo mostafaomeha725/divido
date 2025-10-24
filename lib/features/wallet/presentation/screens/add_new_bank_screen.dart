@@ -1,5 +1,5 @@
 import 'package:divido/features/setup_profile/presentation/screen/widgets/appbar_profile.dart';
-import 'package:divido/features/wallet/presentation/screens/widgets/add_new_bank_screen_body.dart';
+import 'package:divido/features/wallet/presentation/widgets/add_new_bank_screen_body.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 

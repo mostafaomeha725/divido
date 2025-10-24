@@ -1,5 +1,5 @@
 import 'package:divido/features/home/presentation/screens/widgets/home_appbar.dart';
-import 'package:divido/features/wallet/presentation/screens/widgets/wallet_appbar.dart';
+import 'package:divido/features/wallet/presentation/widgets/wallet_appbar.dart';
 import 'package:flutter/material.dart';
 
 PreferredSizeWidget? buildMainAppBar(int currentIndex) {

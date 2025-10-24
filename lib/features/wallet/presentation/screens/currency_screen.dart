@@ -1,6 +1,6 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/widgets/app_svg.dart';
-import 'package:divido/features/wallet/presentation/screens/widgets/currency_screen_body.dart';
+import 'package:divido/features/wallet/presentation/widgets/currency_screen_body.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
