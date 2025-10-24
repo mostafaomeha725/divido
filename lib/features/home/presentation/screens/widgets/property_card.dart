@@ -1,4 +1,5 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/extensions/ext.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_image.dart';
@@ -122,8 +123,13 @@ class _PropertyCardState extends State<PropertyCard> {
                   top: 16.h,
                   left: 18.w,
                   child: CustomHomeIcon(
-                    assetName: Assets.coines,
-                    text: 'High Yield',
+                    assetName: widget.property?.strategy.icon ?? '',
+                    backgroundColor: widget.property?.strategy.color
+                        .toColor(),
+                    // .withValues(alpha: 0.9),
+                    borderColor: widget.property?.strategy.color
+                        .toColor(),
+                    text: widget.property?.strategy.title ?? '',
                     text2: '',
                   ),
                 ),
