@@ -11,11 +11,13 @@ class BalanceCardRewards extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.time,
+    this.currencyCode = 'SAR',
   });
 
   final String title;
   final String subtitle;
   final String? time;
+  final String currencyCode;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +50,7 @@ class BalanceCardRewards extends StatelessWidget {
                     Row(
                       children: [
                         AppText(title, style: font16w400),
-                        AppText(' EGP', style: font12w400),
+                        AppText(' $currencyCode', style: font12w400),
                       ],
                     ),
                     AppText(subtitle, style: font10w400),

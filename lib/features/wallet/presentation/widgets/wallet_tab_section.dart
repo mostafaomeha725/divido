@@ -3,6 +3,7 @@ import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/wallet/data/model/wallet_response.dart';
 import 'package:divido/features/wallet/presentation/widgets/added_new_card.dart';
 import 'package:divido/features/wallet/presentation/widgets/deposit_withdrawl_card.dart';
 import 'package:divido/features/wallet/presentation/widgets/latest_activity_card.dart';
@@ -14,14 +15,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class WalletTabSection extends StatelessWidget {
-  const WalletTabSection({super.key});
+  const WalletTabSection({super.key, this.walletData});
+
+  final WalletData? walletData;
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: [
-          const DepositWithdrawlCard(),
+          DepositWithdrawlCard(walletData: walletData),
           SizedBox(height: 26.h),
 
           const ProtectingFinancialCard(),
@@ -30,46 +33,40 @@ class WalletTabSection extends StatelessWidget {
           const TitleActivity(),
           SizedBox(height: 22.h),
 
-          const LatestActivityCard(
-            amount: '1.00',
-            date: '1 Jun 2023',
-          ),
-          const LatestActivityCard(
-            amount: '1.00',
-            date: '1 Jun 2023',
-            isDeposit: false,
-          ),
-          const LatestActivityCard(
-            amount: '1.00',
-            date: '1 Jun 2023',
-            isDeposit: false,
-          ),
-          const LatestActivityCard(
-            amount: '1.00',
-            date: '1 Jun 2023',
-          ),
-          const LatestActivityCard(
-            amount: '1.00',
-            date: '1 Jun 2023',
-          ),
+          // Display recent transactions from API
+          if (walletData?.recentTransactions.isNotEmpty == true)
+            ...walletData!.recentTransactions
+                .take(5)
+                .map(
+                  (transaction) => LatestActivityCard(
+                    amount: transaction.amount.toString(),
+                    date: transaction.date,
+                    isDeposit:
+                        transaction.type.toLowerCase() == 'deposit',
+                  ),
+                )
+          else
+            // Show placeholder when no transactions
+            const Text('No transactions yet'),
 
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 12.h,
+          if (walletData?.recentTransactions.isNotEmpty == true)
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 16.w,
+                vertical: 12.h,
+              ),
+              child: AppButton(
+                text: S().viewAllTransactions,
+                onPressed: () {
+                  // GoRouter.of(context).push(Routes.emptyNotificationsScreen);
+                },
+                color: const Color(0xfffff1e5),
+                borderColor: const Color(0xffFF7000),
+                textColor: const Color(0xffFF7000),
+                textWeight: FontWeight.w500,
+                textSize: 18.sp,
+              ),
             ),
-            child: AppButton(
-              text: S().viewAllTransactions,
-              onPressed: () {
-                // GoRouter.of(context).push(Routes.emptyNotificationsScreen);
-              },
-              color: const Color(0xfffff1e5),
-              borderColor: const Color(0xffFF7000),
-              textColor: const Color(0xffFF7000),
-              textWeight: FontWeight.w500,
-              textSize: 18.sp,
-            ),
-          ),
 
           Padding(
             padding: EdgeInsets.symmetric(

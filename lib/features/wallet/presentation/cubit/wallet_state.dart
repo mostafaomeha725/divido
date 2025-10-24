@@ -1,10 +1,30 @@
 part of 'wallet_cubit.dart';
 
-sealed class WalletState extends Equatable {
+abstract class WalletState extends Equatable {
   const WalletState();
 
   @override
   List<Object> get props => [];
 }
 
-final class WalletInitial extends WalletState {}
+class WalletInitial extends WalletState {}
+
+class WalletLoading extends WalletState {}
+
+class WalletSuccess extends WalletState {
+  final WalletData walletData;
+
+  const WalletSuccess({required this.walletData});
+
+  @override
+  List<Object> get props => [walletData];
+}
+
+class WalletFailure extends WalletState {
+  final String message;
+
+  const WalletFailure({required this.message});
+
+  @override
+  List<Object> get props => [message];
+}

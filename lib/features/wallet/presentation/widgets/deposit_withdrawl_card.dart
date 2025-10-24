@@ -1,5 +1,6 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/wallet/data/model/wallet_response.dart';
 import 'package:divido/features/wallet/presentation/widgets/balance_card_button.dart';
 import 'package:divido/features/wallet/presentation/widgets/balance_card_rewards.dart';
 import 'package:divido/generated/l10n.dart';
@@ -7,10 +8,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DepositWithdrawlCard extends StatelessWidget {
-  const DepositWithdrawlCard({super.key});
+  const DepositWithdrawlCard({super.key, this.walletData});
+
+  final WalletData? walletData;
 
   @override
   Widget build(BuildContext context) {
+    final totalBalance = walletData?.totalBalance ?? 0.0;
+    final rewardsBalance = walletData?.rewardsBalance ?? 0.0;
+    final currencyCode = walletData?.currency.currencyCode ?? 'SAR';
+
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xffEBEBEB),
@@ -28,13 +35,19 @@ class DepositWithdrawlCard extends StatelessWidget {
             alignment: AlignmentDirectional.center,
           ),
           AppText(
-            '50,000 EGP',
+            '${totalBalance.toStringAsFixed(2)} $currencyCode',
             style: font32w700,
             alignment: AlignmentDirectional.center,
           ),
-          BalanceCardRewards(title: '+3,000', subtitle: S().rewardsBalance),
+          BalanceCardRewards(
+            title: '+${rewardsBalance.toStringAsFixed(2)}',
+            subtitle: S().rewardsBalance,
+            currencyCode: currencyCode,
+          ),
           SizedBox(height: 24.h),
-          const BalanceCardButton(price: '50,000 EGP'),
+          BalanceCardButton(
+            price: '${totalBalance.toStringAsFixed(2)} $currencyCode',
+          ),
           SizedBox(height: 28.h),
           Center(
             child: Container(

@@ -20,4 +20,7 @@ class EndPoints {
   static const String profileSetup = 'profile/setup';
 
   static const String homeProperties = 'properties';
+
+  /// Wallet endpoints
+  static const String wallet = 'wallet';
 }
