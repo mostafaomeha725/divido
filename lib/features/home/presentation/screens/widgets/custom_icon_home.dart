@@ -16,6 +16,7 @@ class CustomHomeIcon extends StatelessWidget {
     this.isIcon = true,
     required this.text2,
   });
+
   final String assetName;
   final String text;
   final String text2;
