@@ -1,5 +1,5 @@
 import 'package:divido/core/constants/app_assets.dart';
-import 'package:divido/features/profile/presentation/screen/widgets/feature_preferences.dart';
+import 'package:divido/features/profile/presentation/widgets/feature_preferences.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

@@ -1,4 +1,4 @@
-import 'package:divido/features/profile/presentation/screen/widgets/choose_language_sheet_screen_body.dart';
+import 'package:divido/features/profile/presentation/widgets/choose_language_sheet_screen_body.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/show_custom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';

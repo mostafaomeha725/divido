@@ -1,6 +1,6 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/profile/presentation/screen/widgets/profile_details_card.dart';
+import 'package:divido/features/profile/presentation/widgets/profile_details_card.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/button_left_icon.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';

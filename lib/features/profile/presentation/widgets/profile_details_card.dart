@@ -1,6 +1,6 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/features/profile/presentation/screen/update_info_request_sheet_screen.dart';
-import 'package:divido/features/profile/presentation/screen/widgets/profile_row_details.dart';
+import 'package:divido/features/profile/presentation/widgets/profile_row_details.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

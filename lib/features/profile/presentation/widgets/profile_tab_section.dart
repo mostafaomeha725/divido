@@ -4,11 +4,11 @@ import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/home/presentation/screens/widgets/profile_completed_card.dart';
 import 'package:divido/features/profile/presentation/screen/remove_account_request_sheet_screen.dart';
-import 'package:divido/features/profile/presentation/screen/widgets/all_feature_profile.dart';
-import 'package:divido/features/profile/presentation/screen/widgets/divido_voice_card.dart';
-import 'package:divido/features/profile/presentation/screen/widgets/profile_change_image.dart';
-import 'package:divido/features/profile/presentation/screen/widgets/profile_learn_card.dart';
-import 'package:divido/features/profile/presentation/screen/widgets/social_border.dart';
+import 'package:divido/features/profile/presentation/widgets/all_feature_profile.dart';
+import 'package:divido/features/profile/presentation/widgets/divido_voice_card.dart';
+import 'package:divido/features/profile/presentation/widgets/profile_change_image.dart';
+import 'package:divido/features/profile/presentation/widgets/profile_learn_card.dart';
+import 'package:divido/features/profile/presentation/widgets/social_border.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/button_left_icon.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +23,7 @@ class ProfileTabSection extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 46.h),
       child: Column(
         children: [
+          20.verticalSpace,
           ProfileChangeImage(),
           SizedBox(height: 24.h),
           ProfileCompletionCard(currentStep: 2, totalSteps: 4),

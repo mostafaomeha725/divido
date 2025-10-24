@@ -1,6 +1,6 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/profile/presentation/screen/widgets/option_box_currency.dart';
+import 'package:divido/features/profile/presentation/widgets/option_box_currency.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

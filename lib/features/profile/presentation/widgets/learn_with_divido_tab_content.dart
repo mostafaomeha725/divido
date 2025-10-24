@@ -1,4 +1,4 @@
-import 'package:divido/features/profile/presentation/screen/widgets/learn_section_content.dart';
+import 'package:divido/features/profile/presentation/widgets/learn_section_content.dart';
 import 'package:flutter/material.dart';
 
 class LearnWithDividoTabContent extends StatelessWidget {
