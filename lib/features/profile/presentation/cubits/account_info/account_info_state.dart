@@ -1,10 +1,30 @@
 part of 'account_info_cubit.dart';
 
-sealed class AccountInfoState extends Equatable {
+abstract class AccountInfoState extends Equatable {
   const AccountInfoState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
-final class AccountInfoInitial extends AccountInfoState {}
+class AccountInfoInitial extends AccountInfoState {}
+
+class AccountInfoLoading extends AccountInfoState {}
+
+class AccountInfoSuccess extends AccountInfoState {
+  final AccountInfoData accountInfo;
+
+  const AccountInfoSuccess(this.accountInfo);
+
+  @override
+  List<Object?> get props => [accountInfo];
+}
+
+class AccountInfoFailure extends AccountInfoState {
+  final String message;
+
+  const AccountInfoFailure(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}
