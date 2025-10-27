@@ -26,5 +26,7 @@ class EndPoints {
   static const String wallet = 'wallet';
 
   static const String allTransactions = 'transactions';
-  
+
+  /// Notification endpoints
+  static const String notifications = 'notifications';
 }

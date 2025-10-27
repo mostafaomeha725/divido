@@ -21,6 +21,7 @@ import 'package:divido/features/investment/presentation/screen/investment_screen
 import 'package:divido/features/investment/presentation/screen/portfolio_details_screen.dart';
 import 'package:divido/features/investment/presentation/screen/view_investment_amount_screen.dart';
 import 'package:divido/features/investment/presentation/screen/view_portfolio_amount_details_screen.dart';
+import 'package:divido/features/notification/presentation/cubit/notification_cubit.dart';
 import 'package:divido/features/notification/presentation/screens/complete_account_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/notification_screen.dart';
@@ -269,7 +270,10 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.notificationsScreen,
       builder: (context, state) {
-        return NotificationScreen();
+        return BlocProvider(
+          create: (context) => sl<NotificationCubit>(),
+          child: NotificationScreen(),
+        );
       },
     ),
     GoRoute(

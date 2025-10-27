@@ -62,7 +62,7 @@ dependencies:
   flutter_svg: ^2.1.0
   cached_network_image: ^3.4.1
   flutter_easyloading: ^3.0.5
-  infinite_scroll_pagination: ^5.0.0
+  infinite_scroll_pagination: ^5.1.1
   shimmer: ^3.0.0
   flutter_offline: ^5.0.0
 

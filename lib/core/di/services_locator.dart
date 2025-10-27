@@ -7,6 +7,7 @@ import 'package:divido/features/auth/otp/cubit/verify_otp_cubit.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';
 import 'package:divido/features/auth/reset_password/cubit/reset_password_cubit.dart';
 import 'package:divido/features/home/presentation/cubit/property_cubit.dart';
+import 'package:divido/features/notification/presentation/cubit/notification_cubit.dart';
 import 'package:divido/features/profile/presentation/cubits/account_info/account_info_cubit.dart';
 import 'package:divido/features/setup_profile/presentation/screen/cubit/setup_profile_cubit.dart';
 import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
@@ -43,6 +44,7 @@ class ServicesLocator {
     _initProperty();
     _initWallet();
     _initAccountInfo();
+    _initNotifications();
   }
 
   Future<void> _initLogin() async {
@@ -79,6 +81,10 @@ class ServicesLocator {
 
   Future<void> _initAccountInfo() async {
     sl.registerFactory(() => AccountInfoCubit());
+  }
+
+  Future<void> _initNotifications() async {
+    sl.registerFactory(() => NotificationCubit(sl()));
   }
 
   Future<void> _initSharedPreferencesStorage() async {

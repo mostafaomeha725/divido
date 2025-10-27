@@ -1,14 +1,20 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/utils/app_date_time.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/generated/l10n.dart';
+import 'package:divido/features/notification/data/model/notification_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NotificationCard extends StatelessWidget {
-  const NotificationCard({super.key, this.isActive = false});
-  final bool isActive;
+  const NotificationCard({
+    super.key,
+    required this.isRead,
+    required this.notificationData,
+  });
+  final bool isRead;
+  final NotificationData notificationData;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +22,9 @@ class NotificationCard extends StatelessWidget {
       margin: EdgeInsets.symmetric(vertical: 8.h),
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
-        color: isActive ? const Color(0xFFfff1e5) : const Color(0xfff6f6fe),
+        color: isRead
+            ? const Color(0xfff6f6fe)
+            : const Color(0xFFfff1e5),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Row(
@@ -28,7 +36,10 @@ class NotificationCard extends StatelessWidget {
             height: 55.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xFFFF7A00), width: 1.5.w),
+              border: Border.all(
+                color: const Color(0xFFFF7A00),
+                width: 1.5.w,
+              ),
             ),
             child: Padding(
               padding: EdgeInsets.all(10.w),
@@ -45,18 +56,25 @@ class NotificationCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: AppText(
-                        "This Example Of Title",
+                        notificationData.title,
                         style: font16w500,
                       ),
                     ),
-                    AppText(S().today, style: font16w500),
+                    AppText(
+                      AppDateTime.utcToLocalDateOnly(
+                        notificationData.notificationDate,
+                      ),
+                      style: font16w500,
+                    ),
                   ],
                 ),
                 SizedBox(height: 4.h),
                 AppText(
-                  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+                  notificationData.description,
                   maxLines: 2,
-                  style: font16w400.copyWith(color: const Color(0xff8A8A8A)),
+                  style: font16w400.copyWith(
+                    color: const Color(0xff8A8A8A),
+                  ),
                 ),
               ],
             ),

@@ -2,7 +2,6 @@ import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/notification/presentation/screens/widgets/notification_card.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,22 +20,24 @@ class NotificationScreenBody extends StatelessWidget {
             SizedBox(height: 48.h),
             AppText(S().today, style: font18w700),
             SizedBox(height: 8.h),
-            NotificationCard(isActive: true),
-            NotificationCard(isActive: true),
+            // NotificationCard(isActive: true),
+            // NotificationCard(isActive: true),
             SizedBox(height: 24.h),
             AppText(S().yesterday, style: font18w700),
             SizedBox(height: 8.h),
-            NotificationCard(),
-            NotificationCard(),
+            // NotificationCard(),
+            // NotificationCard(),
             SizedBox(height: 24.h),
             AppText(S().earliest, style: font18w700),
             SizedBox(height: 8.h),
-            NotificationCard(),
+            // NotificationCard(),
             SizedBox(height: 24.h),
             AppButton(
               text: S().seePreviousNotifications,
               onPressed: () {
-                GoRouter.of(context).push(Routes.emptyNotificationsScreen);
+                GoRouter.of(
+                  context,
+                ).push(Routes.emptyNotificationsScreen);
               },
               color: Colors.white,
               borderColor: const Color(0xffFF7000),
