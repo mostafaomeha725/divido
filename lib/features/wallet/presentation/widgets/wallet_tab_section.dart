@@ -40,9 +40,10 @@ class WalletTabSection extends StatelessWidget {
                 .map(
                   (transaction) => LatestActivityCard(
                     amount: transaction.amount.toString(),
-                    date: transaction.date,
+                    date: transaction.transactionDate,
+                    type: transaction.type,
                     isDeposit:
-                        transaction.type.toLowerCase() == 'deposit',
+                        transaction.type.toLowerCase() != 'withdraw',
                   ),
                 )
           else

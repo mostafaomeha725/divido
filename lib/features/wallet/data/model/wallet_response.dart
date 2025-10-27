@@ -103,26 +103,29 @@ class Transaction {
   final double amount;
   final String type;
   final String description;
-  final String date;
+  final String transactionDate;
   final String status;
+  final String reference;
 
   Transaction({
     required this.id,
     required this.amount,
     required this.type,
     required this.description,
-    required this.date,
+    required this.transactionDate,
     required this.status,
+    required this.reference,
   });
 
   factory Transaction.fromJson(Map<String, dynamic> json) {
     return Transaction(
-      id: json['id'] ?? '',
+      id: json['id']?.toString() ?? '',
       amount: (json['amount'] ?? 0).toDouble(),
       type: json['type'] ?? '',
       description: json['description'] ?? '',
-      date: json['date'] ?? '',
+      transactionDate: json['transaction_date'] ?? '',
       status: json['status'] ?? '',
+      reference: json['reference'] ?? '',
     );
   }
 
@@ -132,8 +135,9 @@ class Transaction {
       'amount': amount,
       'type': type,
       'description': description,
-      'date': date,
+      'transaction_date': transactionDate,
       'status': status,
+      'reference': reference,
     };
   }
 }
