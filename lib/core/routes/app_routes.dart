@@ -47,6 +47,7 @@ import 'package:divido/features/splash/presentation/screen/on_boarding_screen.da
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/add_new_bank_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/add_new_card_screen.dart';
+import 'package:divido/features/wallet/presentation/screens/all_transactions_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/currency_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/deposit_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/withdraw_screen.dart';
@@ -275,6 +276,12 @@ final routes = GoRouter(
       path: Routes.completeaccountnotificationsScreen,
       builder: (context, state) {
         return CompleteAccountNotificationScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.allTransactionsScreen,
+      builder: (context, state) {
+        return AllTransactionsScreen();
       },
     ),
     GoRoute(

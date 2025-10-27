@@ -31,21 +31,19 @@ class WalletTabSection extends StatelessWidget {
           SizedBox(height: 32.h),
 
           const TitleActivity(),
-          SizedBox(height: 22.h),
+          SizedBox(height: 10.h),
 
           // Display recent transactions from API
           if (walletData?.recentTransactions.isNotEmpty == true)
-            ...walletData!.recentTransactions
-                .take(5)
-                .map(
-                  (transaction) => LatestActivityCard(
-                    amount: transaction.amount.toString(),
-                    date: transaction.transactionDate,
-                    type: transaction.type,
-                    isDeposit:
-                        transaction.type.toLowerCase() != 'withdraw',
-                  ),
-                )
+            ...walletData!.recentTransactions.map(
+              (transaction) => LatestActivityCard(
+                amount: transaction.amount.toStringAsFixed(2),
+                date: transaction.transactionDate,
+                type: transaction.type,
+                isDeposit:
+                    transaction.type.toLowerCase() != 'withdraw',
+              ),
+            )
           else
             // Show placeholder when no transactions
             const Text('No transactions yet'),
@@ -59,7 +57,9 @@ class WalletTabSection extends StatelessWidget {
               child: AppButton(
                 text: S().viewAllTransactions,
                 onPressed: () {
-                  // GoRouter.of(context).push(Routes.emptyNotificationsScreen);
+                  GoRouter.of(
+                    context,
+                  ).push(Routes.allTransactionsScreen);
                 },
                 color: const Color(0xfffff1e5),
                 borderColor: const Color(0xffFF7000),

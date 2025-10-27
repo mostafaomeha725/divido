@@ -28,3 +28,21 @@ class WalletFailure extends WalletState {
   @override
   List<Object> get props => [message];
 }
+
+class AllTransactionsSuccess extends WalletState {
+  final AllTransactionsData allTransactionsData;
+
+  const AllTransactionsSuccess({required this.allTransactionsData});
+
+  @override
+  List<Object> get props => [allTransactionsData];
+}
+
+class AllTransactionsFailure extends WalletState {
+  final String message; 
+
+  const AllTransactionsFailure({required this.message});
+
+  @override
+  List<Object> get props => [message];
+}

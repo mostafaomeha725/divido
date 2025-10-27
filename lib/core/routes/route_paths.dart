@@ -83,4 +83,5 @@ class Routes {
   static const String addAdSelectDepartment = '/addAdSelectDepartment';
   static const String addAdSelectSubDepartments = '/addAdSelectSubDepartments';
   static const String addAdDetails = '/addAdDetails';
+  static const String allTransactionsScreen = '/all-transactions-screen';
 }

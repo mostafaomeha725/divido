@@ -1,5 +1,6 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/utils/app_date_time.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/generated/l10n.dart';
@@ -74,7 +75,7 @@ class LatestActivityCard extends StatelessWidget {
             ),
             SizedBox(width: 14.w),
             Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 AppText(
                   '${amount}EGP',
@@ -85,7 +86,7 @@ class LatestActivityCard extends StatelessWidget {
                   ),
                 ),
                 AppText(
-                  date,
+                  AppDateTime.utcToLocalDateOnly(date),
                   style: font12w400.copyWith(
                     color: Color(0xff8A8A8A),
                   ),

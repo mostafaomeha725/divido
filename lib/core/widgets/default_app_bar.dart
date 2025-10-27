@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '/core/cache/preferences_storage.dart';
 import '/core/di/services_locator.dart';
 import '/core/theme/styles.dart';
-
 import 'app_svg.dart';
 
-class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
+class DefaultAppBar extends StatelessWidget
+    implements PreferredSizeWidget {
   const DefaultAppBar({
     super.key,
     required this.title,
