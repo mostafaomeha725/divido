@@ -1,8 +1,10 @@
+import 'package:divido/features/rewards/presentation/cubit/reward_tier_cubit.dart';
 import 'package:divido/features/rewards/presentation/screen/widgets/all_level_badges_card.dart';
 import 'package:divido/features/rewards/presentation/screen/widgets/refer_and_earn_card.dart';
 import 'package:divido/features/rewards/presentation/screen/widgets/rewards_card.dart';
 import 'package:divido/features/rewards/presentation/screen/widgets/rewards_earns_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RewardsTapSection extends StatelessWidget {
@@ -16,7 +18,17 @@ class RewardsTapSection extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(height: 60.h),
-            RewardsCard(),
+            BlocBuilder<RewardTierCubit, RewardTierState>(
+              buildWhen: (previous, current) {
+                return current is RewardTierSuccess;
+              },
+              builder: (context, state) {
+                if (state is RewardTierSuccess) {
+                  return RewardsCard(tierData: state.tierData);
+                }
+                return const SizedBox.shrink();
+              },
+            ),
             SizedBox(height: 20.h),
             AllLevelBadgesCard(),
             SizedBox(height: 20.h),

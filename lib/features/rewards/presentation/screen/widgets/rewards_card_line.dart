@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RewardsCardLine extends StatelessWidget {
-  const RewardsCardLine({super.key});
+  const RewardsCardLine({super.key, this.widthFactor = 0.5});
+
+  final double widthFactor;
 
   @override
   Widget build(BuildContext context) {
@@ -10,10 +12,13 @@ class RewardsCardLine extends StatelessWidget {
       borderRadius: BorderRadius.circular(10.r),
       child: Stack(
         children: [
-          Container(height: 10.h, color: Colors.white.withOpacity(0.7)),
+          Container(
+            height: 10.h,
+            color: Colors.white.withValues(alpha: 0.7),
+          ),
           FractionallySizedBox(
             alignment: Alignment.centerLeft,
-            widthFactor: 0.5,
+            widthFactor: widthFactor,
             child: Container(
               height: 10.h,
               decoration: BoxDecoration(

@@ -1,14 +1,16 @@
-import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
-import 'package:divido/core/widgets/app_asset.dart';
+import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/rewards/data/model/tier_response.dart';
 import 'package:divido/features/rewards/presentation/screen/widgets/rewards_card_line.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RewardsCard extends StatelessWidget {
-  const RewardsCard({super.key});
+  const RewardsCard({super.key, required this.tierData});
+
+  final TierData tierData;
 
   @override
   Widget build(BuildContext context) {
@@ -26,15 +28,16 @@ class RewardsCard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          AppAsset(assetName: Assets.silver),
+          AppImage(imageUrl: tierData.icon),
           SizedBox(height: 8.h),
           AppText(
-            S().bronze,
+            tierData.title,
             style: font14w700.copyWith(fontSize: 14.sp),
             alignment: AlignmentDirectional.center,
           ),
           AppText(
-            '25/03/2025',
+            tierData.assignedDate,
+            // AppDateTime.utcToLocalDateOnly(tierData.assignedDate),
             style: font12w400.copyWith(fontSize: 12.sp),
             alignment: AlignmentDirectional.center,
           ),
@@ -42,8 +45,14 @@ class RewardsCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              AppText(S().bronze, style: font12w400.copyWith(fontSize: 12.sp)),
-              AppText(S().silver, style: font12w400.copyWith(fontSize: 12.sp)),
+              AppText(
+                S().bronze,
+                style: font12w400.copyWith(fontSize: 12.sp),
+              ),
+              AppText(
+                S().silver,
+                style: font12w400.copyWith(fontSize: 12.sp),
+              ),
             ],
           ),
           SizedBox(height: 4.h),
@@ -51,14 +60,14 @@ class RewardsCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               AppText(
-                S().zeroInvested,
+                '${tierData.amountFrom} EGP',
                 style: font10w400.copyWith(
                   fontSize: 10.sp,
                   color: const Color(0xff8A8A8A),
                 ),
               ),
               AppText(
-                S().nineNineNineInvested,
+                '${tierData.amountTo} EGP',
                 style: font10w400.copyWith(
                   fontSize: 10.sp,
                   color: const Color(0xff8A8A8A),
@@ -67,7 +76,7 @@ class RewardsCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: 12.h),
-          RewardsCardLine(),
+          RewardsCardLine(widthFactor: tierData.value / 100),
         ],
       ),
     );

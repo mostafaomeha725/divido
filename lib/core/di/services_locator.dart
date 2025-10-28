@@ -9,6 +9,7 @@ import 'package:divido/features/auth/reset_password/cubit/reset_password_cubit.d
 import 'package:divido/features/home/presentation/cubit/property_cubit.dart';
 import 'package:divido/features/notification/presentation/cubit/notification_cubit.dart';
 import 'package:divido/features/profile/presentation/cubits/account_info/account_info_cubit.dart';
+import 'package:divido/features/rewards/presentation/cubit/reward_tier_cubit.dart';
 import 'package:divido/features/setup_profile/presentation/screen/cubit/setup_profile_cubit.dart';
 import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -45,6 +46,7 @@ class ServicesLocator {
     _initWallet();
     _initAccountInfo();
     _initNotifications();
+    _initRewardTier();
   }
 
   Future<void> _initLogin() async {
@@ -85,6 +87,10 @@ class ServicesLocator {
 
   Future<void> _initNotifications() async {
     sl.registerFactory(() => NotificationCubit(sl()));
+  }
+
+  Future<void> _initRewardTier() async {
+    sl.registerFactory(() => RewardTierCubit(sl()));
   }
 
   Future<void> _initSharedPreferencesStorage() async {

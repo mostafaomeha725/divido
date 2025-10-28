@@ -29,4 +29,7 @@ class EndPoints {
 
   /// Notification endpoints
   static const String notifications = 'notifications';
+
+  /// Rewards endpoints
+  static const String rewardsTier = 'rewards/tier';
 }

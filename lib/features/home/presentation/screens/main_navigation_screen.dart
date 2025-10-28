@@ -1,20 +1,24 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/features/home/presentation/screens/home_screen.dart';
 import 'package:divido/features/home/presentation/screens/widgets/all_appbar_main_navigation_screen.dart';
 import 'package:divido/features/home/presentation/screens/widgets/icon_main_navigation_screen.dart';
 import 'package:divido/features/investment/presentation/screen/investment_screen.dart';
 import 'package:divido/features/profile/presentation/screen/profile_screen.dart';
+import 'package:divido/features/rewards/presentation/cubit/reward_tier_cubit.dart';
 import 'package:divido/features/rewards/presentation/screen/rewards_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/wallet_screen.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
 
   @override
-  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
+  State<MainNavigationScreen> createState() =>
+      _MainNavigationScreenState();
 }
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
@@ -24,7 +28,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     HomeScreen(),
     WalletScreen(),
     InvestmentScreen(),
-    RewardsScreen(),
+    BlocProvider(
+      create: (context) => sl<RewardTierCubit>()..getMyTier(),
+      child: RewardsScreen(),
+    ),
     ProfileScreen(),
   ];
 
@@ -54,19 +61,31 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           type: BottomNavigationBarType.fixed,
           selectedItemColor: Colors.orange,
           unselectedItemColor: Colors.grey,
-          selectedLabelStyle: font12w400.copyWith(color: Color(0xffFF7000)),
-          unselectedLabelStyle: font12w400.copyWith(color: Color(0xff282828)),
+          selectedLabelStyle: font12w400.copyWith(
+            color: Color(0xffFF7000),
+          ),
+          unselectedLabelStyle: font12w400.copyWith(
+            color: Color(0xff282828),
+          ),
           showUnselectedLabels: true,
           items: [
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(0, Assets.homeOrange, Assets.home),
+                assetName: getTabIcon(
+                  0,
+                  Assets.homeOrange,
+                  Assets.home,
+                ),
               ),
               label: S().home,
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(1, Assets.walletOrange, Assets.wallet),
+                assetName: getTabIcon(
+                  1,
+                  Assets.walletOrange,
+                  Assets.wallet,
+                ),
               ),
               label: S().wallet,
             ),
@@ -82,13 +101,21 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(3, Assets.rewardsOrange, Assets.rewards),
+                assetName: getTabIcon(
+                  3,
+                  Assets.rewardsOrange,
+                  Assets.rewards,
+                ),
               ),
               label: S().rewards,
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(4, Assets.userOrange, Assets.user),
+                assetName: getTabIcon(
+                  4,
+                  Assets.userOrange,
+                  Assets.user,
+                ),
               ),
               label: S().profile,
             ),
