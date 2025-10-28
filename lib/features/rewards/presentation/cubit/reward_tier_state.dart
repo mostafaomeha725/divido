@@ -28,3 +28,23 @@ class RewardTierFailure extends RewardTierState {
   @override
   List<Object> get props => [message];
 }
+
+class RewardsLoading extends RewardTierState {}
+
+class RewardsSuccess extends RewardTierState {
+  final RewardsData rewardsData;
+
+  const RewardsSuccess({required this.rewardsData});
+
+  @override
+  List<Object> get props => [rewardsData];
+}
+
+class RewardsFailure extends RewardTierState {
+  final String message;
+
+  const RewardsFailure({required this.message});
+
+  @override
+  List<Object> get props => [message];
+}

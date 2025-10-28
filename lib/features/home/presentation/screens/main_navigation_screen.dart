@@ -29,7 +29,9 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     WalletScreen(),
     InvestmentScreen(),
     BlocProvider(
-      create: (context) => sl<RewardTierCubit>()..getMyTier(),
+      create: (context) => sl<RewardTierCubit>()
+        ..getMyTier()
+        ..getRewards(),
       child: RewardsScreen(),
     ),
     ProfileScreen(),

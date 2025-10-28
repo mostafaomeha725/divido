@@ -32,4 +32,5 @@ class EndPoints {
 
   /// Rewards endpoints
   static const String rewardsTier = 'rewards/tier';
+  static const String rewards = 'rewards';
 }

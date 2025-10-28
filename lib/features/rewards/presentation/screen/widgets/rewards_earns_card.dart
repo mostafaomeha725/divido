@@ -1,13 +1,16 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/rewards/data/model/rewards_response.dart';
 import 'package:divido/features/rewards/presentation/screen/widgets/mini_rewards_earns_card.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RewardsEarnsCard extends StatelessWidget {
-  const RewardsEarnsCard({super.key});
+  const RewardsEarnsCard({super.key, required this.rewardsData});
+
+  final RewardsData rewardsData;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +32,7 @@ class RewardsEarnsCard extends StatelessWidget {
           ),
           SizedBox(height: 6.h),
           AppText(
-            '50,000 EGP',
+            '${rewardsData.totalEarned} EGP',
             style: font32w700.copyWith(
               fontSize: 32.sp,
               color: const Color(0xFFFF7000),
@@ -41,21 +44,21 @@ class RewardsEarnsCard extends StatelessWidget {
               Expanded(
                 child: MiniRewardsEarnsCard(
                   title: S().cashback,
-                  subtitle: '50,000 EGP',
+                  subtitle: '${rewardsData.items[0].amount} EGP',
                   assetName: Assets.coines,
                 ),
               ),
               Expanded(
                 child: MiniRewardsEarnsCard(
                   title: S().referrals,
-                  subtitle: '0.00 EGP',
+                  subtitle: '${rewardsData.items[1].amount} EGP',
                   assetName: Assets.user,
                 ),
               ),
               Expanded(
                 child: MiniRewardsEarnsCard(
                   title: S().promotions,
-                  subtitle: '0.00 EGP',
+                  subtitle: '${rewardsData.items[2].amount} EGP',
                   assetName: Assets.hugeiconsDiscount,
                 ),
               ),

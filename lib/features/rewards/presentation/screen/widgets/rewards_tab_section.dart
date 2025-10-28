@@ -32,7 +32,19 @@ class RewardsTapSection extends StatelessWidget {
             SizedBox(height: 20.h),
             AllLevelBadgesCard(),
             SizedBox(height: 20.h),
-            RewardsEarnsCard(),
+            BlocBuilder<RewardTierCubit, RewardTierState>(
+              buildWhen: (previous, current) {
+                return current is RewardsSuccess;
+              },
+              builder: (context, state) {
+                if (state is RewardsSuccess) {
+                  return RewardsEarnsCard(
+                    rewardsData: state.rewardsData,
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
             SizedBox(height: 20.h),
             ReferAndEarnCard(),
             SizedBox(height: 54.h),
