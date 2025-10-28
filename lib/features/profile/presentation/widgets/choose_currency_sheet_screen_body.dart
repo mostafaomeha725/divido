@@ -1,12 +1,15 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/profile/data/model/currencies_response.dart';
 import 'package:divido/features/profile/presentation/widgets/option_box_currency.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChooseCurrencySheetScreenBody extends StatelessWidget {
-  const ChooseCurrencySheetScreenBody({super.key});
+  const ChooseCurrencySheetScreenBody({super.key, required this.currencies});
+
+  final List<Currency> currencies;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +21,9 @@ class ChooseCurrencySheetScreenBody extends StatelessWidget {
           textPadding: EdgeInsets.symmetric(horizontal: 22.w),
         ),
         SizedBox(height: 16.h),
-        const OptionBoxCurrency(),
+         OptionBoxCurrency(
+          currencies: currencies,
+        ),
         SizedBox(height: 72.h),
       ],
     );

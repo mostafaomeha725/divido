@@ -3,13 +3,16 @@ import 'package:divido/core/cache/preferences_storage_keys.dart';
 import 'package:divido/core/currency/currency_cubit.dart';
 import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/generated/l10n.dart';
+import 'package:divido/features/profile/data/model/currencies_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OptionBoxCurrency extends StatefulWidget {
-  const OptionBoxCurrency({super.key});
+  const OptionBoxCurrency({super.key, required this.currencies});
+
+  final List<Currency> currencies;
 
   @override
   State<OptionBoxCurrency> createState() => _OptionBoxCurrencyState();
@@ -18,14 +21,14 @@ class OptionBoxCurrency extends StatefulWidget {
 class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
   late String selectedCurrency;
 
-  final List<Map<String, String>> currencies = [
-    {'code': 'EGP', 'name': S().egyptianPound, 'flag': '🇪🇬'},
-    {'code': 'SAR', 'name': S().saudiRiyal, 'flag': '🇸🇦'},
-    {'code': 'USD', 'name': S().usDollar, 'flag': '🇺🇸'},
-    {'code': 'AED', 'name': S().uaeDirham, 'flag': '🇦🇪'},
-    {'code': 'EUR', 'name': S().euro, 'flag': '🇪🇺'},
-    {'code': 'GBP', 'name': S().britishPound, 'flag': '🇬🇧'},
-  ];
+  // final List<Map<String, String>> currencies = [
+  //   {'code': 'EGP', 'name': S().egyptianPound, 'flag': '🇪🇬'},
+  //   {'code': 'SAR', 'name': S().saudiRiyal, 'flag': '🇸🇦'},
+  //   {'code': 'USD', 'name': S().usDollar, 'flag': '🇺🇸'},
+  //   {'code': 'AED', 'name': S().uaeDirham, 'flag': '🇦🇪'},
+  //   {'code': 'EUR', 'name': S().euro, 'flag': '🇪🇺'},
+  //   {'code': 'GBP', 'name': S().britishPound, 'flag': '🇬🇧'},
+  // ];
 
   @override
   void initState() {
@@ -40,8 +43,9 @@ class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
-        children: currencies.map((currency) {
-          final isSelected = currency['code'] == selectedCurrency;
+        children: widget.currencies.map((currency) {
+          final isSelected =
+              currency.currencyCode == selectedCurrency;
           final borderColor = isSelected
               ? const Color(0xffFF7000)
               : Colors.grey.shade400;
@@ -52,11 +56,11 @@ class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
           return GestureDetector(
             onTap: () {
               setState(() {
-                selectedCurrency = currency['code']!;
+                selectedCurrency = currency.currencyCode;
               });
 
               sl<CurrencyNotifier>().changeCurrency(
-                currency['code']!,
+                currency.currencyCode,
               );
             },
             child: Container(
@@ -72,26 +76,17 @@ class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
               ),
               child: Row(
                 children: [
-                  AppText(currency['flag']!, style: font22w700),
+                  AppImage(
+                    imageUrl: currency.icon,
+                    width: 22.w,
+                    height: 22.h,
+                  ),
                   SizedBox(width: 12.w),
                   Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(
-                          currency['code']!,
-                          style: font18w700,
-                          textPadding: EdgeInsets.only(top: 6.h),
-                        ),
-                        SizedBox(width: 4.w),
-                        AppText(
-                          currency['name']!,
-                          style: font14w400.copyWith(
-                            color: const Color(0xff8A8A8A),
-                          ),
-                          textPadding: EdgeInsets.only(top: 8.h),
-                        ),
-                      ],
+                    child: AppText(
+                      currency.currencyCode,
+                      style: font18w700,
+                      textPadding: EdgeInsets.only(top: 6.h),
                     ),
                   ),
                   Container(

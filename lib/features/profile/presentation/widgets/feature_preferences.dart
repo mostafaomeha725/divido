@@ -30,8 +30,9 @@ class FeaturePreferences extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 14.h),
-        child: GestureDetector(
+        child: InkWell(
           onTap: onTap,
+
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

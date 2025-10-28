@@ -25,6 +25,7 @@ import 'package:divido/features/notification/presentation/cubit/notification_cub
 import 'package:divido/features/notification/presentation/screens/complete_account_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/notification_screen.dart';
+import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
 import 'package:divido/features/profile/presentation/screen/Preferences_screen.dart';
 import 'package:divido/features/profile/presentation/screen/account_info_screen.dart';
 import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
@@ -420,7 +421,10 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.preferencesScreen,
       builder: (context, state) {
-        return PreferencesScreen();
+        return BlocProvider(
+          create: (context) => sl<CurrenciesCubit>(),
+          child: PreferencesScreen(),
+        );
       },
     ),
     GoRoute(

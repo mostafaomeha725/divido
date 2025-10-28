@@ -19,6 +19,7 @@ class EndPoints {
   /// Profile endpoints
   static const String profileSetup = 'profile/setup';
   static const String profile = 'profile';
+  static const String currencies = 'currencies';
 
   static const String homeProperties = 'properties';
 
