@@ -11,12 +11,13 @@ class AmountAndMostPopular extends StatefulWidget {
   const AmountAndMostPopular({super.key, this.isinvestment = true});
   final bool isinvestment;
   @override
-  State<AmountAndMostPopular> createState() => _AmountAndMostPopularState();
+  State<AmountAndMostPopular> createState() =>
+      _AmountAndMostPopularState();
 }
 
 class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
   int selectedAmount = 25000;
-  final int step = 1000;
+  final int step = 25000;
   final List<int> presetAmounts = [25000, 50000, 100000, 150000];
 
   void increaseAmount() {
@@ -38,7 +39,10 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
     return Column(
       children: [
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: 16.w,
+            vertical: 12.h,
+          ),
           decoration: BoxDecoration(
             color: const Color(0xfff7f7f7),
             border: Border.all(color: const Color(0xffDCDCDC)),
@@ -56,7 +60,9 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
                   SizedBox(width: 24.w),
                   AppText(
                     "EGP",
-                    style: font18w500.copyWith(color: const Color(0xff8A8A8A)),
+                    style: font18w500.copyWith(
+                      color: const Color(0xff8A8A8A),
+                    ),
                   ),
                 ],
               ),
@@ -105,7 +111,10 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
   Widget _buildCounterButton(IconData icon) {
     return Container(
       padding: EdgeInsets.all(6.w),
-      decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+      decoration: BoxDecoration(
+        color: Colors.black,
+        shape: BoxShape.circle,
+      ),
       child: Icon(icon, color: Colors.white, size: 24.sp),
     );
   }

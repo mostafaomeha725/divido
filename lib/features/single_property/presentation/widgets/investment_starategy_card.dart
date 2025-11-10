@@ -1,7 +1,7 @@
 import 'package:divido/core/theme/styles.dart';
-import 'package:divido/core/widgets/app_svg.dart';
+import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/generated/l10n.dart';
+import 'package:divido/features/single_property/data/models/single_property_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,6 +14,7 @@ class InvestmentStrategyCard extends StatelessWidget {
     required this.assetName,
     required this.colorImage,
     required this.colorContainer,
+    required this.lists,
   });
 
   final bool isdetails;
@@ -22,6 +23,7 @@ class InvestmentStrategyCard extends StatelessWidget {
   final String assetName;
   final Color colorImage;
   final Color colorContainer;
+  final List<PropertyStrategyList> lists;
 
   @override
   Widget build(BuildContext context) {
@@ -36,11 +38,12 @@ class InvestmentStrategyCard extends StatelessWidget {
         bottom: isdetails ? 45.h : 12.h,
       ),
       decoration: BoxDecoration(
-        color: colorContainer,
+        color: colorImage,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xffffeada)),
+        border: Border.all(color: colorImage.withValues(alpha: 0.5)),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -66,61 +69,56 @@ class InvestmentStrategyCard extends StatelessWidget {
                   color: colorImage,
                   shape: BoxShape.circle,
                 ),
-                child: AppSVG(assetName: assetName, width: 43.w, height: 43.h),
+                child: AppImage(
+                  imageUrl: assetName,
+                  width: 43.w,
+                  height: 43.h,
+                ),
               ),
             ],
           ),
+          20.verticalSpace,
           if (isdetails)
-            Column(
-              children: [
-                SizedBox(height: 20.h),
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 20.w,
-                    vertical: 24.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
-                  child: Column(
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: 15.w,
+                // vertical: 5.h,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: ListView.separated(
+                itemBuilder: (context, index) {
+                  final data = lists[index];
+
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: EdgeInsets.only(left: 9.w),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            AppText(S().highOccupancy, style: font14w700),
-                            SizedBox(height: 4.h),
-                            AppText(
-                              S().occupancyDesc,
-                              style: font14w500.copyWith(
-                                color: const Color(0xff8A8A8A),
-                              ),
-                              overflow: TextOverflow.visible,
-                            ),
-                          ],
+                      AppText(data.title, style: font14w700),
+                      SizedBox(height: 4.h),
+                      AppText(
+                        data.description,
+                        style: font14w500.copyWith(
+                          color: const Color(0xff8A8A8A),
                         ),
-                      ),
-                      Divider(height: 24.h, color: const Color(0xFFDCDCDC)),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          AppText(S().highEndAmenities, style: font14w700),
-                          SizedBox(height: 4.h),
-                          AppText(
-                            S().amenitiesDesc,
-                            style: font14w500.copyWith(
-                              color: const Color(0xff8A8A8A),
-                            ),
-                            overflow: TextOverflow.visible,
-                          ),
-                        ],
+                        overflow: TextOverflow.visible,
                       ),
                     ],
-                  ),
-                ),
-              ],
+                  );
+                },
+
+                separatorBuilder: (context, index) {
+                  return Divider(
+                    height: 20.h,
+                    color: const Color(0xFFDCDCDC),
+                  );
+                },
+                itemCount: lists.length,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+              ),
             ),
         ],
       ),

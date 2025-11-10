@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LinePricePropertyCard extends StatelessWidget {
-  const LinePricePropertyCard({super.key, required this.funded});
+  const LinePricePropertyCard({
+    super.key,
+    required this.funded,
+    required this.percentageFunded,
+  });
   final String funded;
+  final double percentageFunded;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +28,7 @@ class LinePricePropertyCard extends StatelessWidget {
             ),
             Container(
               height: 8.h,
-              width: totalWidth * progress,
+              width: totalWidth * (percentageFunded / 100),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   begin: Alignment.centerLeft,

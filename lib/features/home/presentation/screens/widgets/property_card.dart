@@ -243,6 +243,9 @@ class _PropertyCardState extends State<PropertyCard> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.w),
               child: LinePricePropertyCard(
+                percentageFunded: 0,
+
+                /// TODO: change to percentage funded
                 funded: widget.property?.isFunded == true
                     ? 'Funded'
                     : 'Not Funded',

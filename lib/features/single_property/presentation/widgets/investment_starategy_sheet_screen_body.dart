@@ -36,6 +36,7 @@ class InvestmentStarategySheetScreenBody extends StatelessWidget {
             ),
             24.verticalSpace,
             InvestmentStrategyCard(
+              lists: [],
               isdetails: false,
               colorContainer: const Color(0xffe9f9f0),
               title: S().capitalGrowth,
@@ -45,6 +46,7 @@ class InvestmentStarategySheetScreenBody extends StatelessWidget {
             ),
             12.verticalSpace,
             InvestmentStrategyCard(
+              lists: [],
               isdetails: false,
               colorContainer: const Color(0xffebf8ff),
               title: S().highYield,
@@ -54,6 +56,7 @@ class InvestmentStarategySheetScreenBody extends StatelessWidget {
             ),
             12.verticalSpace,
             InvestmentStrategyCard(
+              lists: [],
               isdetails: false,
               colorContainer: const Color(0xfffff2c5),
               title: S().balanced,
@@ -63,6 +66,7 @@ class InvestmentStarategySheetScreenBody extends StatelessWidget {
             ),
             12.verticalSpace,
             InvestmentStrategyCard(
+              lists: [],
               isdetails: false,
               colorContainer: const Color(0xfff7f1ff),
               title: S().fixNFlip,

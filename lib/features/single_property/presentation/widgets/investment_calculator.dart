@@ -19,7 +19,9 @@ class InvestmentCalculator extends StatelessWidget {
           AppText(
             S().projectedValue,
             alignment: AlignmentDirectional.center,
-            style: font12w400.copyWith(color: const Color(0xff8A8A8A)),
+            style: font12w400.copyWith(
+              color: const Color(0xff8A8A8A),
+            ),
           ),
           SizedBox(height: 8.h),
           Row(
@@ -29,7 +31,10 @@ class InvestmentCalculator extends StatelessWidget {
               AppText("6,796", style: font26w700),
               SizedBox(width: 9.w),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 8.w,
+                  vertical: 4.h,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0x1AFF7000),
                   border: Border.all(color: const Color(0xFFFF7000)),
@@ -37,7 +42,9 @@ class InvestmentCalculator extends StatelessWidget {
                 ),
                 child: AppText(
                   "+35.91%",
-                  style: font14w500.copyWith(color: const Color(0xffFF7000)),
+                  style: font14w500.copyWith(
+                    color: const Color(0xffFF7000),
+                  ),
                 ),
               ),
             ],
