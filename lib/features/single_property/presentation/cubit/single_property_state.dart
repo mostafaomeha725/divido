@@ -28,3 +28,23 @@ final class SinglePropertyFailure extends SinglePropertyState {
   @override
   List<Object> get props => [message];
 }
+
+final class FundingTimelineLoading extends SinglePropertyState {}
+
+final class FundingTimelineSuccess extends SinglePropertyState {
+  final List<FundingTimelineEvent> events;
+
+  const FundingTimelineSuccess({required this.events});
+
+  @override
+  List<Object> get props => [events];
+}
+
+final class FundingTimelineFailure extends SinglePropertyState {
+  final String message;
+
+  const FundingTimelineFailure({required this.message});
+
+  @override
+  List<Object> get props => [message];
+}
