@@ -1,7 +1,6 @@
 import 'package:divido/core/theme/styles.dart';
-import 'package:divido/core/widgets/app_asset.dart';
+import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/single_property/presentation/widgets/image_property_galary.dart';
 import 'package:divido/features/single_property/presentation/widgets/more_images_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,17 +9,19 @@ class PropertyGallery extends StatelessWidget {
   final String selectedImage;
   final Function(String) onImageTap;
   final bool isCompact;
+  final List<String> allImages;
 
   const PropertyGallery({
     super.key,
     required this.selectedImage,
     required this.onImageTap,
+    required this.allImages,
     this.isCompact = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final allImages = ImagePropertyGalary.singleProperty;
+    // final allImages = ImagePropertyGalary.singleProperty;
 
     if (isCompact) {
       final maxVisible = 3;
@@ -40,14 +41,18 @@ class PropertyGallery extends StatelessWidget {
           separatorBuilder: (context, index) => SizedBox(width: 8.w),
           itemBuilder: (context, index) {
             if (index < visibleImages.length) {
-              final isSelected = selectedImage == visibleImages[index];
+              final isSelected =
+                  selectedImage == visibleImages[index];
               return GestureDetector(
                 onTap: () => onImageTap(visibleImages[index]),
                 child: Container(
                   decoration: BoxDecoration(
                     color: const Color(0xffc4c3c2),
                     border: isSelected
-                        ? Border.all(color: const Color(0xffFF7000), width: 2.w)
+                        ? Border.all(
+                            color: const Color(0xffFF7000),
+                            width: 2.w,
+                          )
                         : null,
                     borderRadius: BorderRadius.circular(14.r),
                   ),
@@ -55,8 +60,8 @@ class PropertyGallery extends StatelessWidget {
                     padding: EdgeInsets.all(2.5.w),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12.r),
-                      child: AppAsset(
-                        assetName: visibleImages[index],
+                      child: AppImage(
+                        imageUrl: visibleImages[index],
                         width: 63.w,
                         height: 63.h,
                         fit: BoxFit.cover,
@@ -118,13 +123,15 @@ class PropertyGallery extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: isSelected ? Colors.orange : Colors.transparent,
+                  color: isSelected
+                      ? Colors.orange
+                      : Colors.transparent,
                   width: 2.w,
                 ),
                 borderRadius: BorderRadius.circular(8.r),
               ),
-              child: AppAsset(
-                assetName: image,
+              child: AppImage(
+                imageUrl: image,
                 width: 60.w,
                 height: 60.h,
                 fit: BoxFit.cover,

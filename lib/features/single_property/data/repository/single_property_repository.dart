@@ -2,8 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:divido/core/error/failure.dart';
 import 'package:divido/core/network/endpoints.dart';
 import 'package:divido/core/network/network_service.dart';
-import 'package:divido/features/single_property/models/funding_timeline_response.dart';
-import 'package:divido/features/single_property/models/single_property_response.dart';
+import 'package:divido/features/single_property/data/models/funding_timeline_response.dart';
+import 'package:divido/features/single_property/data/models/single_property_response.dart';
 
 class SinglePropertyRepository {
   final NetworkService networkService;

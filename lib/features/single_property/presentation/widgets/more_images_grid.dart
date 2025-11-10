@@ -1,4 +1,4 @@
-import 'package:divido/core/widgets/app_asset.dart';
+import 'package:divido/core/widgets/app_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -34,7 +34,10 @@ class MoreImagesGrid extends StatelessWidget {
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12.r),
-                child: AppAsset(assetName: images[index], fit: BoxFit.cover),
+                child: AppImage(
+                  imageUrl: images[index],
+                  fit: BoxFit.cover,
+                ),
               ),
             );
           },

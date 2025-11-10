@@ -1,5 +1,6 @@
 import 'dart:io';
-import 'package:divido/core/widgets/app_asset.dart';
+
+import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/single_property/presentation/widgets/appbar_icon_property.dart';
 import 'package:divido/features/single_property/presentation/widgets/property_galary.dart';
@@ -23,10 +24,12 @@ class FullImageViewerOverlay extends StatefulWidget {
   });
 
   @override
-  State<FullImageViewerOverlay> createState() => _FullImageViewerOverlayState();
+  State<FullImageViewerOverlay> createState() =>
+      _FullImageViewerOverlayState();
 }
 
-class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
+class _FullImageViewerOverlayState
+    extends State<FullImageViewerOverlay>
     with SingleTickerProviderStateMixin {
   late String selectedImage;
   late AnimationController _controller;
@@ -42,10 +45,13 @@ class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
       duration: const Duration(milliseconds: 500),
     );
 
-    _offsetAnimation = Tween<Offset>(
-      begin: Offset(0, 0.2),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    _offsetAnimation =
+        Tween<Offset>(
+          begin: Offset(0, 0.2),
+          end: Offset.zero,
+        ).animate(
+          CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+        );
 
     _controller.forward();
   }
@@ -82,13 +88,17 @@ class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
       await file.writeAsBytes(byteData.buffer.asUint8List());
 
       // ignore: deprecated_member_use
-      await Share.shareXFiles([XFile(file.path)], subject: S().dividoProperty);
+      await Share.shareXFiles([
+        XFile(file.path),
+      ], subject: S().dividoProperty);
     } catch (e) {
       debugPrint('${S().errorSharingImage} $e');
       ScaffoldMessenger.of(
         // ignore: use_build_context_synchronously
         context,
-      ).showSnackBar(SnackBar(content: AppText(S().errorSharingImage)));
+      ).showSnackBar(
+        SnackBar(content: AppText(S().errorSharingImage)),
+      );
     }
   }
 
@@ -107,9 +117,9 @@ class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
           Positioned.fill(
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
-              child: AppAsset(
+              child: AppImage(
                 key: ValueKey(selectedImage),
-                assetName: selectedImage,
+                imageUrl: selectedImage,
                 fit: BoxFit.cover,
               ),
             ),
@@ -186,6 +196,7 @@ class _FullImageViewerOverlayState extends State<FullImageViewerOverlay>
             child: SlideTransition(
               position: _offsetAnimation,
               child: PropertyGallery(
+                allImages: widget.images,
                 selectedImage: selectedImage,
                 onImageTap: _onImageTapped,
               ),

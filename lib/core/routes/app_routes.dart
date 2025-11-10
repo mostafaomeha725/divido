@@ -45,7 +45,7 @@ import 'package:divido/features/single_property/presentation/screens/financial_b
 import 'package:divido/features/single_property/presentation/screens/property_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/virtual_tour_screen.dart';
 import 'package:divido/features/single_property/presentation/widgets/full_image_viewer_overlay.dart';
-import 'package:divido/features/single_property/presentation/widgets/image_property_galary.dart';
+import 'package:divido/features/single_property/data/models/full_image_viewer_args.dart';
 import 'package:divido/features/splash/presentation/screen/on_boarding_screen.dart';
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/add_new_bank_screen.dart';
@@ -338,7 +338,7 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.fullImageViewerScreen,
       pageBuilder: (context, state) {
-        final imagePath = state.extra as String;
+        final args = state.extra as FullImageViewerArgs;
 
         return CustomTransitionPage(
           opaque: false,
@@ -351,8 +351,8 @@ final routes = GoRouter(
                 );
               },
           child: FullImageViewerOverlay(
-            images: ImagePropertyGalary.singleProperty,
-            initialImage: imagePath,
+            images: args.images,
+            initialImage: args.initialImage,
           ),
         );
       },
