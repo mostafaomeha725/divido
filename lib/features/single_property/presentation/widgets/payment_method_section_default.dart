@@ -1,7 +1,7 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/payment_option_selection_method.dart';
+import 'package:divido/features/single_property/presentation/widgets/payment_option_selection_method.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

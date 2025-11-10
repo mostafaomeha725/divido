@@ -3,7 +3,7 @@ import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/break_down_text.dart';
+import 'package:divido/features/single_property/presentation/widgets/break_down_text.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

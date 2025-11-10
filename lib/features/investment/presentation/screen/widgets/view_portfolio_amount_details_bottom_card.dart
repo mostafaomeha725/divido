@@ -4,7 +4,7 @@ import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/home/presentation/screens/widgets/line_price_property_card.dart';
 import 'package:divido/features/investment/presentation/screen/terms_condition_portfolio_sheet_screen.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/classification_card.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/recent_investors_banner.dart';
+import 'package:divido/features/single_property/presentation/widgets/recent_investors_banner.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

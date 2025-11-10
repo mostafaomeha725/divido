@@ -7,8 +7,8 @@ import 'package:divido/features/investment/presentation/screen/widgets/Investmen
 import 'package:divido/features/investment/presentation/screen/widgets/amount_portfolio_text_card.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/rental_payoutscard_portfolio.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/button_left_icon.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/appbar_icon_property.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/document_item.dart';
+import 'package:divido/features/single_property/presentation/widgets/appbar_icon_property.dart';
+import 'package:divido/features/single_property/presentation/widgets/document_item.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

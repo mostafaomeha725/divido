@@ -43,8 +43,8 @@ import 'package:divido/features/setup_profile/presentation/screen/personal_infor
 import 'package:divido/features/single_property/presentation/screens/financial_breakdown_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/property_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/virtual_tour_screen.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/full_image_viewer_overlay.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/image_property_galary.dart';
+import 'package:divido/features/single_property/presentation/widgets/full_image_viewer_overlay.dart';
+import 'package:divido/features/single_property/presentation/widgets/image_property_galary.dart';
 import 'package:divido/features/splash/presentation/screen/on_boarding_screen.dart';
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/add_new_bank_screen.dart';

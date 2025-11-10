@@ -1,8 +1,8 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_asset.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/image_property_galary.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/more_images_grid.dart';
+import 'package:divido/features/single_property/presentation/widgets/image_property_galary.dart';
+import 'package:divido/features/single_property/presentation/widgets/more_images_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

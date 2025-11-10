@@ -12,7 +12,7 @@ import 'package:divido/features/investment/presentation/screen/widgets/property_
 import 'package:divido/features/investment/presentation/screen/widgets/styled_dropdown.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/time_range_selector_widget.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/top_numbers_row.dart';
-import 'package:divido/features/single_property/presentation/screens/widgets/amount_and_most_popular.dart';
+import 'package:divido/features/single_property/presentation/widgets/amount_and_most_popular.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
