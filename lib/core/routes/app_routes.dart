@@ -40,6 +40,7 @@ import 'package:divido/features/setup_profile/presentation/screen/personal_infor
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_method.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_passport_screen.dart';
+import 'package:divido/features/single_property/presentation/cubit/single_property_cubit.dart';
 import 'package:divido/features/single_property/presentation/screens/financial_breakdown_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/property_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/virtual_tour_screen.dart';
@@ -326,7 +327,12 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.propertyScreen,
       builder: (context, state) {
-        return PropertyScreen();
+        final propertyId = state.extra as String;
+
+        return BlocProvider(
+          create: (context) => sl<SinglePropertyCubit>(),
+          child: PropertyScreen(propertyId: propertyId),
+        );
       },
     ),
     GoRoute(
@@ -336,7 +342,7 @@ final routes = GoRouter(
 
         return CustomTransitionPage(
           opaque: false,
-          barrierColor: Colors.black.withOpacity(0.5),
+          barrierColor: Colors.black.withValues(alpha: 0.5),
           transitionsBuilder:
               (context, animation, secondaryAnimation, child) {
                 return FadeTransition(

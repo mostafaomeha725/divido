@@ -13,6 +13,8 @@ import 'package:divido/features/profile/presentation/cubits/account_info/account
 import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
 import 'package:divido/features/rewards/presentation/cubit/reward_tier_cubit.dart';
 import 'package:divido/features/setup_profile/presentation/screen/cubit/setup_profile_cubit.dart';
+import 'package:divido/features/single_property/data/repository/single_property_repository.dart';
+import 'package:divido/features/single_property/presentation/cubit/single_property_cubit.dart';
 import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -50,6 +52,7 @@ class ServicesLocator {
     _initNotifications();
     _initRewardTier();
     _initCurrencies();
+    _initSingleProperty();
   }
 
   Future<void> _initLogin() async {
@@ -99,6 +102,11 @@ class ServicesLocator {
   Future<void> _initCurrencies() async {
     sl.registerLazySingleton(() => CurrenciesRepository(sl()));
     sl.registerFactory(() => CurrenciesCubit(sl()));
+  }
+
+  Future<void> _initSingleProperty() async {
+    sl.registerLazySingleton(() => SinglePropertyRepository(sl()));
+    sl.registerFactory(() => SinglePropertyCubit(sl()));
   }
 
   Future<void> _initSharedPreferencesStorage() async {

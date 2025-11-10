@@ -290,7 +290,10 @@ class _PropertyCardState extends State<PropertyCard> {
               child: AppButton(
                 text: S().investNow,
                 onPressed: () {
-                  GoRouter.of(context).push(Routes.propertyScreen);
+                  GoRouter.of(context).push(
+                    Routes.propertyScreen,
+                    extra: widget.property?.id,
+                  );
                 },
                 height: 36.h,
                 textSize: 14.sp,
