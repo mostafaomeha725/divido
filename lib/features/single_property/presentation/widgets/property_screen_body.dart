@@ -28,6 +28,7 @@ class _PropertyScreenBodyState extends State<PropertyScreenBody> {
     singlePropertyCubit = context.read<SinglePropertyCubit>();
     singlePropertyCubit.getSingleProperty(widget.propertyId);
     singlePropertyCubit.getFundingTimeline(widget.propertyId);
+    singlePropertyCubit.getSimilarProperties(widget.propertyId);
   }
 
   @override

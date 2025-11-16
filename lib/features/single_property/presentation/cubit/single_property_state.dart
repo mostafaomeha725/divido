@@ -48,3 +48,23 @@ final class FundingTimelineFailure extends SinglePropertyState {
   @override
   List<Object> get props => [message];
 }
+
+final class SimilarPropertiesLoading extends SinglePropertyState {}
+
+final class SimilarPropertiesSuccess extends SinglePropertyState {
+  final List<SimilarProperty> properties;
+
+  const SimilarPropertiesSuccess({required this.properties});
+
+  @override
+  List<Object> get props => [properties];
+}
+
+final class SimilarPropertiesFailure extends SinglePropertyState {
+  final String message;
+
+  const SimilarPropertiesFailure({required this.message});
+
+  @override
+  List<Object> get props => [message];
+}
