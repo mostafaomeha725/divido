@@ -26,22 +26,16 @@ class SetupProfileRequest {
     };
 
     if (personImage != null) {
-      formData['person'] = MultipartFile.fromFileSync(
-        personImage!.path,
-      );
+      formData['person'] = MultipartFile.fromFileSync(personImage!.path);
     }
     if (idFront != null) {
-      formData['id_front'] = MultipartFile.fromFileSync(
-        idFront!.path,
-      );
+      formData['id_front'] = MultipartFile.fromFileSync(idFront!.path);
     }
     if (idBack != null) {
       formData['id_back'] = MultipartFile.fromFileSync(idBack!.path);
     }
     if (passport != null) {
-      formData['passport'] = MultipartFile.fromFileSync(
-        passport!.path,
-      );
+      formData['passport'] = MultipartFile.fromFileSync(passport!.path);
     }
 
     return formData;

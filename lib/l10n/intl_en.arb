@@ -462,7 +462,8 @@
 "addNewBankAccount": "Add New Bank Account",
 "minimumAmount": "Minimum 100.00EGP",
 "currents": "Current",
-"chooseCard": "Choose Card"
+"chooseCard": "Choose Card",
+"amountStillOpen": "This is the amount still open for investment.\nYou can invest any part of it before it's fully funded."
 
 
 }

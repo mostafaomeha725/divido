@@ -17,8 +17,7 @@ class AgreementScreenBody extends StatefulWidget {
   const AgreementScreenBody({super.key});
 
   @override
-  State<AgreementScreenBody> createState() =>
-      _AgreementScreenBodyState();
+  State<AgreementScreenBody> createState() => _AgreementScreenBodyState();
 }
 
 class _AgreementScreenBodyState extends State<AgreementScreenBody> {
@@ -37,7 +36,6 @@ class _AgreementScreenBodyState extends State<AgreementScreenBody> {
     final data = _dataManager.data;
 
     if (data.dateOfBirth == null || data.jobStatus == null) {
-      // Show error - missing required data
       return;
     }
 
@@ -82,10 +80,7 @@ class _AgreementScreenBodyState extends State<AgreementScreenBody> {
                     SizedBox(height: 24.h),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 20.w),
-                      child: AppText(
-                        S().youreAlmostDone,
-                        style: font18w500,
-                      ),
+                      child: AppText(S().youreAlmostDone, style: font18w500),
                     ),
                     SizedBox(height: 6.h),
                     Padding(
@@ -98,57 +93,50 @@ class _AgreementScreenBodyState extends State<AgreementScreenBody> {
                       ),
                     ),
                     SizedBox(height: 20.h),
-                    AgreeAndCondition(
-                      onStatusChanged: updateAllChecked,
-                    ),
+                    AgreeAndCondition(onStatusChanged: updateAllChecked),
                   ],
                 ),
               ),
             ),
             Padding(
               padding: EdgeInsets.all(20.0.w),
-              child:
-                  BlocBuilder<SetupProfileCubit, SetupProfileState>(
-                    builder: (context, state) {
-                      final isLoading = state is SetupProfileLoading;
+              child: BlocBuilder<SetupProfileCubit, SetupProfileState>(
+                builder: (context, state) {
+                  final isLoading = state is SetupProfileLoading;
 
-                      return ButtonLeftIcon.icon(
-                        width: double.infinity,
-                        text: isLoading
-                            ? 'Submitting...'
-                            : S().agreeAndSubmit,
-                        onPressed: () {
-                          if (allChecked && !isLoading) {
-                            _submitProfile();
-                          }
-                        },
-                        color: allChecked && !isLoading
-                            ? const Color(0xffFF7000)
-                            // ignore: deprecated_member_use
-                            : const Color(
-                                0xffFF7000,
-                              ).withValues(alpha: 0.3),
-                        textColor: Colors.white,
-                        radius: 12.r,
-                        height: 50.h,
-                        textSize: 16.sp,
-                        textWeight: FontWeight.w500,
-                        child: isLoading
-                            ? const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  color: Colors.white,
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : const Icon(
-                                Icons.check_circle_outline,
-                                color: Colors.white,
-                              ),
-                      );
+                  return ButtonLeftIcon.icon(
+                    width: double.infinity,
+                    text: isLoading ? 'Submitting...' : S().agreeAndSubmit,
+                    onPressed: () {
+                      if (allChecked && !isLoading) {
+                        _submitProfile();
+                      }
                     },
-                  ),
+                    color: allChecked && !isLoading
+                        ? const Color(0xffFF7000)
+                        // ignore: deprecated_member_use
+                        : const Color(0xffFF7000).withValues(alpha: 0.3),
+                    textColor: Colors.white,
+                    radius: 12.r,
+                    height: 50.h,
+                    textSize: 16.sp,
+                    textWeight: FontWeight.w500,
+                    child: isLoading
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : const Icon(
+                            Icons.check_circle_outline,
+                            color: Colors.white,
+                          ),
+                  );
+                },
+              ),
             ),
           ],
         ),

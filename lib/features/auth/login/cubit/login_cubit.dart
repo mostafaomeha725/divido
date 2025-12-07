@@ -13,11 +13,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   final NetworkService networkService;
 
-  Future<void> login(
-    String countryCode,
-    String phone,
-    String password,
-  ) async {
+  Future<void> login(String countryCode, String phone, String password) async {
     showLoading();
 
     final response = await networkService.postData(

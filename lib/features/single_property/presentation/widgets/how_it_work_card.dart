@@ -36,102 +36,136 @@ class HowItWorkCard extends StatelessWidget {
     ];
 
     return Container(
-      padding: EdgeInsets.only(
-        left: 24.w,
-        right: 24.w,
-        top: 20.h,
-        bottom: 26.h,
-      ),
+      width: double.infinity,
+      padding: EdgeInsets.only(left: 24.w, right: 0, top: 16.h, bottom: 26.h),
       color: const Color(0xfff4f3f3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(Icons.info_outline_rounded, size: 20.sp),
-              SizedBox(width: 10.w),
-              AppText(S().howItWorks, style: font18w500),
-            ],
+          Padding(
+            padding: EdgeInsets.only(right: 24.w),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.help_outline_rounded,
+                  size: 28.sp,
+                  color: Colors.black87,
+                ),
+                SizedBox(width: 8.w),
+                Padding(
+                  padding: EdgeInsets.only(top: 8.h),
+                  child: AppText(
+                    S().howItWorks,
+                    style: font22w500.copyWith(color: Colors.black),
+                  ),
+                ),
+              ],
+            ),
           ),
-          SizedBox(height: 15.h),
-          SizedBox(
-            height: 140.h,
-            child: ListView.separated(
-              padding: EdgeInsets.zero,
-              scrollDirection: Axis.horizontal,
-              itemCount: steps.length,
-              separatorBuilder: (_, __) => SizedBox(width: 12.w),
-              itemBuilder: (context, index) {
+
+          SizedBox(height: 20.h),
+
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.only(right: 24.w),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: List.generate(steps.length, (index) {
                 final step = steps[index];
-                return Container(
-                  width: 240.w,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 18.w,
-                    vertical: 12.h,
+
+                return Padding(
+                  padding: EdgeInsets.only(
+                    right: index == steps.length - 1 ? 0 : 16.w,
                   ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: const Color(0xffCECECE)),
-                  ),
-                  child: Column(
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  flex: 4,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      AppText(
-                                        step['title'],
-                                        style: font12w700.copyWith(
-                                          color: const Color(0xFFFF7000),
-                                        ),
-                                      ),
-                                      SizedBox(height: 8.h),
-                                      AppText(
-                                        step['description'],
-                                        style: font10w400,
-                                        overflow: TextOverflow.visible,
-                                      ),
-                                    ],
+                  child: Container(
+                    width: 315.w,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 22.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16.r),
+                      border: Border.all(color: const Color(0xffE0E0E0)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.02),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              flex: 4,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppText(
+                                    step['title'],
+                                    style: font12w700.copyWith(
+                                      color: const Color(0xFFFF7000),
+                                    ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: AppSVG(
-                                    assetName: step['illustration'],
+                                  SizedBox(height: 6.h),
+                                  AppText(
+                                    step['description'],
+                                    style: font12w400.copyWith(
+                                      color: Colors.black87,
+                                      height: 1.4,
+                                      fontSize: 14.sp,
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 22.h),
-                      Row(
-                        children: [
-                          AppSVG(assetName: step['icon']),
-                          SizedBox(width: 5.w),
-                          Expanded(
-                            child: AppText(
-                              step['actionText'],
-                              style: font10w400.copyWith(
-                                color: const Color(0xFFFF7000),
+                                ],
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                            SizedBox(width: 12.w),
+                            SizedBox(
+                              width: 55.w,
+                              height: 55.w,
+                              child: AppSVG(
+                                assetName: step['illustration'],
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        SizedBox(height: 12.h),
+
+                        Row(
+                          children: [
+                            AppSVG(
+                              assetName: step['icon'],
+                              width: 20.w,
+                              height: 20.w,
+                            ),
+                            SizedBox(width: 8.w),
+                            Expanded(
+                              child: Padding(
+                                padding: EdgeInsets.only(top: 4.h),
+                                child: AppText(
+                                  step['actionText'],
+                                  style: font12w700.copyWith(
+                                    color: const Color(0xFFFF7000),
+                                    decoration: TextDecoration.underline,
+                                    decorationColor: const Color(0xFFFF7000),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 );
-              },
+              }),
             ),
           ),
         ],

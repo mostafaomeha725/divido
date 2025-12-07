@@ -1,5 +1,5 @@
 import 'package:divido/core/theme/styles.dart';
-import 'package:divido/core/widgets/app_image.dart';
+import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/single_property/data/models/single_property_response.dart';
 import 'package:flutter/material.dart';
@@ -69,11 +69,7 @@ class InvestmentStrategyCard extends StatelessWidget {
                   color: colorImage,
                   shape: BoxShape.circle,
                 ),
-                child: AppImage(
-                  imageUrl: assetName,
-                  width: 43.w,
-                  height: 43.h,
-                ),
+                child: AppSVG(assetName: assetName, width: 43.w, height: 43.h),
               ),
             ],
           ),
@@ -89,6 +85,7 @@ class InvestmentStrategyCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: ListView.separated(
+                padding: EdgeInsets.only(top: 16.h, bottom: 16.h),
                 itemBuilder: (context, index) {
                   final data = lists[index];
 
@@ -110,10 +107,7 @@ class InvestmentStrategyCard extends StatelessWidget {
                 },
 
                 separatorBuilder: (context, index) {
-                  return Divider(
-                    height: 20.h,
-                    color: const Color(0xFFDCDCDC),
-                  );
+                  return Divider(height: 20.h, color: const Color(0xFFDCDCDC));
                 },
                 itemCount: lists.length,
                 shrinkWrap: true,

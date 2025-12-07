@@ -6,13 +6,14 @@ import 'package:divido/core/network/network_service.dart';
 import 'package:divido/core/utils/easy_loading.dart';
 import 'package:divido/features/setup_profile/data/model/setup_profile_request.dart';
 import 'package:divido/features/setup_profile/data/model/setup_profile_response.dart';
+import 'package:divido/features/setup_profile/presentation/screen/widgets/compress_if_needed.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'setup_profile_state.dart';
 
 class SetupProfileCubit extends Cubit<SetupProfileState> {
-  SetupProfileCubit(this.networkService)
-    : super(SetupProfileInitial());
+  SetupProfileCubit(this.networkService) : super(SetupProfileInitial());
 
   final NetworkService networkService;
 
@@ -27,51 +28,52 @@ class SetupProfileCubit extends Cubit<SetupProfileState> {
     emit(SetupProfileLoading());
     showLoading();
 
-    final request = SetupProfileRequest(
-      dateOfBirth: dateOfBirth,
-      jobStatus: jobStatus,
-      personImage: personImage,
-      idFront: idFront,
-      idBack: idBack,
-      passport: passport,
-    );
+    try {
+      final compressedPerson = await compressIfNeeded(personImage);
+      final compressedIdFront = await compressIfNeeded(idFront);
+      final compressedIdBack = await compressIfNeeded(idBack);
+      final compressedPassport = await compressIfNeeded(passport);
 
-    // Create FormData for file upload
-    final formData = FormData.fromMap(request.toFormData());
+      final request = SetupProfileRequest(
+        dateOfBirth: dateOfBirth,
+        jobStatus: jobStatus,
+        personImage: compressedPerson,
+        idFront: compressedIdFront,
+        idBack: compressedIdBack,
+        passport: compressedPassport,
+      );
 
-    final response = await networkService.uploadFile(
-      endPoint: EndPoints.profileSetup,
-      formData: formData,
-    );
+      final formData = FormData.fromMap(request.toFormData());
 
-    hideLoading();
+      final response = await networkService.uploadFile(
+        endPoint: EndPoints.profileSetup,
+        formData: formData,
+      );
 
-    response.fold(
-      (failure) {
-        showError(failure.message);
-        emit(SetupProfileFailure(message: failure.message));
-      },
-      (response) {
-        final setupProfileResponse = SetupProfileResponse.fromJson(
-          response,
-        );
-        if (setupProfileResponse.success) {
-          // showSuccess(setupProfileResponse.message);
+      response.fold(
+        (failure) {
+          showError(failure.message);
+          emit(SetupProfileFailure(message: failure.message));
+        },
+        (res) {
+          final setupProfileResponse = SetupProfileResponse.fromJson(res);
 
-          emit(
-            SetupProfileSuccess(
-              message: setupProfileResponse.message,
-            ),
-          );
-        } else {
-          showError(setupProfileResponse.message);
-          emit(
-            SetupProfileFailure(
-              message: setupProfileResponse.message,
-            ),
-          );
-        }
-      },
-    );
+          if (setupProfileResponse.success) {
+            emit(SetupProfileSuccess(message: setupProfileResponse.message));
+          } else {
+            final msg = setupProfileResponse.message.isNotEmpty
+                ? setupProfileResponse.message
+                : S().errorSharingImageMsg;
+            showError(msg);
+            emit(SetupProfileFailure(message: msg));
+          }
+        },
+      );
+    } catch (e) {
+      showError(S().errorSharingImage);
+      emit(SetupProfileFailure(message: e.toString()));
+    } finally {
+      hideLoading();
+    }
   }
 }
