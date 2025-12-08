@@ -30,24 +30,76 @@ class LocationAndPriceProperty extends StatelessWidget {
             ),
           ),
           SizedBox(height: 28.h),
+
           AppText(property.title, style: font18w500),
           SizedBox(height: 8.h),
+
           Row(
             children: [
               AppSVG(assetName: Assets.egypt),
               SizedBox(width: 6.w),
-
-              AppText(
-                '${property.region.title}, ${property.country.title}',
-                style: font12w400,
+              Padding(
+                padding: EdgeInsets.only(top: 4.h),
+                child: AppText(
+                  '${property.region.title}, ${property.country.title}',
+                  style: font12w400,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-              SizedBox(width: 16.w),
+              SizedBox(width: 12.w),
+
               Icon(Icons.apartment_outlined, size: 18.sp),
-              SizedBox(width: 6.w),
-              AppText(property.type.title, style: font12w400),
+              SizedBox(width: 4.w),
+              Padding(
+                padding: EdgeInsets.only(top: 4.h),
+                child: AppText(property.type.title, style: font12w400),
+              ),
+
+              SizedBox(width: 10.w),
             ],
           ),
+
+          SizedBox(height: 6.h),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Wrap(
+              spacing: 12.w,
+              runSpacing: 4.h,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.bed_outlined, size: 16.sp),
+                    SizedBox(width: 4.w),
+                    Padding(
+                      padding: EdgeInsets.only(top: 4.h),
+                      child: AppText(
+                        '${property.beds} Beds',
+                        style: font12w400,
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.bathtub_outlined, size: 16.sp),
+                    SizedBox(width: 4.w),
+                    Padding(
+                      padding: EdgeInsets.only(top: 4.h),
+                      child: AppText(
+                        '${property.bathrooms} Baths',
+                        style: font12w400,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
           SizedBox(height: 18.h),
+
           Align(
             alignment: Alignment.centerLeft,
             child: Row(
@@ -55,19 +107,13 @@ class LocationAndPriceProperty extends StatelessWidget {
               textBaseline: TextBaseline.alphabetic,
               children: [
                 AppText(
-                  'EGP',
-
-                  /// TODO: change to currency
-                  style: font12w700.copyWith(
-                    color: const Color(0xffFF7000),
-                  ),
+                  'EGP', // TODO: currency
+                  style: font12w700.copyWith(color: const Color(0xffFF7000)),
                 ),
                 SizedBox(width: 4.w),
                 AppText(
                   property.totalPrice.toString(),
-                  style: font18w700.copyWith(
-                    color: const Color(0xffFF7000),
-                  ),
+                  style: font18w700.copyWith(color: const Color(0xffFF7000)),
                 ),
                 SizedBox(width: 12.w),
                 AppText(
@@ -77,7 +123,9 @@ class LocationAndPriceProperty extends StatelessWidget {
               ],
             ),
           ),
+
           SizedBox(height: 6.h),
+
           Row(
             children: [
               TagIconPropertyCard(
@@ -98,7 +146,6 @@ class LocationAndPriceProperty extends StatelessWidget {
                 text: '${property.daysLeft} ',
                 assetName: Assets.clock,
               ),
-              SizedBox(width: 6.w),
             ],
           ),
         ],

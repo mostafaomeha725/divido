@@ -84,10 +84,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
         child: Column(
           children: [
             SizedBox(height: 22.h),
-            AppText(
-              S.of(context).codeVerification,
-              style: font24w700,
-            ),
+            AppText(S.of(context).codeVerification, style: font24w700),
             SizedBox(height: 8.h),
             AppText(
               S().codeSentTo,
@@ -96,9 +93,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
             ),
             AppText(
               widget.args.phoneNumber,
-              style: font16w400.copyWith(
-                color: const Color(0xffFF7000),
-              ),
+              style: font16w400.copyWith(color: const Color(0xffFF7000)),
             ),
             SizedBox(height: 26.h),
             PinCodeField(
@@ -133,9 +128,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
             SizedBox(height: 16.h),
             AppText(
               S().didntReceiveCode,
-              style: font18w400.copyWith(
-                color: const Color(0xff8a8a8a),
-              ),
+              style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
               alignment: AlignmentDirectional.center,
             ),
             SizedBox(height: 8.h),
@@ -149,9 +142,7 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
                 },
                 child: AppText(
                   S().resendCode,
-                  style: font18w400.copyWith(
-                    color: const Color(0xffFF7000),
-                  ),
+                  style: font18w400.copyWith(color: const Color(0xffFF7000)),
                   alignment: AlignmentDirectional.center,
                 ),
               )
@@ -161,23 +152,17 @@ class _OtpScreenBodyState extends State<OtpScreenBody> {
                 children: [
                   AppText(
                     S().resendAfter,
-                    style: font18w400.copyWith(
-                      color: const Color(0xff8a8a8a),
-                    ),
+                    style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
                     alignment: AlignmentDirectional.center,
                   ),
                   AppText(
                     " $_secondsRemaining",
-                    style: font18w400.copyWith(
-                      color: const Color(0xffFF7000),
-                    ),
+                    style: font18w400.copyWith(color: const Color(0xffFF7000)),
                     alignment: AlignmentDirectional.center,
                   ),
                   AppText(
                     " s",
-                    style: font18w400.copyWith(
-                      color: const Color(0xff8a8a8a),
-                    ),
+                    style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
                     alignment: AlignmentDirectional.center,
                   ),
                 ],

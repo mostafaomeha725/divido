@@ -17,13 +17,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class PersonalInformationVerificationFrontIdScreenBody
-    extends StatefulWidget {
+class PersonalInformationVerificationFrontIdScreenBody extends StatefulWidget {
   const PersonalInformationVerificationFrontIdScreenBody({super.key});
 
   @override
-  State<PersonalInformationVerificationFrontIdScreenBody>
-  createState() =>
+  State<PersonalInformationVerificationFrontIdScreenBody> createState() =>
       _PersonalInformationVerificationFrontIdScreenBodyState();
 }
 
@@ -38,10 +36,7 @@ class _PersonalInformationVerificationFrontIdScreenBodyState
       setState(() {
         _hasCapturedImage = true;
       });
-      // Navigate to next screen
-      GoRouter.of(
-        context,
-      ).push(Routes.personalInformationVerificationBackId);
+      GoRouter.of(context).push(Routes.personalInformationVerificationBackId);
     });
   }
 
@@ -75,11 +70,7 @@ class _PersonalInformationVerificationFrontIdScreenBodyState
                               child: CameraPreview(controller!),
                             )
                           : SizedBox.shrink(),
-                      AppAsset(
-                        assetName: 'gril',
-                        width: 380.w,
-                        height: 330.h,
-                      ),
+                      AppAsset(assetName: 'gril', width: 380.w, height: 330.h),
                     ],
                   ),
                 ),
@@ -170,10 +161,8 @@ class _PersonalInformationVerificationFrontIdScreenBodyState
           if (e is CameraException) {
             switch (e.code) {
               case 'CameraAccessDenied':
-                // Handle access errors here.
                 break;
               default:
-                // Handle other errors here.
                 break;
             }
           }

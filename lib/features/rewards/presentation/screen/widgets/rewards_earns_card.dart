@@ -12,6 +12,13 @@ class RewardsEarnsCard extends StatelessWidget {
 
   final RewardsData rewardsData;
 
+  String _getSafeAmount(int index) {
+    if (rewardsData.items != null && index < rewardsData.items.length) {
+      return rewardsData.items[index].amount.toString();
+    }
+    return "0";
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -44,21 +51,21 @@ class RewardsEarnsCard extends StatelessWidget {
               Expanded(
                 child: MiniRewardsEarnsCard(
                   title: S().cashback,
-                  subtitle: '${rewardsData.items[0].amount} EGP',
+                  subtitle: '${_getSafeAmount(0)} EGP',
                   assetName: Assets.coines,
                 ),
               ),
               Expanded(
                 child: MiniRewardsEarnsCard(
                   title: S().referrals,
-                  subtitle: '${rewardsData.items[1].amount} EGP',
+                  subtitle: '${_getSafeAmount(1)} EGP',
                   assetName: Assets.user,
                 ),
               ),
               Expanded(
                 child: MiniRewardsEarnsCard(
                   title: S().promotions,
-                  subtitle: '${rewardsData.items[2].amount} EGP',
+                  subtitle: '${_getSafeAmount(2)} EGP',
                   assetName: Assets.hugeiconsDiscount,
                 ),
               ),
