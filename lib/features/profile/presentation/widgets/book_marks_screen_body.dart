@@ -1,25 +1,46 @@
 import 'package:divido/features/home/presentation/screens/widgets/property_card.dart';
+import 'package:divido/features/profile/presentation/cubits/favorites/favorites_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class BookMarksScreenBody extends StatelessWidget {
+class BookMarksScreenBody extends StatefulWidget {
   const BookMarksScreenBody({super.key});
+
+  @override
+  State<BookMarksScreenBody> createState() =>
+      _BookMarksScreenBodyState();
+}
+
+class _BookMarksScreenBodyState extends State<BookMarksScreenBody> {
+  late final FavoritesCubit favoritesCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    favoritesCubit = context.read<FavoritesCubit>();
+    favoritesCubit.getSavedProperties();
+  }
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 18.w),
-        child: Column(
-          children: [
-            SizedBox(height: 34.h),
-            const PropertyCard(issaved: true),
-            SizedBox(height: 62.h),
-            const PropertyCard(issaved: true),
-            SizedBox(height: 62.h),
-            const PropertyCard(issaved: true),
-            SizedBox(height: 62.h),
-          ],
+        child: BlocBuilder<FavoritesCubit, FavoritesState>(
+          builder: (context, state) {
+            return state is FavoritesSuccess
+                ? ListView.builder(
+                    itemCount: state.properties.length,
+                    itemBuilder: (context, index) {
+                      return PropertyCard(
+                        issaved: state.properties[index].isSaved,
+                        property: state.properties[index],
+                      );
+                    },
+                  )
+                : const SizedBox.shrink();
+          },
         ),
       ),
     );

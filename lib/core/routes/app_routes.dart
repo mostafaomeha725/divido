@@ -26,6 +26,7 @@ import 'package:divido/features/notification/presentation/screens/complete_accou
 import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/notification_screen.dart';
 import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
+import 'package:divido/features/profile/presentation/cubits/favorites/favorites_cubit.dart';
 import 'package:divido/features/profile/presentation/screen/Preferences_screen.dart';
 import 'package:divido/features/profile/presentation/screen/account_info_screen.dart';
 import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
@@ -65,7 +66,8 @@ import 'route_paths.dart';
 
 GlobalKey<NavigatorState>? navigatorKey = GlobalKey<NavigatorState>();
 
-final CustomGoRouterObserver customGoRouterObserver = CustomGoRouterObserver();
+final CustomGoRouterObserver customGoRouterObserver =
+    CustomGoRouterObserver();
 
 final routes = GoRouter(
   initialLocation: Routes.splashScreen,
@@ -342,9 +344,13 @@ final routes = GoRouter(
         return CustomTransitionPage(
           opaque: false,
           barrierColor: Colors.black.withValues(alpha: 0.5),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
+          transitionsBuilder:
+              (context, animation, secondaryAnimation, child) {
+                return FadeTransition(
+                  opacity: animation,
+                  child: child,
+                );
+              },
           child: FullImageViewerOverlay(
             images: args.images,
             initialImage: args.initialImage,
@@ -416,7 +422,10 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.bookMarksScreen,
       builder: (context, state) {
-        return BookMarksScreen();
+        return BlocProvider(
+          create: (context) => sl<FavoritesCubit>(),
+          child: BookMarksScreen(),
+        );
       },
     ),
     GoRoute(

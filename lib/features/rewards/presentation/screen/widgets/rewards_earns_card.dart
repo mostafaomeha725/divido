@@ -13,7 +13,8 @@ class RewardsEarnsCard extends StatelessWidget {
   final RewardsData rewardsData;
 
   String _getSafeAmount(int index) {
-    if (rewardsData.items != null && index < rewardsData.items.length) {
+    if (rewardsData.items.isNotEmpty &&
+        index < rewardsData.items.length) {
       return rewardsData.items[index].amount.toString();
     }
     return "0";
