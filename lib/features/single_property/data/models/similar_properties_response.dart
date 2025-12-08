@@ -3,7 +3,7 @@ import 'package:divido/features/home/presentation/data/model/property_response.d
 class SimilarPropertiesResponse {
   final bool success;
   final String message;
-  final Map<String, SimilarProperty> data;
+  final Map<String, Property> data;
   final Map<String, dynamic> errors;
   final Map<String, dynamic> meta;
 
@@ -16,10 +16,10 @@ class SimilarPropertiesResponse {
   });
 
   factory SimilarPropertiesResponse.fromJson(Map<String, dynamic> json) {
-    final Map<String, SimilarProperty> properties = {};
+    final Map<String, Property> properties = {};
     if (json['data'] != null) {
       json['data'].forEach((key, value) {
-        properties[key] = SimilarProperty.fromJson(value);
+        properties[key] = Property.fromJson(value);
       });
     }
 
@@ -47,7 +47,7 @@ class SimilarPropertiesResponse {
     };
   }
 
-  List<SimilarProperty> get propertiesList => data.values.toList();
+  List<Property> get propertiesList => data.values.toList();
 }
 
 class SimilarProperty {

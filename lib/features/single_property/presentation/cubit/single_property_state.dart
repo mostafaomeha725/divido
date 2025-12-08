@@ -52,7 +52,7 @@ final class FundingTimelineFailure extends SinglePropertyState {
 final class SimilarPropertiesLoading extends SinglePropertyState {}
 
 final class SimilarPropertiesSuccess extends SinglePropertyState {
-  final List<SimilarProperty> properties;
+  final List<Property> properties;
 
   const SimilarPropertiesSuccess({required this.properties});
 

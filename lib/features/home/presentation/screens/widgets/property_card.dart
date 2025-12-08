@@ -21,7 +21,11 @@ import 'package:go_router/go_router.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PropertyCard extends StatefulWidget {
-  const PropertyCard({super.key, this.issaved = false, this.property});
+  const PropertyCard({
+    super.key,
+    this.issaved = false,
+    this.property,
+  });
   final bool issaved;
   final Property? property;
 
@@ -74,7 +78,10 @@ class _PropertyCardState extends State<PropertyCard> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(color: const Color(0xFFE6E6E6), width: 1),
+            border: Border.all(
+              color: const Color(0xFFE6E6E6),
+              width: 1,
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,7 +98,9 @@ class _PropertyCardState extends State<PropertyCard> {
                         controller: _pageController,
                         children:
                             widget.property?.images
-                                .map((e) => AppImage(imageUrl: e.image))
+                                .map(
+                                  (e) => AppImage(imageUrl: e.image),
+                                )
                                 .toList() ??
                             [],
                       ),
@@ -104,7 +113,8 @@ class _PropertyCardState extends State<PropertyCard> {
                       assetName: widget.property?.strategy.icon ?? '',
                       backgroundColor: widget.property?.strategy.color
                           .toColor(),
-                      borderColor: widget.property?.strategy.color.toColor(),
+                      borderColor: widget.property?.strategy.color
+                          .toColor(),
                       text: widget.property?.strategy.title ?? '',
                       text2: '',
                     ),
@@ -113,16 +123,21 @@ class _PropertyCardState extends State<PropertyCard> {
                     top: 16.h,
                     right: 18.w,
                     child: BounceIt(
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          widget.property!.isSaved =
+                              !widget.property!.isSaved;
+                        });
+                      },
                       child: CircleAvatar(
                         backgroundColor: Colors.white,
                         radius: 16.r,
                         child: Icon(
-                          widget.issaved
+                          widget.property?.isSaved == true
                               ? Icons.bookmark
                               : Icons.bookmark_outline,
-                          color: widget.issaved
-                              ? const Color(0xffFF7000)
+                          color: widget.property?.isSaved == true
+                              ? Color(0xffFF7000)
                               : Colors.black,
                           size: 18.sp,
                         ),
@@ -142,7 +157,9 @@ class _PropertyCardState extends State<PropertyCard> {
                           dotWidth: 8.r,
                           spacing: 6.w,
                           activeDotColor: Colors.white,
-                          dotColor: Colors.white.withValues(alpha: 0.5),
+                          dotColor: Colors.white.withValues(
+                            alpha: 0.5,
+                          ),
                         ),
                       ),
                     ),
@@ -152,7 +169,10 @@ class _PropertyCardState extends State<PropertyCard> {
               12.verticalSpace,
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
-                child: AppText(widget.property?.title ?? '', style: font18w500),
+                child: AppText(
+                  widget.property?.title ?? '',
+                  style: font18w500,
+                ),
               ),
               4.verticalSpace,
               LocationTextPropertyCard(
@@ -169,13 +189,18 @@ class _PropertyCardState extends State<PropertyCard> {
                     bedrooms: 0,
                     location: '',
                     price: '',
-                    investmentTerm: widget.property?.investmentTerm ?? '',
+                    investmentTerm:
+                        widget.property?.investmentTerm ?? '',
                     totalReturn:
-                        widget.property?.yearlyInvestmentReturn.toString() ??
+                        widget.property?.yearlyInvestmentReturn
+                            .toString() ??
                         '0',
-                    netYield: widget.property?.netYield.toString() ?? '0',
+                    netYield:
+                        widget.property?.netYield.toString() ?? '0',
                     annualizedReturn:
-                        widget.property?.annualCapitalGrowth.toString() ?? '0',
+                        widget.property?.annualCapitalGrowth
+                            .toString() ??
+                        '0',
                     investors: '',
                     daysLeft: '',
                     funded: '',
@@ -195,7 +220,11 @@ class _PropertyCardState extends State<PropertyCard> {
                         ),
                       ),
                       TextSpan(
-                        text: widget.property?.price.toStringAsFixed(0) ?? '0',
+                        text:
+                            widget.property?.price.toStringAsFixed(
+                              0,
+                            ) ??
+                            '0',
                         style: font18w700.copyWith(
                           color: const Color(0xffFF7000),
                         ),
@@ -223,12 +252,17 @@ class _PropertyCardState extends State<PropertyCard> {
                     TagIconPropertyCard(
                       text2: ' ${S().investor}',
                       assetName: Assets.investors,
-                      text: widget.property?.investorCount.toString() ?? '0',
+                      text:
+                          widget.property?.investorCount.toString() ??
+                          '0',
                     ),
                     TagIconPropertyCard(
                       text2: ' ${S().daysLeft}',
                       text:
-                          widget.property?.daysLeft?.toStringAsFixed(0) ?? '0',
+                          widget.property?.daysLeft?.toStringAsFixed(
+                            0,
+                          ) ??
+                          '0',
                       assetName: Assets.clock,
                     ),
                     Row(

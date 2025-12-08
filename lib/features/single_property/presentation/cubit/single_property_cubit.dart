@@ -1,7 +1,7 @@
 import 'package:divido/core/extensions/extensions.dart';
 import 'package:divido/core/utils/easy_loading.dart';
+import 'package:divido/features/home/presentation/data/model/property_response.dart';
 import 'package:divido/features/single_property/data/models/funding_timeline_response.dart';
-import 'package:divido/features/single_property/data/models/similar_properties_response.dart';
 import 'package:divido/features/single_property/data/models/single_property_response.dart';
 import 'package:divido/features/single_property/data/repository/single_property_repository.dart';
 import 'package:equatable/equatable.dart';

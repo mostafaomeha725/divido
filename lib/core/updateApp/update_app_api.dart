@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import '/core/updateApp/update_app_dialog.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '/core/updateApp/update_app_dialog.dart';
 import 'update_app_model.dart';
 
 void checkIsUpdateAvailable() async {
@@ -19,6 +19,7 @@ void checkIsUpdateAvailable() async {
   //   });
 }
 
+// ignore: unused_element
 void _checkOS(UpdateAppModelData data) {
   if (Platform.isIOS) {
     _handleIPhoneUpdate(data);

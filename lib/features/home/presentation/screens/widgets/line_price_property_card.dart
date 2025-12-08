@@ -12,8 +12,6 @@ class LinePricePropertyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final progress = 90 / 100;
-
     return LayoutBuilder(
       builder: (context, constraints) {
         final totalWidth = constraints.maxWidth;

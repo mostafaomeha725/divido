@@ -40,10 +40,10 @@ class _SimilarPropertiesSectionState
                               alignment: Alignment.topCenter,
                               child: Padding(
                                 padding: EdgeInsets.only(right: 12.w),
-                                child: const PropertyCard(
-                                  // property: state.properties[index],
-                                  // issaved:
-                                  //     state.properties[index].isSaved,
+                                child: PropertyCard(
+                                  property: state.properties[index],
+                                  issaved:
+                                      state.properties[index].isSaved,
                                 ),
                               ),
                             ),
