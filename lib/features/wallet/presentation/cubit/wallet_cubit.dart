@@ -75,4 +75,7 @@ class WalletCubit extends Cubit<WalletState> {
       },
     );
   }
+
+  
+
 }

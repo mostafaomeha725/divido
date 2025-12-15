@@ -24,24 +24,22 @@ class _BookMarksScreenBodyState extends State<BookMarksScreenBody> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 18.w),
-        child: BlocBuilder<FavoritesCubit, FavoritesState>(
-          builder: (context, state) {
-            return state is FavoritesSuccess
-                ? ListView.builder(
-                    itemCount: state.properties.length,
-                    itemBuilder: (context, index) {
-                      return PropertyCard(
-                        issaved: state.properties[index].isSaved,
-                        property: state.properties[index],
-                      );
-                    },
-                  )
-                : const SizedBox.shrink();
-          },
-        ),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 18.w),
+      child: BlocBuilder<FavoritesCubit, FavoritesState>(
+        builder: (context, state) {
+          return state is FavoritesSuccess
+              ? ListView.builder(
+                  itemCount: state.properties.length,
+                  itemBuilder: (context, index) {
+                    return PropertyCard(
+                      issaved: state.properties[index].isSaved,
+                      property: state.properties[index],
+                    );
+                  },
+                )
+              : const SizedBox.shrink();
+        },
       ),
     );
   }
