@@ -73,3 +73,4 @@ class InvestmentAmountSuccessfulSheetScreenBody extends StatelessWidget {
     );
   }
 }
+

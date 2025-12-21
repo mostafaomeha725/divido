@@ -1,9 +1,11 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/single_property/presentation/screens/investment_amount_successful_sheet_screen.dart';
 import 'package:divido/features/single_property/presentation/widgets/amount_and_most_popular.dart';
 import 'package:divido/features/single_property/presentation/widgets/details_investment_calcaulator.dart';
 import 'package:divido/features/single_property/presentation/widgets/payment_method_section_default.dart';
+import 'package:divido/features/wallet/presentation/screens/webview_pay_screen.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,6 +33,7 @@ class _InvestmentAmountSheetScreenBodyState
   @override
   void initState() {
     super.initState();
+    context.read<InvestmentCubit>().selectPaymentMethod(S().wallet);
     investmentCubit = context.read<InvestmentCubit>();
   }
 
@@ -40,6 +43,25 @@ class _InvestmentAmountSheetScreenBodyState
       listener: (context, state) {
         if (state is InvestWalletSuccess) {
           Navigator.pop(context);
+          InvestmentAmountSuccessfulSheetScreen.investmentAmountSuccessfulSheetScreen(
+            context: context,
+          );
+        }
+        if (state is InvestCardSuccess) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) {
+                return WebviewPayScreen(
+                  redirectUrl: state.data.redirectUrl ?? '',
+                );
+              },
+            ),
+          ).then((value) {
+            if (context.mounted) {
+              Navigator.pop(context);
+            }
+          });
         }
       },
       child: Padding(
@@ -72,9 +94,6 @@ class _InvestmentAmountSheetScreenBodyState
                   investmentCubit.invest(
                     propertyId: int.parse(widget.propertyId),
                   );
-                  // InvestmentAmountSuccessfulSheetScreen.investmentAmountSuccessfulSheetScreen(
-                  //   context: context,
-                  // );
                 },
                 color: const Color(0XFFFF7000),
               ),

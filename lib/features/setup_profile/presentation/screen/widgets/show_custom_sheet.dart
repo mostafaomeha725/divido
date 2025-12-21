@@ -6,7 +6,7 @@ class ShowCustomBottomSheet {
   static Future<void> showCustomBottomSheet({
     required BuildContext context,
     required Widget widgets,
-    required VoidCallback onPressed,
+    VoidCallback? onPressed,
     Color? barrierColor,
     String? doneText,
     Color? doneColor,
@@ -18,29 +18,32 @@ class ShowCustomBottomSheet {
       barrierColor: barrierColor,
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(20.r),
+        ),
       ),
       builder: (BuildContext context) {
         Widget content = Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Padding(
-              padding: EdgeInsets.only(right: 16.w, top: 8.h),
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: onPressed,
-                  child: Text(
-                    doneText ?? S().done,
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
-                      color: doneColor ?? Colors.blue,
+            if (onPressed != null)
+              Padding(
+                padding: EdgeInsets.only(right: 16.w, top: 8.h),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: onPressed,
+                    child: Text(
+                      doneText ?? S().done,
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w700,
+                        color: doneColor ?? Colors.blue,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
             widgets,
           ],
         );
