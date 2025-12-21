@@ -2,8 +2,11 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/button_left_icon.dart';
+import 'package:divido/features/wallet/data/model/deposite_args.dart';
+import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,21 +28,32 @@ class BalanceCardButton extends StatelessWidget {
           Expanded(
             child: ButtonLeftIcon.icon(
               onPressed: () {
-                GoRouter.of(context).push(Routes.depositScreen, extra: price);
+                GoRouter.of(context).push(
+                  Routes.depositScreen,
+                  extra: DepositArgs(
+                    amount: price,
+                    walletCubit: context.read<WalletCubit>(),
+                  ),
+                );
               },
               text: S().deposit,
               textSize: 16.sp,
               textWeight: FontWeight.w400,
               color: const Color(0xffFF7000),
               height: 52.h,
-              child: AppSVG(assetName: Assets.withdrawal, color: Colors.white),
+              child: AppSVG(
+                assetName: Assets.withdrawal,
+                color: Colors.white,
+              ),
             ),
           ),
           SizedBox(width: 16.w),
           Expanded(
             child: ButtonLeftIcon.icon(
               onPressed: () {
-                GoRouter.of(context).push(Routes.withdrawScreen, extra: price);
+                GoRouter.of(
+                  context,
+                ).push(Routes.withdrawScreen, extra: price);
               },
               text: S().withdraw,
               textColor: const Color(0xffFF7000),

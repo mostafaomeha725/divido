@@ -7,17 +7,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class WithdrawalAmountWidget extends StatefulWidget {
-  const WithdrawalAmountWidget({super.key});
+  const WithdrawalAmountWidget({super.key, required this.onSelect});
+
+  final Function(int? amount) onSelect;
 
   @override
-  State<WithdrawalAmountWidget> createState() => _WithdrawalAmountWidgetState();
+  State<WithdrawalAmountWidget> createState() =>
+      _WithdrawalAmountWidgetState();
 }
 
-class _WithdrawalAmountWidgetState extends State<WithdrawalAmountWidget> {
+class _WithdrawalAmountWidgetState
+    extends State<WithdrawalAmountWidget> {
   final TextEditingController _controller = TextEditingController();
   int? selectedAmount;
 
-  final List<int> amounts = [250, 500, 1000, 1500];
+  final List<int> amounts = [250, 500, 1000, 5000];
 
   @override
   Widget build(BuildContext context) {
@@ -25,14 +29,20 @@ class _WithdrawalAmountWidgetState extends State<WithdrawalAmountWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppFormField(
+          onChanged: (value) {
+            widget.onSelect(int.tryParse(value));
+          },
           controller: _controller,
           hintText: '0.00',
           keyboardType: TextInputType.number,
-          readOnly: selectedAmount != null,
+          // readOnly: selectedAmount != null,
           fillColor: const Color(0xffEDEDED),
           suffixIcon: Padding(
             padding: EdgeInsets.only(right: 12.w, top: 14.h),
-            child: Text('EGP', style: font16w500.copyWith(color: Colors.grey)),
+            child: Text(
+              'EGP',
+              style: font16w500.copyWith(color: Colors.grey),
+            ),
           ),
         ),
         SizedBox(height: 10.h),
@@ -47,6 +57,7 @@ class _WithdrawalAmountWidgetState extends State<WithdrawalAmountWidget> {
           onSelect: (value) {
             setState(() {
               selectedAmount = value;
+              widget.onSelect(value);
               if (value == null) {
                 _controller.clear();
               } else {

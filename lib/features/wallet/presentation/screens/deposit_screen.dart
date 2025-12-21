@@ -1,7 +1,11 @@
 import 'package:divido/features/setup_profile/presentation/screen/widgets/appbar_profile.dart';
+import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
+import 'package:divido/features/wallet/presentation/screens/webview_pay_screen.dart';
 import 'package:divido/features/wallet/presentation/widgets/deposit_screen_body.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class DepositScreen extends StatelessWidget {
   const DepositScreen({super.key, required this.price});
@@ -9,12 +13,36 @@ class DepositScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: AppbarProfile(text: S().deposit, iswidget: false),
+    return BlocListener<WalletCubit, WalletState>(
+      listenWhen: (previous, current) => current is DepositSuccess,
+      listener: (context, state) {
+        if (state is DepositSuccess) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) {
+                return WebviewPayScreen(
+                  redirectUrl: state.redirectUrl,
+                );
+              },
+            ),
+          ).then((value) {
+            if (context.mounted) {
+              context.read<WalletCubit>().getWalletData();
+              if (value == true) {
+                context.pop();
+              }
+            }
+          });
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          title: AppbarProfile(text: S().deposit, iswidget: false),
+        ),
+        body: DepositScreenBody(price: price),
       ),
-      body: DepositScreenBody(price: price),
     );
   }
 }

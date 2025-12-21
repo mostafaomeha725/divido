@@ -41,14 +41,15 @@ import 'package:divido/features/setup_profile/presentation/screen/personal_infor
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_front_id.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_method.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_passport_screen.dart';
+import 'package:divido/features/single_property/data/models/full_image_viewer_args.dart';
 import 'package:divido/features/single_property/presentation/cubit/single_property_cubit.dart';
 import 'package:divido/features/single_property/presentation/screens/financial_breakdown_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/property_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/virtual_tour_screen.dart';
 import 'package:divido/features/single_property/presentation/widgets/full_image_viewer_overlay.dart';
-import 'package:divido/features/single_property/data/models/full_image_viewer_args.dart';
 import 'package:divido/features/splash/presentation/screen/on_boarding_screen.dart';
 import 'package:divido/features/splash/presentation/screen/splash_screen.dart';
+import 'package:divido/features/wallet/data/model/deposite_args.dart';
 import 'package:divido/features/wallet/presentation/screens/add_new_bank_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/add_new_card_screen.dart';
 import 'package:divido/features/wallet/presentation/screens/all_transactions_screen.dart';
@@ -302,9 +303,12 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.depositScreen,
       builder: (context, state) {
-        final price = state.extra as String;
+        final args = state.extra as DepositArgs;
 
-        return DepositScreen(price: price);
+        return BlocProvider.value(
+          value: args.walletCubit,
+          child: DepositScreen(price: args.amount.toString()),
+        );
       },
     ),
     GoRoute(

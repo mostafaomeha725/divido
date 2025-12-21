@@ -32,7 +32,11 @@ class WithdrawScreenBody extends StatelessWidget {
               style: font32w700.copyWith(color: const Color(0xffFF7000)),
             ),
             SizedBox(height: 32.h),
-            WithdrawalAmountWidget(),
+            WithdrawalAmountWidget(
+              onSelect: (amount) {
+                print(amount);
+              },
+            ),
             SizedBox(height: 14.h),
             AppText(S().chooseCard, style: font18w400),
             SizedBox(height: 12.h),

@@ -46,3 +46,21 @@ class AllTransactionsFailure extends WalletState {
   @override
   List<Object> get props => [message];
 }
+
+class DepositSuccess extends WalletState {
+  final String redirectUrl;
+
+  const DepositSuccess({required this.redirectUrl});
+
+  @override
+  List<Object> get props => [redirectUrl];
+}
+
+class DepositFailure extends WalletState {
+  final String message;   
+
+  const DepositFailure({required this.message});
+
+  @override
+  List<Object> get props => [message];
+}
