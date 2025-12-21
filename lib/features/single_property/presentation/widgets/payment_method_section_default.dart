@@ -7,8 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PaymentMethodSectionDefault extends StatefulWidget {
-  const PaymentMethodSectionDefault({super.key, this.istrue = true});
+  const PaymentMethodSectionDefault({
+    super.key,
+    this.istrue = true,
+    this.onSelected,
+  });
   final bool istrue;
+  final Function(String)? onSelected;
   @override
   State<PaymentMethodSectionDefault> createState() =>
       _PaymentMethodSectionDefaultState();
@@ -37,6 +42,7 @@ class _PaymentMethodSectionDefaultState
             subtitle: S().defaultText,
             isSelected: selectedMethod == S().wallet,
             onTap: () {
+              widget.onSelected?.call(S().wallet);
               setState(() {
                 selectedMethod = S().wallet;
               });
@@ -46,9 +52,12 @@ class _PaymentMethodSectionDefaultState
           PaymentOptionSelectionMethod(
             assetName: Assets.creditcard,
             title: S().masterCard,
-            subtitle: "********365",
+            subtitle: "",
+
+            // subtitle: "********365",
             isSelected: selectedMethod == S().card,
             onTap: () {
+              widget.onSelected?.call(S().card);
               setState(() {
                 selectedMethod = S().card;
               });

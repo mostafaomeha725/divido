@@ -78,6 +78,7 @@ class _PropertyScreenBodyState extends State<PropertyScreenBody> {
                   onPressed: () {
                     InvestmentAmountSheetScreen.investmentAmountSheetScreen(
                       context: context,
+                      propertyId: widget.propertyId,
                     );
                   },
                 ),

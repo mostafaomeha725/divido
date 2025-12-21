@@ -95,12 +95,13 @@ class SinglePropertyCubit extends Cubit<SinglePropertyState> {
             properties: result.getRight()!.propertiesList,
           ),
         );
-      } else {
-        final errorMessage =
-            result.getRight()?.message ?? 'An error occurred';
-        showError(errorMessage);
-        emit(SimilarPropertiesFailure(message: errorMessage));
       }
+      // else {
+      // final errorMessage =
+      // result.getRight()?.message ?? 'An error occurred';
+      // showError(errorMessage);
+      // emit(SimilarPropertiesFailure(message: errorMessage));
+      // }
     } else {
       final errorMessage =
           result.getLeft()?.message ?? 'An error occurred';

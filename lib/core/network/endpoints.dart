@@ -39,5 +39,8 @@ class EndPoints {
   /// Deposit endpoints
   static const String deposit = 'payments/deposit-intent';
 
-  
+  /// Investment endpoints
+  static const String investments = 'investments';
+  static const String calculateReturns =
+      'investments/calculate-returns';
 }

@@ -2,16 +2,19 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/single_property/presentation/cubit/investment_cubit.dart';
 import 'package:divido/features/single_property/presentation/widgets/price_card_most_popular.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AmountAndMostPopular extends StatefulWidget {
   const AmountAndMostPopular({super.key, this.isinvestment = true});
   final bool isinvestment;
   @override
-  State<AmountAndMostPopular> createState() => _AmountAndMostPopularState();
+  State<AmountAndMostPopular> createState() =>
+      _AmountAndMostPopularState();
 }
 
 class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
@@ -19,10 +22,17 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
   final int step = 25000;
   final List<int> presetAmounts = [25000, 50000, 100000, 150000];
 
+  @override
+  void initState() {
+    super.initState();
+    context.read<InvestmentCubit>().setAmount(selectedAmount);
+  }
+
   void increaseAmount() {
     setState(() {
       selectedAmount += step;
     });
+    context.read<InvestmentCubit>().setAmount(selectedAmount);
   }
 
   void decreaseAmount() {
@@ -31,6 +41,7 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
         selectedAmount -= step;
       }
     });
+    context.read<InvestmentCubit>().setAmount(selectedAmount);
   }
 
   @override
@@ -38,7 +49,10 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
     return Column(
       children: [
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: 16.w,
+            vertical: 12.h,
+          ),
           decoration: BoxDecoration(
             color: const Color(0xfff7f7f7),
             border: Border.all(color: const Color(0xffDCDCDC)),
@@ -67,7 +81,10 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
               ),
               Padding(
                 padding: EdgeInsets.only(top: 8.h),
-                child: AppText(selectedAmount.toString(), style: font26w700),
+                child: AppText(
+                  selectedAmount.toString(),
+                  style: font26w700,
+                ),
               ),
               GestureDetector(
                 onTap: increaseAmount,
@@ -101,6 +118,9 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
                       setState(() {
                         selectedAmount = value ?? 0;
                       });
+                      context.read<InvestmentCubit>().setAmount(
+                        selectedAmount,
+                      );
                     },
                   ),
                 ],
@@ -113,7 +133,10 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
   Widget _buildCounterButton(IconData icon) {
     return Container(
       padding: EdgeInsets.all(6.w),
-      decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+      decoration: BoxDecoration(
+        color: Colors.black,
+        shape: BoxShape.circle,
+      ),
       child: Icon(icon, color: Colors.white, size: 24.sp),
     );
   }

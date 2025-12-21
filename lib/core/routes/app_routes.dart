@@ -42,6 +42,7 @@ import 'package:divido/features/setup_profile/presentation/screen/personal_infor
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_method.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_verification_passport_screen.dart';
 import 'package:divido/features/single_property/data/models/full_image_viewer_args.dart';
+import 'package:divido/features/single_property/presentation/cubit/investment_cubit.dart';
 import 'package:divido/features/single_property/presentation/cubit/single_property_cubit.dart';
 import 'package:divido/features/single_property/presentation/screens/financial_breakdown_screen.dart';
 import 'package:divido/features/single_property/presentation/screens/property_screen.dart';
@@ -334,8 +335,13 @@ final routes = GoRouter(
       builder: (context, state) {
         final propertyId = state.extra as String;
 
-        return BlocProvider(
-          create: (context) => sl<SinglePropertyCubit>(),
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (context) => sl<SinglePropertyCubit>(),
+            ),
+            BlocProvider(create: (context) => sl<InvestmentCubit>()),
+          ],
           child: PropertyScreen(propertyId: propertyId),
         );
       },
