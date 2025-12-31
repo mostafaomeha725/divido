@@ -45,7 +45,7 @@ class WalletAppbar extends StatelessWidget {
 
                 child: InkWell(
                   onTap: () {
-                    // context.read<CurrenciesCubit>().getCurrencies();
+                    context.read<CurrenciesCubit>().getCurrencies();
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 12.w),
