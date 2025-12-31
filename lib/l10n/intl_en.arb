@@ -462,8 +462,13 @@
 "addNewBankAccount": "Add New Bank Account",
 "minimumAmount": "Minimum 100.00EGP",
 "currents": "Current",
-"chooseCard": "Choose Card",
-"amountStillOpen": "This is the amount still open for investment.\nYou can invest any part of it before it's fully funded."
-
-
+    "chooseCard": "Choose Card",
+    "amountStillOpen": "This is the amount still open for investment.\nYou can invest any part of it before it's fully funded.",
+    "fullNameRequired": "Full name is required",
+    "emailRequired": "Email is required",
+    "invalidEmail": "Invalid email",
+    "phoneNumberRequired": "Phone number is required",
+    "invalidPhoneNumber": "Invalid phone number",
+    "passwordRequired": "Password is required",
+    "passwordDoesNotMeetRequirements": "Password does not meet the requirements"
 }

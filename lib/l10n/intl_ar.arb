@@ -467,7 +467,12 @@
   "minimumAmount": "الحد الأدنى 100.00 جنيه",
   "currents": "الحالي",
   "chooseCard": "اختر بطاقة",
-  "amountStillOpen": "هذا هو المبلغ المتاح للاستثمار.\nيمكنك استثمار أي جزء منه قبل أن يتم تمويله بالكامل."
-
+  "amountStillOpen": "هذا هو المبلغ المتاح للاستثمار.\nيمكنك استثمار أي جزء منه قبل أن يتم تمويله بالكامل.",
+  "fullNameRequired": "الاسم الكامل مطلوب",
+  "emailRequired": "البريد الإلكتروني مطلوب",
+  "invalidEmail": "بريد إلكتروني غير صالح",
+  "phoneNumberRequired": "رقم الهاتف مطلوب",
+  "invalidPhoneNumber": "رقم هاتف غير صالح",
+  "passwordRequired": "كلمة المرور مطلوبة",
+  "passwordDoesNotMeetRequirements": "كلمة المرور لا تستوفي المتطلبات"
 }
-  

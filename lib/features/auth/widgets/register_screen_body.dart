@@ -251,37 +251,37 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
 
   bool _isFormValid() {
     if (fullnameController.text.isEmpty) {
-      showError('Full name is required');
+      showError(S.of(context).fullNameRequired);
       return false;
     }
     if (emailController.text.isEmpty) {
-      showError('Email is required');
+      showError(S.of(context).emailRequired);
       return false;
     }
     if (!Validators.isValidEmail(emailController.text)) {
-      showError('Invalid email');
+      showError(S.of(context).invalidEmail);
       return false;
     }
 
     if (phoneController.text.isEmpty) {
-      showError('Phone number is required');
+      showError(S.of(context).phoneNumberRequired);
       return false;
     }
     if (!Validators.isPhoneNumberValid(
       phoneController.text,
       countryCode,
     )) {
-      showError('Invalid phone number');
+      showError(S.of(context).invalidPhoneNumber);
       return false;
     }
     if (passwordController.text.isEmpty) {
-      showError('Password is required');
+      showError(S.of(context).passwordRequired);
       return false;
     }
     if (Validators.getPasswordValidationErrors(
       passwordController.text,
     ).isNotEmpty) {
-      showError('Password does not meet the requirements');
+      showError(S.of(context).passwordDoesNotMeetRequirements);
       return false;
     }
 
