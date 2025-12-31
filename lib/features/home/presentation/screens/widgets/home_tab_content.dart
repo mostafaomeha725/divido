@@ -12,7 +12,7 @@ class HomeTabContent extends StatelessWidget {
   Widget build(BuildContext context) {
     switch (selectedIndex) {
       case 0:
-        return const AvailableSectionContent();
+        return const AvailableSectionContent(selectedIndex: 0);
       case 1:
         return const FundedSectionContent();
       case 2:

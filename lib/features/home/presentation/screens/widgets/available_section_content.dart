@@ -9,9 +9,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class AvailableSectionContent extends StatelessWidget {
-  const AvailableSectionContent({super.key});
+class AvailableSectionContent extends StatefulWidget {
+  const AvailableSectionContent({
+    super.key,
+    required this.selectedIndex,
+  });
+  final int selectedIndex;
 
+  @override
+  State<AvailableSectionContent> createState() =>
+      _AvailableSectionContentState();
+}
+
+class _AvailableSectionContentState
+    extends State<AvailableSectionContent> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -102,12 +113,16 @@ class AvailableSectionContent extends StatelessWidget {
 
       return Column(
         children: state.properties.map((property) {
-          return Column(
-            children: [
-              PropertyCard(property: property),
-              SizedBox(height: 16.h),
-            ],
-          );
+          if (widget.selectedIndex == 0 && property.isActive) {
+            return PropertyCard(property: property);
+          }
+          if (widget.selectedIndex == 1 && property.isFunded) {
+            return PropertyCard(property: property);
+          }
+          if (widget.selectedIndex == 2 && !property.isActive) {
+            return PropertyCard(property: property);
+          }
+          return SizedBox.shrink();
         }).toList(),
       );
     }

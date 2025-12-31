@@ -1,9 +1,10 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/home/presentation/screens/widgets/home_tab_content.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'available_section_content.dart';
 
 class HomeTabSection extends StatefulWidget {
   const HomeTabSection({super.key});
@@ -63,7 +64,8 @@ class _HomeTabSectionState extends State<HomeTabSection> {
               );
             }),
           ),
-          HomeTabContent(selectedIndex: selectedIndex),
+          AvailableSectionContent(selectedIndex: selectedIndex),
+          // HomeTabContent(selectedIndex: selectedIndex),
         ],
       ),
     );

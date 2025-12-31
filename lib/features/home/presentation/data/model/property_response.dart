@@ -60,6 +60,7 @@ class Property {
   final String? deadline;
   final double? daysLeft;
   final bool isFunded;
+  final bool isActive;
   bool isSaved;
   final int investorCount;
   final PropertyStatus status;
@@ -83,6 +84,7 @@ class Property {
     this.deadline,
     this.daysLeft,
     required this.isFunded,
+    required this.isActive,
     this.isSaved = false,
     required this.investorCount,
     required this.status,
@@ -109,6 +111,7 @@ class Property {
       deadline: json['deadline'],
       daysLeft: json['days_left']?.toDouble(),
       isFunded: json['is_funded'] ?? false,
+      isActive: json['is_active'] ?? false,
       isSaved: json['is_saved'] ?? false,
       investorCount: json['investor_count'] ?? 0,
       status: PropertyStatus.fromJson(json['status'] ?? {}),
