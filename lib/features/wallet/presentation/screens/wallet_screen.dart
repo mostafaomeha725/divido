@@ -1,4 +1,5 @@
 import 'package:divido/core/di/services_locator.dart';
+import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
 import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:divido/features/wallet/presentation/widgets/wallet_tab_section.dart';
 import 'package:flutter/material.dart';
@@ -9,8 +10,13 @@ class WalletScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => sl<WalletCubit>()..getWalletData(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => sl<WalletCubit>()..getWalletData(),
+        ),
+        BlocProvider(create: (context) => sl<CurrenciesCubit>()),
+      ],
       child: BlocBuilder<WalletCubit, WalletState>(
         builder: (context, state) {
           if (state is WalletLoading) {
@@ -20,7 +26,7 @@ class WalletScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text('Error: ${state.message}'),
+                  Text('Error: //${state.message}'),
                   ElevatedButton(
                     onPressed: () {
                       context.read<WalletCubit>().getWalletData();

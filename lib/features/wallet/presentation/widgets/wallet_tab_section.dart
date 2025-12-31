@@ -9,6 +9,7 @@ import 'package:divido/features/wallet/presentation/widgets/deposit_withdrawl_ca
 import 'package:divido/features/wallet/presentation/widgets/latest_activity_card.dart';
 import 'package:divido/features/wallet/presentation/widgets/protecting_financial_card.dart';
 import 'package:divido/features/wallet/presentation/widgets/title_activity.dart';
+import 'package:divido/features/wallet/presentation/widgets/wallet_appbar.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,91 +22,112 @@ class WalletTabSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          DepositWithdrawlCard(walletData: walletData),
-          SizedBox(height: 26.h),
+    return Column(
+      children: [
+        AppBar(
+          backgroundColor: Color(0XFFEBEBEB),
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          automaticallyImplyLeading: false,
+          title: WalletAppbar(currency: walletData?.currency),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                DepositWithdrawlCard(walletData: walletData),
+                SizedBox(height: 26.h),
 
-          const ProtectingFinancialCard(),
-          SizedBox(height: 32.h),
+                const ProtectingFinancialCard(),
+                SizedBox(height: 32.h),
 
-          const TitleActivity(),
-          SizedBox(height: 10.h),
+                const TitleActivity(),
+                SizedBox(height: 10.h),
 
-          // Display recent transactions from API
-          if (walletData?.recentTransactions.isNotEmpty == true)
-            ...walletData!.recentTransactions.map(
-              (transaction) => LatestActivityCard(
-                amount: transaction.amount.toStringAsFixed(2),
-                date: transaction.transactionDate,
-                type: transaction.type,
-                isDeposit:
-                    transaction.type.toLowerCase() != 'withdraw',
-              ),
-            )
-          else
-            // Show placeholder when no transactions
-            const Text('No transactions yet'),
+                // Display recent transactions from API
+                if (walletData?.recentTransactions.isNotEmpty == true)
+                  ...walletData!.recentTransactions.map(
+                    (transaction) => LatestActivityCard(
+                      amount: transaction.amount.toStringAsFixed(2),
+                      date: transaction.transactionDate,
+                      type: transaction.type,
+                      isDeposit:
+                          transaction.type.toLowerCase() !=
+                          'withdraw',
+                    ),
+                  )
+                else
+                  // Show placeholder when no transactions
+                  const Text('No transactions yet'),
 
-          if (walletData?.recentTransactions.isNotEmpty == true)
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 16.w,
-                vertical: 12.h,
-              ),
-              child: AppButton(
-                text: S().viewAllTransactions,
-                onPressed: () {
-                  GoRouter.of(
-                    context,
-                  ).push(Routes.allTransactionsScreen);
-                },
-                color: const Color(0xfffff1e5),
-                borderColor: const Color(0xffFF7000),
-                textColor: const Color(0xffFF7000),
-                textWeight: FontWeight.w500,
-                textSize: 18.sp,
-              ),
+                if (walletData?.recentTransactions.isNotEmpty == true)
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 12.h,
+                    ),
+                    child: AppButton(
+                      text: S().viewAllTransactions,
+                      onPressed: () {
+                        GoRouter.of(
+                          context,
+                        ).push(Routes.allTransactionsScreen);
+                      },
+                      color: const Color(0xfffff1e5),
+                      borderColor: const Color(0xffFF7000),
+                      textColor: const Color(0xffFF7000),
+                      textWeight: FontWeight.w500,
+                      textSize: 18.sp,
+                    ),
+                  ),
+
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 16.h,
+                  ),
+                  child: AppText(S().myCards, style: font18w700),
+                ),
+
+                AddedNewCard(
+                  text: S().addCardInfo,
+                  onpressed: () {
+                    GoRouter.of(
+                      context,
+                    ).push(Routes.addNewCardScreen);
+                  },
+                  textbutton: S().addNewCard,
+                  assetName: Assets.creditcard,
+                ),
+
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 16.h,
+                  ),
+                  child: AppText(
+                    S().myBankAccounts,
+                    style: font18w700,
+                  ),
+                ),
+
+                AddedNewCard(
+                  text: S().addBankInfo,
+                  textbutton: S().addNewBankAccount,
+                  assetName: Assets.bank,
+                  onpressed: () {
+                    GoRouter.of(
+                      context,
+                    ).push(Routes.addNewBankScreen);
+                  },
+                ),
+
+                SizedBox(height: 22.h),
+              ],
             ),
-
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 16.h,
-            ),
-            child: AppText(S().myCards, style: font18w700),
           ),
-
-          AddedNewCard(
-            text: S().addCardInfo,
-            onpressed: () {
-              GoRouter.of(context).push(Routes.addNewCardScreen);
-            },
-            textbutton: S().addNewCard,
-            assetName: Assets.creditcard,
-          ),
-
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 16.h,
-            ),
-            child: AppText(S().myBankAccounts, style: font18w700),
-          ),
-
-          AddedNewCard(
-            text: S().addBankInfo,
-            textbutton: S().addNewBankAccount,
-            assetName: Assets.bank,
-            onpressed: () {
-              GoRouter.of(context).push(Routes.addNewBankScreen);
-            },
-          ),
-
-          SizedBox(height: 22.h),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
