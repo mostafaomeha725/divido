@@ -101,12 +101,10 @@ class AvailableSectionContent extends StatelessWidget {
       }
 
       return Column(
-        children: state.properties.take(3).map((property) {
+        children: state.properties.map((property) {
           return Column(
             children: [
-              PropertyCard(
-                property: property
-              ),
+              PropertyCard(property: property),
               SizedBox(height: 16.h),
             ],
           );
