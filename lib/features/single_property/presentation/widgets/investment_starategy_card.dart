@@ -1,5 +1,5 @@
 import 'package:divido/core/theme/styles.dart';
-import 'package:divido/core/widgets/app_svg.dart';
+import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/single_property/data/models/single_property_response.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +35,7 @@ class InvestmentStrategyCard extends StatelessWidget {
         top: isdetails ? 25.h : 12.h,
         right: isdetails ? 13.w : 22.w,
         left: isdetails ? 25.w : 22.w,
-        bottom: isdetails ? 45.h : 12.h,
+        bottom: isdetails ? 25.h : 12.h,
       ),
       decoration: BoxDecoration(
         color: colorImage,
@@ -63,17 +63,22 @@ class InvestmentStrategyCard extends StatelessWidget {
                   ],
                 ),
               ),
+              SizedBox(width: 5.w),
               Container(
                 padding: EdgeInsets.all(10.r),
                 decoration: BoxDecoration(
                   color: colorImage,
                   shape: BoxShape.circle,
                 ),
-                child: AppSVG(assetName: assetName, width: 43.w, height: 43.h),
+                child: AppImage(
+                  imageUrl: assetName,
+                  width: 70.w,
+                  height: 70.h,
+                ),
               ),
             ],
           ),
-          20.verticalSpace,
+          10.verticalSpace,
           if (isdetails)
             Container(
               padding: EdgeInsets.symmetric(
@@ -105,9 +110,11 @@ class InvestmentStrategyCard extends StatelessWidget {
                     ],
                   );
                 },
-
                 separatorBuilder: (context, index) {
-                  return Divider(height: 20.h, color: const Color(0xFFDCDCDC));
+                  return Divider(
+                    height: 20.h,
+                    color: const Color(0xFFDCDCDC),
+                  );
                 },
                 itemCount: lists.length,
                 shrinkWrap: true,
