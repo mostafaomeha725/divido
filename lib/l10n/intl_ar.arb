@@ -474,5 +474,6 @@
   "phoneNumberRequired": "رقم الهاتف مطلوب",
   "invalidPhoneNumber": "رقم هاتف غير صالح",
   "passwordRequired": "كلمة المرور مطلوبة",
-  "passwordDoesNotMeetRequirements": "كلمة المرور لا تستوفي المتطلبات"
+  "passwordDoesNotMeetRequirements": "كلمة المرور لا تستوفي المتطلبات",
+  "noSavedProperties": "لا يوجد عقارات محفوظة"
 }

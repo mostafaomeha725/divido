@@ -1,5 +1,7 @@
+import 'package:divido/core/theme/styles.dart';
 import 'package:divido/features/home/presentation/screens/widgets/property_card.dart';
 import 'package:divido/features/profile/presentation/cubits/favorites/favorites_cubit.dart';
+import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,15 +31,22 @@ class _BookMarksScreenBodyState extends State<BookMarksScreenBody> {
       child: BlocBuilder<FavoritesCubit, FavoritesState>(
         builder: (context, state) {
           return state is FavoritesSuccess
-              ? ListView.builder(
-                  itemCount: state.properties.length,
-                  itemBuilder: (context, index) {
-                    return PropertyCard(
-                      issaved: state.properties[index].isSaved,
-                      property: state.properties[index],
-                    );
-                  },
-                )
+              ? state.properties.isEmpty
+                    ? Center(
+                        child: Text(
+                          S().noSavedProperties,
+                          style: font16w500,
+                        ),
+                      )
+                    : ListView.builder(
+                        itemCount: state.properties.length,
+                        itemBuilder: (context, index) {
+                          return PropertyCard(
+                            issaved: state.properties[index].isSaved,
+                            property: state.properties[index],
+                          );
+                        },
+                      )
               : const SizedBox.shrink();
         },
       ),
