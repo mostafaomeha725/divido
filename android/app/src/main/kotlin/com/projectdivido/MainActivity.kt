@@ -1,4 +1,4 @@
-package com.divido.divido
+package com.projectdivido
 
 import io.flutter.embedding.android.FlutterActivity
 
