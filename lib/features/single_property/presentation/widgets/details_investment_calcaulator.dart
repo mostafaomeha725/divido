@@ -9,10 +9,15 @@ class DetailsInvestmentCalculator extends StatelessWidget {
     super.key,
     this.isSheet = false,
     this.isCongratulation = false,
+    required this.projectedValue,
+    required this.annualIncome,
   });
 
   final bool isSheet;
   final bool isCongratulation;
+
+  final String projectedValue;
+  final String annualIncome;
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +29,14 @@ class DetailsInvestmentCalculator extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: isSheet
-            ? (isCongratulation ? Colors.white : const Color(0xfff7f7f7))
+            ? (isCongratulation
+                  ? Colors.white
+                  : const Color(0xfff7f7f7))
             : Colors.white,
         borderRadius: BorderRadius.circular(16.r),
-        border: isSheet ? null : Border.all(color: Colors.grey.shade300),
+        border: isSheet
+            ? null
+            : Border.all(color: Colors.grey.shade300),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,8 +46,10 @@ class DetailsInvestmentCalculator extends StatelessWidget {
             children: [
               AppText(S().projectedValue, style: font14w400),
               AppText(
-                "6,889EGP",
-                style: font16w700.copyWith(color: const Color(0xff1FC16B)),
+                "$projectedValue EGP",
+                style: font16w700.copyWith(
+                  color: const Color(0xff1FC16B),
+                ),
               ),
             ],
           ),
@@ -50,12 +61,18 @@ class DetailsInvestmentCalculator extends StatelessWidget {
                 children: [
                   AppText(S().annualIncome, style: font14w400),
                   SizedBox(width: 8.w),
-                  Icon(Icons.info_outline, size: 18.sp, color: Colors.grey),
+                  Icon(
+                    Icons.info_outline,
+                    size: 18.sp,
+                    color: Colors.grey,
+                  ),
                 ],
               ),
               AppText(
-                "240 EGP",
-                style: font16w400.copyWith(color: const Color(0xff66645E)),
+                "$annualIncome EGP",
+                style: font16w400.copyWith(
+                  color: const Color(0xff66645E),
+                ),
               ),
             ],
           ),
@@ -66,14 +83,23 @@ class DetailsInvestmentCalculator extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    AppText(S().annualAppreciation, style: font14w400),
+                    AppText(
+                      S().annualAppreciation,
+                      style: font14w400,
+                    ),
                     SizedBox(width: 8.w),
-                    Icon(Icons.info_outline, size: 18.sp, color: Colors.grey),
+                    Icon(
+                      Icons.info_outline,
+                      size: 18.sp,
+                      color: Colors.grey,
+                    ),
                   ],
                 ),
                 AppText(
                   "690 EGP",
-                  style: font16w400.copyWith(color: const Color(0xff66645E)),
+                  style: font16w400.copyWith(
+                    color: const Color(0xff66645E),
+                  ),
                 ),
               ],
             ),

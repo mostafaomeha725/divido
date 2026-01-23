@@ -18,6 +18,7 @@ import 'package:divido/features/single_property/data/repository/investment_repos
 import 'package:divido/features/single_property/data/repository/single_property_repository.dart';
 import 'package:divido/features/single_property/presentation/cubit/investment_cubit.dart';
 import 'package:divido/features/single_property/presentation/cubit/single_property_cubit.dart';
+import 'package:divido/features/single_property/presentation/cubit/investment_calculator_cubit.dart';
 import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -58,6 +59,11 @@ class ServicesLocator {
     _initSingleProperty();
     _initInvestment();
     _initFavorites();
+    _initInvestmentCalculator();
+  }
+
+  Future<void> _initInvestmentCalculator() async {
+    sl.registerFactory(() => InvestmentCalculatorCubit(sl()));
   }
 
   Future<void> _initFavorites() async {

@@ -1,4 +1,5 @@
 import 'package:divido/core/widgets/custom_button.dart';
+import 'package:divido/features/single_property/presentation/cubit/investment_calculator_cubit.dart';
 import 'package:divido/features/single_property/presentation/cubit/single_property_cubit.dart';
 import 'package:divido/features/single_property/presentation/screens/investment_amount_sheet_screen.dart';
 import 'package:divido/features/single_property/presentation/widgets/all_widget_property_screen_body.dart';
@@ -29,6 +30,11 @@ class _PropertyScreenBodyState extends State<PropertyScreenBody> {
     singlePropertyCubit.getSingleProperty(widget.propertyId);
     singlePropertyCubit.getFundingTimeline(widget.propertyId);
     singlePropertyCubit.getSimilarProperties(widget.propertyId);
+    context.read<InvestmentCalculatorCubit>().initCalculateInvestment(
+      propertyId: int.parse(widget.propertyId),
+      amount: 25000,
+      years: 5,
+    );
   }
 
   @override

@@ -2,6 +2,7 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/single_property/presentation/cubit/investment_calculator_cubit.dart';
 import 'package:divido/features/single_property/presentation/cubit/investment_cubit.dart';
 import 'package:divido/features/single_property/presentation/widgets/price_card_most_popular.dart';
 import 'package:divido/generated/l10n.dart';
@@ -33,6 +34,9 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
       selectedAmount += step;
     });
     context.read<InvestmentCubit>().setAmount(selectedAmount);
+    context.read<InvestmentCalculatorCubit>().calculateInvestment(
+      amount: selectedAmount.toDouble(),
+    );
   }
 
   void decreaseAmount() {
@@ -42,6 +46,9 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
       }
     });
     context.read<InvestmentCubit>().setAmount(selectedAmount);
+    context.read<InvestmentCalculatorCubit>().calculateInvestment(
+      amount: selectedAmount.toDouble(),
+    );
   }
 
   @override
@@ -121,6 +128,11 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
                       context.read<InvestmentCubit>().setAmount(
                         selectedAmount,
                       );
+                      context
+                          .read<InvestmentCalculatorCubit>()
+                          .calculateInvestment(
+                            amount: selectedAmount.toDouble(),
+                          );
                     },
                   ),
                 ],

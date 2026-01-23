@@ -78,5 +78,29 @@ class InvestmentRepository {
       }
     });
   }
+
+  Future<Either<Failure, InvestmentCalculatorResponse>> calculateInvestment({
+    required int propertyId,
+    required double amount,
+    required int years,
+  }) async {
+    final response = await networkService.postData(
+      endPoint: '${EndPoints.propertyCalculator}/$propertyId/calculator',
+      data: {
+        'amount': amount,
+        'years': years,
+      },
+    );
+
+    return response.fold((failure) => Left(failure), (data) {
+      try {
+        final calculatorResponse =
+            InvestmentCalculatorResponse.fromJson(data);
+        return Right(calculatorResponse);
+      } catch (e) {
+        return Left(Failure(e.toString()));
+      }
+    });
+  }
 }
 

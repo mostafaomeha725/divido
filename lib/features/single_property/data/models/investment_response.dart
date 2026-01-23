@@ -258,3 +258,108 @@ class InvestmentMeta {
   }
 }
 
+class InvestmentCalculatorResponse {
+  final bool success;
+  final String message;
+  final InvestmentCalculatorData? data;
+  final Map<String, dynamic> errors;
+  final Map<String, dynamic> meta;
+
+  InvestmentCalculatorResponse({
+    required this.success,
+    required this.message,
+    this.data,
+    required this.errors,
+    required this.meta,
+  });
+
+  factory InvestmentCalculatorResponse.fromJson(Map<String, dynamic> json) {
+    return InvestmentCalculatorResponse(
+      success: json['success'] ?? false,
+      message: json['message'] ?? '',
+      data: json['data'] != null
+          ? InvestmentCalculatorData.fromJson(json['data'])
+          : null,
+      errors: json['errors'] ?? {},
+      meta: json['meta'] ?? {},
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'success': success,
+      'message': message,
+      'data': data?.toJson(),
+      'errors': errors,
+      'meta': meta,
+    };
+  }
+}
+
+class InvestmentCalculatorData {
+  final int propertyId;
+  final int years;
+  final double inputAmount;
+  final double acceptedAmount;
+  final double sharePrice;
+  final int units;
+  final double netYieldPercentAnnual;
+  final double annualCapitalGrowthPercent;
+  final double annualIncome;
+  final double totalIncome;
+  final double capitalAppreciation;
+  final double projectedValue;
+  final double roiPercent;
+
+  InvestmentCalculatorData({
+    required this.propertyId,
+    required this.years,
+    required this.inputAmount,
+    required this.acceptedAmount,
+    required this.sharePrice,
+    required this.units,
+    required this.netYieldPercentAnnual,
+    required this.annualCapitalGrowthPercent,
+    required this.annualIncome,
+    required this.totalIncome,
+    required this.capitalAppreciation,
+    required this.projectedValue,
+    required this.roiPercent,
+  });
+
+  factory InvestmentCalculatorData.fromJson(Map<String, dynamic> json) {
+    return InvestmentCalculatorData(
+      propertyId: json['property_id'] ?? 0,
+      years: json['years'] ?? 0,
+      inputAmount: (json['input_amount'] ?? 0).toDouble(),
+      acceptedAmount: (json['accepted_amount'] ?? 0).toDouble(),
+      sharePrice: (json['share_price'] ?? 0).toDouble(),
+      units: json['units'] ?? 0,
+      netYieldPercentAnnual: (json['net_yield_percent_annual'] ?? 0).toDouble(),
+      annualCapitalGrowthPercent: (json['annual_capital_growth_percent'] ?? 0).toDouble(),
+      annualIncome: (json['annual_income'] ?? 0).toDouble(),
+      totalIncome: (json['total_income'] ?? 0).toDouble(),
+      capitalAppreciation: (json['capital_appreciation'] ?? 0).toDouble(),
+      projectedValue: (json['projected_value'] ?? 0).toDouble(),
+      roiPercent: (json['roi_percent'] ?? 0).toDouble(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'property_id': propertyId,
+      'years': years,
+      'input_amount': inputAmount,
+      'accepted_amount': acceptedAmount,
+      'share_price': sharePrice,
+      'units': units,
+      'net_yield_percent_annual': netYieldPercentAnnual,
+      'annual_capital_growth_percent': annualCapitalGrowthPercent,
+      'annual_income': annualIncome,
+      'total_income': totalIncome,
+      'capital_appreciation': capitalAppreciation,
+      'projected_value': projectedValue,
+      'roi_percent': roiPercent,
+    };
+  }
+}

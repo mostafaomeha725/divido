@@ -81,7 +81,12 @@ class _InvestmentAmountSheetScreenBodyState
               SizedBox(height: 28.h),
               const AmountAndMostPopular(),
               SizedBox(height: 22.h),
-              const DetailsInvestmentCalculator(isSheet: true),
+              const DetailsInvestmentCalculator(
+                isSheet: true,
+                projectedValue: '-1',
+
+                annualIncome: '-1',
+              ),
               SizedBox(height: 36.h),
               PaymentMethodSectionDefault(
                 onSelected: (method) {

@@ -9,7 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class InvestmentAmountSuccessfulSheetScreenBody extends StatelessWidget {
+class InvestmentAmountSuccessfulSheetScreenBody
+    extends StatelessWidget {
   const InvestmentAmountSuccessfulSheetScreenBody({super.key});
 
   @override
@@ -30,15 +31,25 @@ class InvestmentAmountSuccessfulSheetScreenBody extends StatelessWidget {
             SizedBox(height: 4.h),
             AppText(
               S().investmentPlaced,
-              style: font14w400.copyWith(color: const Color(0xff8A8A8A)),
+              style: font14w400.copyWith(
+                color: const Color(0xff8A8A8A),
+              ),
               maxLines: 3,
               textAlign: TextAlign.center,
               alignment: AlignmentDirectional.center,
             ),
             SizedBox(height: 28.h),
-            DetailsInvestmentCalculator(isSheet: true, isCongratulation: true),
+            DetailsInvestmentCalculator(
+              isSheet: true,
+              isCongratulation: true,
+              projectedValue: '-1',
+              annualIncome: '-1',
+            ),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 20.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: 12.w,
+                vertical: 20.h,
+              ),
               decoration: BoxDecoration(
                 color: const Color(0xfff7f7f7),
                 borderRadius: BorderRadius.circular(12.r),
@@ -46,7 +57,11 @@ class InvestmentAmountSuccessfulSheetScreenBody extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.info_outline, size: 18.sp, color: Colors.black54),
+                  Icon(
+                    Icons.info_outline,
+                    size: 18.sp,
+                    color: Colors.black54,
+                  ),
                   SizedBox(width: 10.w),
                   Expanded(
                     child: AppText(
@@ -73,4 +88,3 @@ class InvestmentAmountSuccessfulSheetScreenBody extends StatelessWidget {
     );
   }
 }
-
