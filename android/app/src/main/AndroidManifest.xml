@@ -4,6 +4,7 @@
     
     <application
         android:label="divido"
+        android:requestLegacyExternalStorage="true"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
