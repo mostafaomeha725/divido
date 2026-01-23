@@ -51,7 +51,7 @@ class Property {
   final String title;
   final String? beds;
   final String? bathrooms;
-  final double price;
+  final double totalPrice;
   final double? squareFootage;
   final String? investmentTerm;
   final double? annualCapitalGrowth;
@@ -75,7 +75,7 @@ class Property {
     required this.title,
     this.beds,
     this.bathrooms,
-    required this.price,
+    required this.totalPrice,
     this.squareFootage,
     this.investmentTerm,
     this.annualCapitalGrowth,
@@ -101,7 +101,7 @@ class Property {
       title: json['title'] ?? '',
       beds: json['beds']?.toString(),
       bathrooms: json['bathrooms']?.toString(),
-      price: (json['price'] ?? 0).toDouble(),
+      totalPrice: (json['total_price'] ?? 0).toDouble(),
       squareFootage: json['square_footage']?.toDouble(),
       investmentTerm: json['investment_term'],
       annualCapitalGrowth: json['annual_capital_growth']?.toDouble(),
@@ -137,7 +137,7 @@ class Property {
       'title': title,
       'beds': beds,
       'bathrooms': bathrooms,
-      'price': price,
+      'price': totalPrice,
       'square_footage': squareFootage,
       'investment_term': investmentTerm,
       'annual_capital_growth': annualCapitalGrowth,

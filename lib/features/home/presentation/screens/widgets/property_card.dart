@@ -228,9 +228,9 @@ class _PropertyCardState extends State<PropertyCard> {
                         ),
                         TextSpan(
                           text:
-                              widget.property?.price.toStringAsFixed(
-                                0,
-                              ) ??
+                              widget.property?.totalPrice
+                                  .toStringAsFixed(2)
+                                   ??
                               '0',
                           style: font18w700.copyWith(
                             color: const Color(0xffFF7000),
