@@ -1,6 +1,7 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/features/profile/presentation/widgets/feature_profile.dart';
+import 'package:divido/features/public_content/public_content_screen.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -46,7 +47,9 @@ class AllFeatureProfile extends StatelessWidget {
                 title: S.of(context).securityPrivacy,
                 assetName: Assets.securitylock,
                 onTap: () {
-                  GoRouter.of(context).push(Routes.securityAndPrivacyScreen);
+                  GoRouter.of(
+                    context,
+                  ).push(Routes.securityAndPrivacyScreen);
                 },
               ),
               SizedBox(height: 16.h),
@@ -82,14 +85,44 @@ class AllFeatureProfile extends StatelessWidget {
               FeatureProfile(
                 title: S.of(context).aboutDivido,
                 assetName: Assets.aboutDivido,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => PublicContentScreen(
+                        title: S.of(context).aboutDivido,
+                      ),
+                    ),
+                  );
+                },
               ),
               FeatureProfile(
                 title: S.of(context).howDividoWorks,
                 assetName: Assets.howDividoWorks,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => PublicContentScreen(
+                        title: S.of(context).howDividoWorks,
+                      ),
+                    ),
+                  );
+                },
               ),
               FeatureProfile(
                 title: S.of(context).helpSupport,
                 assetName: Assets.helpAndSupport,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => PublicContentScreen(
+                        title: S.of(context).helpSupport,
+                      ),
+                    ),
+                  );
+                },
               ),
               SizedBox(height: 16.h),
             ],
