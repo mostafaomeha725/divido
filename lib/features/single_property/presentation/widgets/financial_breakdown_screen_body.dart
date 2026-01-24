@@ -12,7 +12,7 @@ class FinancialBreakdownScreenBody extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFDCDCDC), width: 1),
+        border: Border.all(color: const Color(0xFFDCDCDC), width: 1.w),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Column(

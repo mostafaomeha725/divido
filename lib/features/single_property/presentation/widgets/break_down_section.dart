@@ -33,7 +33,7 @@ class _BreakdownSectionState extends State<BreakdownSection> {
       children: [
         Row(
           children: [
-            AppText(widget.title, style: font14w500),
+            AppText(widget.title, style: font14w700),
             const Spacer(),
             AppText(
               widget.amount,
@@ -50,13 +50,16 @@ class _BreakdownSectionState extends State<BreakdownSection> {
                 isExpanded ? S().hideBreakdown : S().showBreakdown,
                 style: font14w400.copyWith(color: const Color(0xffFF7000)),
               ),
-              SizedBox(width: 8.w),
-              Icon(
-                isExpanded
-                    ? Icons.keyboard_arrow_up
-                    : Icons.keyboard_arrow_down,
-                size: 14.sp,
-                color: const Color(0xffFF7000),
+              SizedBox(width: 4.w),
+              Padding(
+                padding: EdgeInsets.only(bottom: 2.w),
+                child: Icon(
+                  isExpanded
+                      ? Icons.keyboard_arrow_up
+                      : Icons.keyboard_arrow_down,
+                  size: 18.sp,
+                  color: const Color(0xffFF7000),
+                ),
               ),
             ],
           ),
@@ -72,20 +75,21 @@ class _BreakdownSectionState extends State<BreakdownSection> {
             ),
             child: Column(
               children: [
-                ...widget.breakdownItems.expand(
-                  (item) => [
+                ...widget.breakdownItems.expand((item) {
+                  final isMaintenance =
+                      item.label.trim().toLowerCase() ==
+                      S().maintenance.trim().toLowerCase();
+
+                  final isNetIncome =
+                      item.label.trim().toLowerCase() ==
+                      S().netIncome.trim().toLowerCase();
+
+                  return [
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 4.h),
                       child: Row(
                         children: [
-                          AppText(
-                            item.label,
-                            style: font14w400.copyWith(
-                              fontWeight: item.highlight
-                                  ? FontWeight.bold
-                                  : FontWeight.normal,
-                            ),
-                          ),
+                          AppText(item.label, style: font14w500),
                           const Spacer(),
                           AppText(
                             item.amount,
@@ -95,35 +99,40 @@ class _BreakdownSectionState extends State<BreakdownSection> {
                                   : Colors.black,
                               fontWeight: item.highlight
                                   ? FontWeight.bold
-                                  : FontWeight.normal,
+                                  : FontWeight.w700,
                               fontSize: 13.sp,
                             ),
                           ),
-                          if (item.label.toLowerCase() != S().netIncome) ...[
+                          if (!isNetIncome) ...[
                             SizedBox(width: 4.w),
-                            Icon(
-                              Icons.info_outline,
-                              size: 18.sp,
-                              color: Colors.black,
+                            Padding(
+                              padding: EdgeInsets.only(bottom: 4.w),
+                              child: Icon(
+                                Icons.info_outline,
+                                size: 18.sp,
+                                color: Colors.black,
+                              ),
                             ),
                           ],
                         ],
                       ),
                     ),
-                    if (item.label.toLowerCase() == S().maintenance)
+
+                    if (isMaintenance)
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: 8.h),
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
                         child: Divider(
                           color: Colors.grey.shade400,
                           thickness: 0.8,
                         ),
                       ),
-                  ],
-                ),
+                  ];
+                }),
               ],
             ),
           ),
           SizedBox(height: 12.h),
+
           Container(
             width: double.infinity,
             padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 14.h),
@@ -131,14 +140,26 @@ class _BreakdownSectionState extends State<BreakdownSection> {
               color: const Color(0xffDCDCDC),
               borderRadius: BorderRadius.circular(12.r),
             ),
-            child: Row(
-              children: [
-                Expanded(child: AppText(widget.note, style: font12w500)),
-                if (widget.note != S().serviceFeeNote)
-                  Icon(Icons.info_outline, size: 18.sp, color: Colors.black),
-              ],
-            ),
+            child: widget.note == S().serviceFeeNote
+                ? Center(
+                    child: AppText(
+                      widget.note,
+                      style: font12w500,
+                      alignment: AlignmentDirectional.center,
+                    ),
+                  )
+                : Row(
+                    children: [
+                      Expanded(child: AppText(widget.note, style: font12w500)),
+                      Icon(
+                        Icons.info_outline,
+                        size: 18.sp,
+                        color: Colors.black,
+                      ),
+                    ],
+                  ),
           ),
+
           if (widget.note == S().serviceFeeNote)
             Padding(
               padding: EdgeInsets.symmetric(vertical: 8.h),
