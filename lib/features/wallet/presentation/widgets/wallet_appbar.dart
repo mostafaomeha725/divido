@@ -13,9 +13,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class WalletAppbar extends StatelessWidget {
-  const WalletAppbar({super.key, this.currency});
+  const WalletAppbar({super.key, this.currency, required this.onChooseCurrency});
 
   final Currency? currency;
+  final Function(Currency currency) onChooseCurrency;
 
   @override
   Widget build(BuildContext context) {
@@ -39,12 +40,13 @@ class WalletAppbar extends StatelessWidget {
                     ChooseCurrencySheetScreen.chooseCurrencySheetScreen(
                       context: context,
                       currencies: state.currencies.values.toList(),
+                      onChooseCurrency: onChooseCurrency,
                     );
                   }
                 },
 
                 child: InkWell(
-                  onTap: () {
+                  onTap: () async {
                     context.read<CurrenciesCubit>().getCurrencies();
                   },
                   child: Container(

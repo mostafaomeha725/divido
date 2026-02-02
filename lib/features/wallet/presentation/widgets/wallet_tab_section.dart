@@ -1,9 +1,12 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/extensions/extensions.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
 import 'package:divido/features/wallet/data/model/wallet_response.dart';
+import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:divido/features/wallet/presentation/widgets/added_new_card.dart';
 import 'package:divido/features/wallet/presentation/widgets/deposit_withdrawl_card.dart';
 import 'package:divido/features/wallet/presentation/widgets/latest_activity_card.dart';
@@ -12,6 +15,7 @@ import 'package:divido/features/wallet/presentation/widgets/title_activity.dart'
 import 'package:divido/features/wallet/presentation/widgets/wallet_appbar.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
@@ -29,7 +33,15 @@ class WalletTabSection extends StatelessWidget {
           elevation: 0,
           scrolledUnderElevation: 0,
           automaticallyImplyLeading: false,
-          title: WalletAppbar(currency: walletData?.currency),
+          title: WalletAppbar(
+            currency: walletData?.currency,
+            onChooseCurrency: (currency) async {
+              await context.read<CurrenciesCubit>().setCurrency(
+                currency.id.toInt(),
+              );
+              context.read<WalletCubit>().getWalletData();
+            },
+          ),
         ),
         Expanded(
           child: SingleChildScrollView(

@@ -5,14 +5,19 @@ import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/custom_text.dart';
-import 'package:divido/features/profile/data/model/currencies_response.dart';
+import 'package:divido/features/wallet/data/model/wallet_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OptionBoxCurrency extends StatefulWidget {
-  const OptionBoxCurrency({super.key, required this.currencies});
+  const OptionBoxCurrency({
+    super.key,
+    required this.currencies,
+    required this.onChooseCurrency,
+  });
 
   final List<Currency> currencies;
+  final Function(Currency currency) onChooseCurrency;
 
   @override
   State<OptionBoxCurrency> createState() => _OptionBoxCurrencyState();
@@ -62,6 +67,9 @@ class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
               sl<CurrencyNotifier>().changeCurrency(
                 currency.currencyCode,
               );
+
+              widget.onChooseCurrency(currency);
+              Navigator.pop(context);
             },
             child: Container(
               margin: EdgeInsets.symmetric(vertical: 8.h),

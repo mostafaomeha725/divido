@@ -8,6 +8,7 @@ import 'package:divido/features/investment/presentation/screen/investment_screen
 import 'package:divido/features/profile/presentation/screen/profile_screen.dart';
 import 'package:divido/features/rewards/presentation/cubit/reward_tier_cubit.dart';
 import 'package:divido/features/rewards/presentation/screen/rewards_screen.dart';
+import 'package:divido/features/single_property/presentation/cubit/investment_cubit.dart';
 import 'package:divido/features/wallet/presentation/screens/wallet_screen.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +28,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   final List<Widget> _screens = [
     HomeScreen(),
     WalletScreen(),
-    InvestmentScreen(),
+    BlocProvider(
+      create: (context) => sl<InvestmentCubit>(),
+      child: InvestmentScreen(),
+    ),
     BlocProvider(
       create: (context) => sl<RewardTierCubit>()
         ..getMyTier()

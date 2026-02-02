@@ -1,3 +1,5 @@
+import 'package:divido/features/wallet/data/model/wallet_response.dart';
+
 class CurrenciesResponse {
   final bool success;
   final String message;
@@ -46,34 +48,34 @@ class CurrenciesResponse {
   }
 }
 
-class Currency {
-  final String id;
-  final String currencyCode;
-  final String icon;
-  final double exchangeRate;
+// class Currency {
+//   final String id;
+//   final String currencyCode;
+//   final String icon;
+//   final double exchangeRate;
 
-  Currency({
-    required this.id,
-    required this.currencyCode,
-    required this.icon,
-    required this.exchangeRate,
-  });
+//   Currency({
+//     required this.id,
+//     required this.currencyCode,
+//     required this.icon,
+//     required this.exchangeRate,
+//   });
 
-  factory Currency.fromJson(Map<String, dynamic> json) {
-    return Currency(
-      id: json['id']?.toString() ?? '',
-      currencyCode: json['currency_code'] ?? '',
-      icon: json['icon'] ?? '',
-      exchangeRate: (json['exchange_rate'] ?? 0).toDouble(),
-    );
-  }
+//   factory Currency.fromJson(Map<String, dynamic> json) {
+//     return Currency(
+//       id: json['id']?.toString() ?? '',
+//       currencyCode: json['currency_code'] ?? '',
+//       icon: json['icon'] ?? '',
+//       exchangeRate: (json['exchange_rate'] ?? 0).toDouble(),
+//     );
+//   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'currency_code': currencyCode,
-      'icon': icon,
-      'exchange_rate': exchangeRate,
-    };
-  }
-}
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'id': id,
+//       'currency_code': currencyCode,
+//       'icon': icon,
+//       'exchange_rate': exchangeRate,
+//     };
+//   }
+// }

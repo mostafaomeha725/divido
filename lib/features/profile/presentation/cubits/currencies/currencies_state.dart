@@ -28,3 +28,12 @@ final class CurrenciesFailure extends CurrenciesState {
   @override
   List<Object> get props => [message];
 }
+
+final class SetCurrencySuccess extends CurrenciesState {
+  final String currencyCode;
+
+  const SetCurrencySuccess(this.currencyCode);
+
+  @override
+  List<Object> get props => [currencyCode];
+}

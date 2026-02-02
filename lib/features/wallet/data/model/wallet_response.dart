@@ -53,7 +53,7 @@ class WalletData {
     return WalletData(
       totalBalance: (json['total_balance'] ?? 0).toDouble(),
       rewardsBalance: (json['rewards_balance'] ?? 0).toDouble(),
-      currency: Currency.fromJson(json['currency']),
+      currency: Currency.fromJson(json['currency'] ?? {}),
       recentTransactions:
           (json['recent_transactions'] as List<dynamic>?)
               ?.map((e) => Transaction.fromJson(e))

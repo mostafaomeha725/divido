@@ -26,6 +26,7 @@ class EndPoints {
 
   /// Wallet endpoints
   static const String wallet = 'wallet';
+  static const String walletCurrency = 'wallet/currency';
 
   static const String allTransactions = 'transactions';
 

@@ -53,6 +53,11 @@ class PreferencesScreenBody extends StatelessWidget {
                     ChooseCurrencySheetScreen.chooseCurrencySheetScreen(
                       context: context,
                       currencies: state.currencies.values.toList(),
+                      onChooseCurrency: (currency) {
+                        context.read<CurrenciesCubit>().setCurrency(
+                          -2026,
+                        );
+                      },
                     );
                   }
                 },
