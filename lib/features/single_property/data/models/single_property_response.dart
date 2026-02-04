@@ -17,9 +17,7 @@ class SinglePropertyResponse {
     return SinglePropertyResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: json['data'] != null
-          ? SingleProperty.fromJson(json['data'])
-          : null,
+      data: json['data'] != null ? SingleProperty.fromJson(json['data']) : null,
       errors: json['errors'] ?? {},
       meta: json['meta'] ?? {},
     );
@@ -129,15 +127,18 @@ class SingleProperty {
       type: PropertyType.fromJson(json['type'] ?? {}),
       status: PropertyStatus.fromJson(json['status'] ?? {}),
       developer: PropertyDeveloper.fromJson(json['developer'] ?? {}),
-      images: (json['images'] as List<dynamic>?)
+      images:
+          (json['images'] as List<dynamic>?)
               ?.map((e) => PropertyImage.fromJson(e))
               .toList() ??
           [],
-      documents: (json['documents'] as List<dynamic>?)
+      documents:
+          (json['documents'] as List<dynamic>?)
               ?.map((e) => PropertyDocument.fromJson(e))
               .toList() ??
           [],
-      strategies: (json['strategies'] as List<dynamic>?)
+      strategies:
+          (json['strategies'] as List<dynamic>?)
               ?.map((e) => PropertyStrategyDetail.fromJson(e))
               .toList() ??
           [],
@@ -275,12 +276,7 @@ class PropertyDeveloper {
   final String? icon;
   final String? description;
 
-  PropertyDeveloper({
-    required this.id,
-    this.name,
-    this.icon,
-    this.description,
-  });
+  PropertyDeveloper({required this.id, this.name, this.icon, this.description});
 
   factory PropertyDeveloper.fromJson(Map<String, dynamic> json) {
     return PropertyDeveloper(
@@ -292,12 +288,7 @@ class PropertyDeveloper {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'icon': icon,
-      'description': description,
-    };
+    return {'id': id, 'name': name, 'icon': icon, 'description': description};
   }
 }
 
@@ -321,11 +312,7 @@ class PropertyImage {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'image': image,
-      'display_order': displayOrder,
-    };
+    return {'id': id, 'image': image, 'display_order': displayOrder};
   }
 }
 
@@ -393,7 +380,8 @@ class PropertyStrategyDetail {
       description: json['description'] ?? '',
       icon: json['icon'] ?? '',
       color: json['color'] ?? '',
-      lists: (json['lists'] as List<dynamic>?)
+      lists:
+          (json['lists'] as List<dynamic>?)
               ?.map((e) => PropertyStrategyList.fromJson(e))
               .toList() ??
           [],
@@ -432,11 +420,6 @@ class PropertyStrategyList {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'title': title,
-      'description': description,
-    };
+    return {'id': id, 'title': title, 'description': description};
   }
 }
-

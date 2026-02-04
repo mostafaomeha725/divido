@@ -43,9 +43,7 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
         emit(VerifyOtpFailure(failure.message));
       },
       (response) {
-        final verifyOtpResponse = VerifyOtpResponse.fromJson(
-          response,
-        );
+        final verifyOtpResponse = VerifyOtpResponse.fromJson(response);
         if (verifyOtpResponse.success &&
             verifyOtpResponse.data?.verified == true) {
           emit(
@@ -93,9 +91,7 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
         emit(ResendOtpFailure(failure.message));
       },
       (response) {
-        final resendOtpResponse = ResendOtpResponse.fromJson(
-          response,
-        );
+        final resendOtpResponse = ResendOtpResponse.fromJson(response);
         if (resendOtpResponse.success &&
             resendOtpResponse.data?.otpSent == true) {
           showSuccess(resendOtpResponse.message);

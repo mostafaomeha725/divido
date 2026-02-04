@@ -34,9 +34,7 @@ class _PersonalInformationBodyScreenState
           _selectedDate = pickedDate;
         });
         // Store the date in the data manager
-        _dataManager.updateDateOfBirth(
-          _dateFormat.format(pickedDate),
-        );
+        _dataManager.updateDateOfBirth(_dateFormat.format(pickedDate));
       },
     );
   }
@@ -81,8 +79,7 @@ class _PersonalInformationBodyScreenState
                     ),
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Row(
-                      mainAxisAlignment:
-                          MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           _selectedDate != null
@@ -108,9 +105,7 @@ class _PersonalInformationBodyScreenState
         ),
         PersonalInfoUnder(
           onPressed: () {
-            GoRouter.of(
-              context,
-            ).push(Routes.personalInformationInfoScreen);
+            GoRouter.of(context).push(Routes.personalInformationInfoScreen);
           },
         ),
         SizedBox(height: 16.h),

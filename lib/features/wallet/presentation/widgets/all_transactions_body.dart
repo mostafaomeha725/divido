@@ -24,8 +24,7 @@ class AllTransactionsBody extends StatelessWidget {
                   amount: transaction.amount.toStringAsFixed(2),
                   date: transaction.transactionDate,
                   type: transaction.type,
-                  isDeposit:
-                      transaction.type.toLowerCase() != 'withdrawal',
+                  isDeposit: transaction.type.toLowerCase() != 'withdrawal',
                 ),
               )
             else

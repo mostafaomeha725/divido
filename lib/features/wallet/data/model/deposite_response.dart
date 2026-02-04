@@ -17,9 +17,7 @@ class DepositResponse {
     return DepositResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: json['data'] != null
-          ? DepositData.fromJson(json['data'])
-          : null,
+      data: json['data'] != null ? DepositData.fromJson(json['data']) : null,
       errors: json['errors'] ?? {},
       meta: json['meta'] ?? {},
     );
@@ -88,22 +86,13 @@ class PaymentCurrency {
   final String id;
   final String code;
 
-  PaymentCurrency({
-    required this.id,
-    required this.code,
-  });
+  PaymentCurrency({required this.id, required this.code});
 
   factory PaymentCurrency.fromJson(Map<String, dynamic> json) {
-    return PaymentCurrency(
-      id: json['id'] ?? '',
-      code: json['code'] ?? '',
-    );
+    return PaymentCurrency(id: json['id'] ?? '', code: json['code'] ?? '');
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'code': code,
-    };
+    return {'id': id, 'code': code};
   }
 }

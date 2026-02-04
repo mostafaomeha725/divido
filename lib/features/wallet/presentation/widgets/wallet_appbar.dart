@@ -13,7 +13,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class WalletAppbar extends StatelessWidget {
-  const WalletAppbar({super.key, this.currency, required this.onChooseCurrency});
+  const WalletAppbar({
+    super.key,
+    this.currency,
+    required this.onChooseCurrency,
+  });
 
   final Currency? currency;
   final Function(Currency currency) onChooseCurrency;
@@ -52,9 +56,7 @@ class WalletAppbar extends StatelessWidget {
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 12.w),
                     decoration: BoxDecoration(
-                      border: Border.all(
-                        color: const Color(0xff8A8A8A),
-                      ),
+                      border: Border.all(color: const Color(0xff8A8A8A)),
                       borderRadius: BorderRadius.circular(20.r),
                     ),
                     child: Row(

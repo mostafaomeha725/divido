@@ -25,9 +25,7 @@ class WalletCubit extends Cubit<WalletState> {
     emit(WalletLoading());
     showLoading();
 
-    final response = await networkService.getData(
-      endPoint: EndPoints.wallet,
-    );
+    final response = await networkService.getData(endPoint: EndPoints.wallet);
 
     hideLoading();
 
@@ -65,8 +63,9 @@ class WalletCubit extends Cubit<WalletState> {
         emit(WalletFailure(message: failure.message));
       },
       (response) {
-        final allTransactionsResponse =
-            AllTransactionsResponse.fromJson(response);
+        final allTransactionsResponse = AllTransactionsResponse.fromJson(
+          response,
+        );
         if (allTransactionsResponse.success) {
           emit(
             AllTransactionsSuccess(
@@ -76,9 +75,7 @@ class WalletCubit extends Cubit<WalletState> {
         } else {
           showError(allTransactionsResponse.message);
           emit(
-            AllTransactionsFailure(
-              message: allTransactionsResponse.message,
-            ),
+            AllTransactionsFailure(message: allTransactionsResponse.message),
           );
         }
       },
@@ -106,11 +103,7 @@ class WalletCubit extends Cubit<WalletState> {
       (response) {
         final depositResponse = DepositResponse.fromJson(response);
         if (depositResponse.success) {
-          emit(
-            DepositSuccess(
-              redirectUrl: depositResponse.data!.redirectUrl,
-            ),
-          );
+          emit(DepositSuccess(redirectUrl: depositResponse.data!.redirectUrl));
         } else {
           showError(depositResponse.message);
           emit(DepositFailure(message: depositResponse.message));

@@ -14,10 +14,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../cubit/investment_cubit.dart';
 
 class InvestmentAmountSheetScreenBody extends StatefulWidget {
-  const InvestmentAmountSheetScreenBody({
-    super.key,
-    required this.propertyId,
-  });
+  const InvestmentAmountSheetScreenBody({super.key, required this.propertyId});
 
   final String propertyId;
 
@@ -65,10 +62,7 @@ class _InvestmentAmountSheetScreenBodyState
         }
       },
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 24.w,
-          vertical: 16.w,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.w),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

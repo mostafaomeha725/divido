@@ -38,9 +38,7 @@ class RewardsTapSection extends StatelessWidget {
               },
               builder: (context, state) {
                 if (state is RewardsSuccess) {
-                  return RewardsEarnsCard(
-                    rewardsData: state.rewardsData,
-                  );
+                  return RewardsEarnsCard(rewardsData: state.rewardsData);
                 }
                 return const SizedBox.shrink();
               },

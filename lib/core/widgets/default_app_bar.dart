@@ -6,8 +6,7 @@ import '/core/di/services_locator.dart';
 import '/core/theme/styles.dart';
 import 'app_svg.dart';
 
-class DefaultAppBar extends StatelessWidget
-    implements PreferredSizeWidget {
+class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
   const DefaultAppBar({
     super.key,
     required this.title,

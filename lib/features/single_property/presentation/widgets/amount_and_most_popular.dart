@@ -14,8 +14,7 @@ class AmountAndMostPopular extends StatefulWidget {
   const AmountAndMostPopular({super.key, this.isinvestment = true});
   final bool isinvestment;
   @override
-  State<AmountAndMostPopular> createState() =>
-      _AmountAndMostPopularState();
+  State<AmountAndMostPopular> createState() => _AmountAndMostPopularState();
 }
 
 class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
@@ -56,10 +55,7 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
     return Column(
       children: [
         Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: 12.h,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           decoration: BoxDecoration(
             color: const Color(0xfff7f7f7),
             border: Border.all(color: const Color(0xffDCDCDC)),
@@ -88,10 +84,7 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
               ),
               Padding(
                 padding: EdgeInsets.only(top: 8.h),
-                child: AppText(
-                  selectedAmount.toString(),
-                  style: font26w700,
-                ),
+                child: AppText(selectedAmount.toString(), style: font26w700),
               ),
               GestureDetector(
                 onTap: increaseAmount,
@@ -125,9 +118,7 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
                       setState(() {
                         selectedAmount = value ?? 0;
                       });
-                      context.read<InvestmentCubit>().setAmount(
-                        selectedAmount,
-                      );
+                      context.read<InvestmentCubit>().setAmount(selectedAmount);
                       context
                           .read<InvestmentCalculatorCubit>()
                           .calculateInvestment(
@@ -145,10 +136,7 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
   Widget _buildCounterButton(IconData icon) {
     return Container(
       padding: EdgeInsets.all(6.w),
-      decoration: BoxDecoration(
-        color: Colors.black,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: Colors.black, shape: BoxShape.circle),
       child: Icon(icon, color: Colors.white, size: 24.sp),
     );
   }

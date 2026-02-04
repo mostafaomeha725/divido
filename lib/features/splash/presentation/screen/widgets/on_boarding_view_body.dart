@@ -66,9 +66,7 @@ class OnBoardingViewBody extends StatelessWidget {
                     textWeight: FontWeight.w500,
                     color: const Color(0xffFF7000),
                     onPressed: () {
-                      GoRouter.of(
-                        context,
-                      ).push(Routes.registerScreen);
+                      GoRouter.of(context).push(Routes.registerScreen);
                     },
                   ),
                   SizedBox(height: 16.h),

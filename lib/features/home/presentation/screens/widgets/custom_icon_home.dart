@@ -33,11 +33,7 @@ class CustomHomeIcon extends StatelessWidget {
         onPressed: () {},
         icon: isIcon
             ? assetName.contains('http')
-                  ? AppImage(
-                      imageUrl: assetName,
-                      width: 15.w,
-                      height: 15.h,
-                    )
+                  ? AppImage(imageUrl: assetName, width: 15.w, height: 15.h)
                   : AppSVG(assetName: assetName)
             : SizedBox(),
         label: Row(
@@ -47,29 +43,20 @@ class CustomHomeIcon extends StatelessWidget {
               text,
               style:
                   style ??
-                  font14w700.copyWith(
-                    color: Colors.black,
-                    fontSize: 14.sp,
-                  ),
+                  font14w700.copyWith(color: Colors.black, fontSize: 14.sp),
             ),
             AppText(
               alignment: AlignmentDirectional.center,
               text2,
               style:
                   style ??
-                  font14w400.copyWith(
-                    color: Colors.black,
-                    fontSize: 14.sp,
-                  ),
+                  font14w400.copyWith(color: Colors.black, fontSize: 14.sp),
             ),
           ],
         ),
         style: TextButton.styleFrom(
           backgroundColor: backgroundColor ?? const Color(0xffc1d5ef),
-          padding: EdgeInsets.symmetric(
-            horizontal: 12.w,
-            vertical: 4.h,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100.r),
             side: BorderSide(

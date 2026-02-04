@@ -29,14 +29,10 @@ class DetailsInvestmentCalculator extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: isSheet
-            ? (isCongratulation
-                  ? Colors.white
-                  : const Color(0xfff7f7f7))
+            ? (isCongratulation ? Colors.white : const Color(0xfff7f7f7))
             : Colors.white,
         borderRadius: BorderRadius.circular(16.r),
-        border: isSheet
-            ? null
-            : Border.all(color: Colors.grey.shade300),
+        border: isSheet ? null : Border.all(color: Colors.grey.shade300),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,9 +43,7 @@ class DetailsInvestmentCalculator extends StatelessWidget {
               AppText(S().projectedValue, style: font14w400),
               AppText(
                 "$projectedValue EGP",
-                style: font16w700.copyWith(
-                  color: const Color(0xff1FC16B),
-                ),
+                style: font16w700.copyWith(color: const Color(0xff1FC16B)),
               ),
             ],
           ),
@@ -61,18 +55,12 @@ class DetailsInvestmentCalculator extends StatelessWidget {
                 children: [
                   AppText(S().annualIncome, style: font14w400),
                   SizedBox(width: 8.w),
-                  Icon(
-                    Icons.info_outline,
-                    size: 18.sp,
-                    color: Colors.grey,
-                  ),
+                  Icon(Icons.info_outline, size: 18.sp, color: Colors.grey),
                 ],
               ),
               AppText(
                 "$annualIncome EGP",
-                style: font16w400.copyWith(
-                  color: const Color(0xff66645E),
-                ),
+                style: font16w400.copyWith(color: const Color(0xff66645E)),
               ),
             ],
           ),
@@ -83,23 +71,14 @@ class DetailsInvestmentCalculator extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    AppText(
-                      S().annualAppreciation,
-                      style: font14w400,
-                    ),
+                    AppText(S().annualAppreciation, style: font14w400),
                     SizedBox(width: 8.w),
-                    Icon(
-                      Icons.info_outline,
-                      size: 18.sp,
-                      color: Colors.grey,
-                    ),
+                    Icon(Icons.info_outline, size: 18.sp, color: Colors.grey),
                   ],
                 ),
                 AppText(
                   "690 EGP",
-                  style: font16w400.copyWith(
-                    color: const Color(0xff66645E),
-                  ),
+                  style: font16w400.copyWith(color: const Color(0xff66645E)),
                 ),
               ],
             ),

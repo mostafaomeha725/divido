@@ -47,9 +47,7 @@ class AllFeatureProfile extends StatelessWidget {
                 title: S.of(context).securityPrivacy,
                 assetName: Assets.securitylock,
                 onTap: () {
-                  GoRouter.of(
-                    context,
-                  ).push(Routes.securityAndPrivacyScreen);
+                  GoRouter.of(context).push(Routes.securityAndPrivacyScreen);
                 },
               ),
               SizedBox(height: 16.h),
@@ -89,9 +87,8 @@ class AllFeatureProfile extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => PublicContentScreen(
-                        title: S.of(context).aboutDivido,
-                      ),
+                      builder: (context) =>
+                          PublicContentScreen(title: S.of(context).aboutDivido),
                     ),
                   );
                 },
@@ -117,9 +114,8 @@ class AllFeatureProfile extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => PublicContentScreen(
-                        title: S.of(context).helpSupport,
-                      ),
+                      builder: (context) =>
+                          PublicContentScreen(title: S.of(context).helpSupport),
                     ),
                   );
                 },

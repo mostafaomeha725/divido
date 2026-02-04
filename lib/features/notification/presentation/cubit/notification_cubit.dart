@@ -9,8 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'notification_state.dart';
 
 class NotificationCubit extends Cubit<NotificationState> {
-  NotificationCubit(this.networkService)
-    : super(NotificationInitial());
+  NotificationCubit(this.networkService) : super(NotificationInitial());
 
   final NetworkService networkService;
 

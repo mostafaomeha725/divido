@@ -10,8 +10,7 @@ class BookMarksScreenBody extends StatefulWidget {
   const BookMarksScreenBody({super.key});
 
   @override
-  State<BookMarksScreenBody> createState() =>
-      _BookMarksScreenBodyState();
+  State<BookMarksScreenBody> createState() => _BookMarksScreenBodyState();
 }
 
 class _BookMarksScreenBodyState extends State<BookMarksScreenBody> {
@@ -33,10 +32,7 @@ class _BookMarksScreenBodyState extends State<BookMarksScreenBody> {
           return state is FavoritesSuccess
               ? state.properties.isEmpty
                     ? Center(
-                        child: Text(
-                          S().noSavedProperties,
-                          style: font16w500,
-                        ),
+                        child: Text(S().noSavedProperties, style: font16w500),
                       )
                     : ListView.builder(
                         itemCount: state.properties.length,

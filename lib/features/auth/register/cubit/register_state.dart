@@ -12,7 +12,7 @@ final class RegisterSuccess extends RegisterState {
   final String message;
   final String phoneNumber;
   final String countryCode;
-  
+
   RegisterSuccess(this.message, this.phoneNumber, this.countryCode);
 }
 

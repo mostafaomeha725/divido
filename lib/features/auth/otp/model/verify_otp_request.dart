@@ -10,10 +10,6 @@ class VerifyOtpRequest {
   });
 
   Map<String, dynamic> toJson() {
-    return {
-      'phone_number': phoneNumber,
-      'code': code,
-      'purpose': otpType,
-    };
+    return {'phone_number': phoneNumber, 'code': code, 'purpose': otpType};
   }
 }

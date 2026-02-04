@@ -106,8 +106,7 @@ class Property {
       investmentTerm: json['investment_term'],
       annualCapitalGrowth: json['annual_capital_growth']?.toDouble(),
       netYield: json['net_yield']?.toDouble(),
-      yearlyInvestmentReturn: json['yearly_investment_return']
-          ?.toDouble(),
+      yearlyInvestmentReturn: json['yearly_investment_return']?.toDouble(),
       deadline: json['deadline'],
       daysLeft: json['days_left']?.toDouble(),
       isFunded: json['is_funded'] ?? false,
@@ -165,10 +164,7 @@ class PropertyStatus {
   PropertyStatus({required this.id, required this.title});
 
   factory PropertyStatus.fromJson(Map<String, dynamic> json) {
-    return PropertyStatus(
-      id: json['id'] ?? 0,
-      title: json['title'] ?? '',
-    );
+    return PropertyStatus(id: json['id'] ?? 0, title: json['title'] ?? '');
   }
 
   Map<String, dynamic> toJson() {
@@ -183,10 +179,7 @@ class PropertyCountry {
   PropertyCountry({required this.id, required this.title});
 
   factory PropertyCountry.fromJson(Map<String, dynamic> json) {
-    return PropertyCountry(
-      id: json['id'] ?? 0,
-      title: json['title'] ?? '',
-    );
+    return PropertyCountry(id: json['id'] ?? 0, title: json['title'] ?? '');
   }
 
   Map<String, dynamic> toJson() {
@@ -201,10 +194,7 @@ class PropertyRegion {
   PropertyRegion({required this.id, required this.title});
 
   factory PropertyRegion.fromJson(Map<String, dynamic> json) {
-    return PropertyRegion(
-      id: json['id'] ?? 0,
-      title: json['title'] ?? '',
-    );
+    return PropertyRegion(id: json['id'] ?? 0, title: json['title'] ?? '');
   }
 
   Map<String, dynamic> toJson() {
@@ -244,11 +234,7 @@ class PropertyImage {
   final String image;
   final int displayOrder;
 
-  PropertyImage({
-    this.id,
-    required this.image,
-    required this.displayOrder,
-  });
+  PropertyImage({this.id, required this.image, required this.displayOrder});
 
   factory PropertyImage.fromJson(Map<String, dynamic> json) {
     return PropertyImage(

@@ -49,14 +49,11 @@ class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
         children: widget.currencies.map((currency) {
-          final isSelected =
-              currency.currencyCode == selectedCurrency;
+          final isSelected = currency.currencyCode == selectedCurrency;
           final borderColor = isSelected
               ? const Color(0xffFF7000)
               : Colors.grey.shade400;
-          final bgColor = isSelected
-              ? const Color(0xFFFFF4EB)
-              : Colors.white;
+          final bgColor = isSelected ? const Color(0xFFFFF4EB) : Colors.white;
 
           return GestureDetector(
             onTap: () {
@@ -64,19 +61,14 @@ class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
                 selectedCurrency = currency.currencyCode;
               });
 
-              sl<CurrencyNotifier>().changeCurrency(
-                currency.currencyCode,
-              );
+              sl<CurrencyNotifier>().changeCurrency(currency.currencyCode);
 
               widget.onChooseCurrency(currency);
               Navigator.pop(context);
             },
             child: Container(
               margin: EdgeInsets.symmetric(vertical: 8.h),
-              padding: EdgeInsets.symmetric(
-                horizontal: 16.w,
-                vertical: 14.h,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
               decoration: BoxDecoration(
                 color: bgColor,
                 borderRadius: BorderRadius.circular(12.r),
@@ -84,11 +76,7 @@ class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
               ),
               child: Row(
                 children: [
-                  AppImage(
-                    imageUrl: currency.icon,
-                    width: 22.w,
-                    height: 22.h,
-                  ),
+                  AppImage(imageUrl: currency.icon, width: 22.w, height: 22.h),
                   SizedBox(width: 12.w),
                   Expanded(
                     child: AppText(
@@ -102,10 +90,7 @@ class _OptionBoxCurrencyState extends State<OptionBoxCurrency> {
                     height: 22.h,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: borderColor,
-                        width: 2,
-                      ),
+                      border: Border.all(color: borderColor, width: 2),
                     ),
                     child: isSelected
                         ? Center(

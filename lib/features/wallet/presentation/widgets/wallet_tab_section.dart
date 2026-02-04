@@ -63,9 +63,7 @@ class WalletTabSection extends StatelessWidget {
                       amount: transaction.amount.toStringAsFixed(2),
                       date: transaction.transactionDate,
                       type: transaction.type,
-                      isDeposit:
-                          transaction.type.toLowerCase() !=
-                          'withdraw',
+                      isDeposit: transaction.type.toLowerCase() != 'withdraw',
                     ),
                   )
                 else
@@ -81,9 +79,7 @@ class WalletTabSection extends StatelessWidget {
                     child: AppButton(
                       text: S().viewAllTransactions,
                       onPressed: () {
-                        GoRouter.of(
-                          context,
-                        ).push(Routes.allTransactionsScreen);
+                        GoRouter.of(context).push(Routes.allTransactionsScreen);
                       },
                       color: const Color(0xfffff1e5),
                       borderColor: const Color(0xffFF7000),
@@ -104,9 +100,7 @@ class WalletTabSection extends StatelessWidget {
                 AddedNewCard(
                   text: S().addCardInfo,
                   onpressed: () {
-                    GoRouter.of(
-                      context,
-                    ).push(Routes.addNewCardScreen);
+                    GoRouter.of(context).push(Routes.addNewCardScreen);
                   },
                   textbutton: S().addNewCard,
                   assetName: Assets.creditcard,
@@ -117,10 +111,7 @@ class WalletTabSection extends StatelessWidget {
                     horizontal: 16.w,
                     vertical: 16.h,
                   ),
-                  child: AppText(
-                    S().myBankAccounts,
-                    style: font18w700,
-                  ),
+                  child: AppText(S().myBankAccounts, style: font18w700),
                 ),
 
                 AddedNewCard(
@@ -128,9 +119,7 @@ class WalletTabSection extends StatelessWidget {
                   textbutton: S().addNewBankAccount,
                   assetName: Assets.bank,
                   onpressed: () {
-                    GoRouter.of(
-                      context,
-                    ).push(Routes.addNewBankScreen);
+                    GoRouter.of(context).push(Routes.addNewBankScreen);
                   },
                 ),
 

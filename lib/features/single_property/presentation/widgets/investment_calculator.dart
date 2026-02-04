@@ -12,8 +12,7 @@ class InvestmentCalculator extends StatefulWidget {
   const InvestmentCalculator({super.key});
 
   @override
-  State<InvestmentCalculator> createState() =>
-      _InvestmentCalculatorState();
+  State<InvestmentCalculator> createState() => _InvestmentCalculatorState();
 }
 
 class _InvestmentCalculatorState extends State<InvestmentCalculator> {
@@ -25,16 +24,10 @@ class _InvestmentCalculatorState extends State<InvestmentCalculator> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<
-      InvestmentCalculatorCubit,
-      InvestmentCalculatorState
-    >(
+    return BlocBuilder<InvestmentCalculatorCubit, InvestmentCalculatorState>(
       builder: (context, state) {
-        final data = state is InvestmentCalculatorSuccess
-            ? state.data
-            : null;
-        projectedValue =
-            data?.projectedValue.toString() ?? projectedValue;
+        final data = state is InvestmentCalculatorSuccess ? state.data : null;
+        projectedValue = data?.projectedValue.toString() ?? projectedValue;
         annualIncome = data?.annualIncome.toString() ?? annualIncome;
         roiPercent = data?.roiPercent.toString() ?? roiPercent;
 
@@ -46,19 +39,14 @@ class _InvestmentCalculatorState extends State<InvestmentCalculator> {
               AppText(
                 S().projectedValue,
                 alignment: AlignmentDirectional.center,
-                style: font12w400.copyWith(
-                  color: const Color(0xff8A8A8A),
-                ),
+                style: font12w400.copyWith(color: const Color(0xff8A8A8A)),
               ),
               SizedBox(height: 8.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   AppText("EGP ", style: font26w400),
-                  AppText(
-                    projectedValue.toString(),
-                    style: font26w700,
-                  ),
+                  AppText(projectedValue.toString(), style: font26w700),
                   SizedBox(width: 9.w),
                   Container(
                     padding: EdgeInsets.symmetric(
@@ -67,9 +55,7 @@ class _InvestmentCalculatorState extends State<InvestmentCalculator> {
                     ),
                     decoration: BoxDecoration(
                       color: const Color(0x1AFF7000),
-                      border: Border.all(
-                        color: const Color(0xFFFF7000),
-                      ),
+                      border: Border.all(color: const Color(0xFFFF7000)),
                       borderRadius: BorderRadius.circular(20.r),
                     ),
                     child: AppText(

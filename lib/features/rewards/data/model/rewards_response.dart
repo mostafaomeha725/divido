@@ -17,13 +17,9 @@ class RewardsResponse {
     return RewardsResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: json['data'] != null
-          ? RewardsData.fromJson(json['data'])
-          : null,
+      data: json['data'] != null ? RewardsData.fromJson(json['data']) : null,
       errors: json['errors'] ?? {},
-      meta: json['meta'] != null
-          ? RewardsMeta.fromJson(json['meta'])
-          : null,
+      meta: json['meta'] != null ? RewardsMeta.fromJson(json['meta']) : null,
     );
   }
 
@@ -81,10 +77,8 @@ class RewardsBreakdown {
 
   factory RewardsBreakdown.fromJson(Map<String, dynamic> json) {
     return RewardsBreakdown(
-      portfolioAppreciation: (json['portfolio_appreciation'] ?? 0)
-          .toDouble(),
-      rewardsTransactions: (json['rewards_transactions'] ?? 0)
-          .toDouble(),
+      portfolioAppreciation: (json['portfolio_appreciation'] ?? 0).toDouble(),
+      rewardsTransactions: (json['rewards_transactions'] ?? 0).toDouble(),
     );
   }
 

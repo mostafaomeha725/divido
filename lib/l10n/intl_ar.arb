@@ -475,5 +475,11 @@
   "invalidPhoneNumber": "رقم هاتف غير صالح",
   "passwordRequired": "كلمة المرور مطلوبة",
   "passwordDoesNotMeetRequirements": "كلمة المرور لا تستوفي المتطلبات",
-  "noSavedProperties": "لا يوجد عقارات محفوظة"
+  "noSavedProperties": "لا يوجد عقارات محفوظة",
+  "communityGrowth": "نمو المجتمع",
+"happyInvestors": "أكثر من 5,000 مستثمر سعيد",
+"videoTestimonials": "شهادات الفيديو",
+"successStories": "قصص النجاح",
+"readFullStory": "اقرأ القصة كاملة"
+
 }

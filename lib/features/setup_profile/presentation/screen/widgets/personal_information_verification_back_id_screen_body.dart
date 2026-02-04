@@ -17,13 +17,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class PersonalInformationVerificationBackIdScreenBody
-    extends StatefulWidget {
+class PersonalInformationVerificationBackIdScreenBody extends StatefulWidget {
   const PersonalInformationVerificationBackIdScreenBody({super.key});
 
   @override
-  State<PersonalInformationVerificationBackIdScreenBody>
-  createState() =>
+  State<PersonalInformationVerificationBackIdScreenBody> createState() =>
       _PersonalInformationVerificationBackIdScreenBodyState();
 }
 
@@ -68,10 +66,7 @@ class _PersonalInformationVerificationBackIdScreenBodyState
                 SizedBox(height: 16.h),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: AppText(
-                    S().backNationalIdCard,
-                    style: font18w500,
-                  ),
+                  child: AppText(S().backNationalIdCard, style: font18w500),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(
@@ -80,9 +75,7 @@ class _PersonalInformationVerificationBackIdScreenBodyState
                   ),
                   child: AppText(
                     S().captureBackId,
-                    style: font14w400.copyWith(
-                      color: const Color(0xff8A8A8A),
-                    ),
+                    style: font14w400.copyWith(color: const Color(0xff8A8A8A)),
                   ),
                 ),
                 Padding(
@@ -98,11 +91,7 @@ class _PersonalInformationVerificationBackIdScreenBodyState
                               child: CameraPreview(controller!),
                             )
                           : SizedBox.shrink(),
-                      AppAsset(
-                        assetName: 'gril',
-                        width: 380.w,
-                        height: 330.h,
-                      ),
+                      AppAsset(assetName: 'gril', width: 380.w, height: 330.h),
                     ],
                   ),
                 ),

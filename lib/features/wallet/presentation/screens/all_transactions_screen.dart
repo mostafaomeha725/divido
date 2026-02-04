@@ -21,9 +21,7 @@ class AllTransactionsScreen extends StatelessWidget {
                   Text('Error: ${state.message}'),
                   ElevatedButton(
                     onPressed: () {
-                      context
-                          .read<WalletCubit>()
-                          .getAllTransactions();
+                      context.read<WalletCubit>().getAllTransactions();
                     },
                     child: const Text('Retry'),
                   ),

@@ -1,4 +1,3 @@
-
 class Routes {
   static const splashScreen = '/splash';
   static const onboardingScreen = '/onboarding-Screen';
@@ -59,6 +58,7 @@ class Routes {
   static const preferencesScreen = '/Preferences-screen';
   static const securityAndPrivacyScreen = '/Security-And-Privacy-screen';
   static const learnWithDividoScreen = '/learn-With-Divido-screen';
+  static const dividoVoiceScreen = '/Divido-Voice-screen';
 
   static const singleDepartmentScreen = '/sub_departments';
   static const subDepartmentsAdsScreen = '/sub_departments_ads';

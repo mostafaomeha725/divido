@@ -43,9 +43,7 @@ class NotificationResponse {
     return {
       'success': success,
       'message': message,
-      'data': data?.map(
-        (key, value) => MapEntry(key, value.toJson()),
-      ),
+      'data': data?.map((key, value) => MapEntry(key, value.toJson())),
       'errors': errors,
       'meta': meta?.toJson(),
     };

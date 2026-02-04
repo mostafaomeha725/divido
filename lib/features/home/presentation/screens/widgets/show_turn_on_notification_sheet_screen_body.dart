@@ -41,9 +41,7 @@ class ShowTurnOnNotificationSheetScreenBody extends StatelessWidget {
             textWeight: FontWeight.w500,
             text: S().notNow,
             onPressed: () {
-              GoRouter.of(
-                context,
-              ).pushReplacement(Routes.mainNavigationScreen);
+              GoRouter.of(context).pushReplacement(Routes.mainNavigationScreen);
             },
             // ignore: deprecated_member_use
             color: Colors.grey.withOpacity(0.3),
@@ -56,9 +54,7 @@ class ShowTurnOnNotificationSheetScreenBody extends StatelessWidget {
             textSize: 18.sp,
             textWeight: FontWeight.w500,
             onPressed: () {
-              GoRouter.of(
-                context,
-              ).pushReplacement(Routes.mainNavigationScreen);
+              GoRouter.of(context).pushReplacement(Routes.mainNavigationScreen);
             },
             color: Color(0xffFF7000),
           ),

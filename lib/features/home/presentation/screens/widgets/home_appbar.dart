@@ -27,9 +27,7 @@ class HomeAppbar extends StatelessWidget {
               SizedBox(width: 12.w),
               GestureDetector(
                 onTap: () {
-                  GoRouter.of(
-                    context,
-                  ).push(Routes.notificationsScreen);
+                  GoRouter.of(context).push(Routes.notificationsScreen);
                 },
                 child: Icon(Icons.notifications),
               ),

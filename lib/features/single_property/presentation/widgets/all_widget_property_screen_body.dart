@@ -41,8 +41,7 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<SinglePropertyCubit, SinglePropertyState>(
-      buildWhen: (previous, current) =>
-          current is SinglePropertySuccess,
+      buildWhen: (previous, current) => current is SinglePropertySuccess,
       listener: (context, state) {},
       builder: (context, state) {
         return state is SinglePropertySuccess
@@ -58,37 +57,26 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      LocationAndPriceProperty(
-                        property: state.property,
-                      ),
+                      LocationAndPriceProperty(property: state.property),
                       SizedBox(height: 8.h),
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 24.w,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
                         child: LinePricePropertyCard(
-                          funded:
-                              '${state.property.percentageFunded}% Funded',
-                          percentageFunded:
-                              state.property.percentageFunded,
+                          funded: '${state.property.percentageFunded}% Funded',
+                          percentageFunded: state.property.percentageFunded,
                         ),
                       ),
                       SizedBox(height: 8.h),
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 24.w,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
                         child: Column(
                           children: [
                             Row(
-                              mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Row(
                                   children: [
-                                    AppSVG(
-                                      assetName: Assets.electric,
-                                    ),
+                                    AppSVG(assetName: Assets.electric),
                                     AppText(
                                       ' ${state.property.percentageFunded}% Funded',
                                       style: font14w400.copyWith(
@@ -109,17 +97,13 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                                     Tooltip(
                                       message: S().amountStillOpen,
 
-                                      triggerMode:
-                                          TooltipTriggerMode.tap,
+                                      triggerMode: TooltipTriggerMode.tap,
 
                                       decoration: BoxDecoration(
-                                        color: const Color(
-                                          0xFF333333,
+                                        color: const Color(0xFF333333),
+                                        borderRadius: BorderRadius.circular(
+                                          8.r,
                                         ),
-                                        borderRadius:
-                                            BorderRadius.circular(
-                                              8.r,
-                                            ),
                                       ),
                                       textStyle: font12w400,
                                       padding: EdgeInsets.all(12.w),
@@ -130,9 +114,7 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                                       child: Icon(
                                         Icons.info,
                                         size: 18.sp,
-                                        color: const Color(
-                                          0xffd1d1d0,
-                                        ),
+                                        color: const Color(0xffd1d1d0),
                                       ),
                                     ),
                                   ],
@@ -141,43 +123,31 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                             ),
                             SizedBox(height: 18.h),
                             RecentInvestorsBanner(
-                              investorCount:
-                                  state.property.investorCount,
+                              investorCount: state.property.investorCount,
                             ),
                           ],
                         ),
                       ),
                       SizedBox(height: 18.h),
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 24.w,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
                         child: InformationPropertyCard(
                           data: PropertyDataModel(
                             image: Assets.passpord,
                             title: state.property.title,
-                            bedrooms:
-                                state.property.beds?.toInt() ?? 0,
+                            bedrooms: state.property.beds?.toInt() ?? 0,
                             location:
                                 '${state.property.region.title}, ${state.property.country.title}',
-                            price: state.property.totalPrice
+                            price: state.property.totalPrice.toString(),
+                            investmentTerm: state.property.investmentTerm ?? '',
+                            totalReturn: state.property.yearlyInvestmentReturn
                                 .toString(),
-                            investmentTerm:
-                                state.property.investmentTerm ?? '',
-                            totalReturn: state
-                                .property
-                                .yearlyInvestmentReturn
-                                .toString(),
-                            netYield: state.property.netYield
-                                .toString(),
-                            annualizedReturn: state
-                                .property
-                                .annualCapitalGrowth
+                            netYield: state.property.netYield.toString(),
+                            annualizedReturn: state.property.annualCapitalGrowth
                                 .toString(),
                             investors:
                                 '${state.property.investorCount} investors',
-                            daysLeft:
-                                '${state.property.daysLeft} days left',
+                            daysLeft: '${state.property.daysLeft} days left',
                             funded:
                                 '${state.property.percentageFunded}% Funded',
                           ),
@@ -187,9 +157,7 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                       HowItWorkCard(),
                       SizedBox(height: 12.h),
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 24.w,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
                         child: Row(
                           children: [
                             AppSVG(assetName: Assets.chess),
@@ -207,9 +175,7 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                       SizedBox(height: 18.h),
                       for (var strategy in state.property.strategies)
                         Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 5.h,
-                          ),
+                          padding: EdgeInsets.symmetric(vertical: 5.h),
                           child: InvestmentStrategyCard(
                             lists: strategy.lists,
                             title: strategy.title,
@@ -236,9 +202,7 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                         },
                       ),
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 24.w,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
                         child: Row(
                           children: [
                             Icon(Icons.calculate_outlined),
@@ -282,17 +246,12 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                       ),
                       SizedBox(height: 16.h),
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 24.w,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
                         child: Row(
                           children: [
                             AppSVG(assetName: Assets.keyRound),
                             SizedBox(width: 10.w),
-                            AppText(
-                              S().leasingStrategy,
-                              style: font18w500,
-                            ),
+                            AppText(S().leasingStrategy, style: font18w500),
                           ],
                         ),
                       ),
@@ -306,9 +265,7 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                       MapCard(),
                       SizedBox(height: 12.h),
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 24.w,
-                        ),
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
                         child: Row(
                           children: [
                             AppSVG(
@@ -326,19 +283,13 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                       ),
                       SizedBox(height: 14.h),
                       Padding(
-                        padding: EdgeInsets.only(
-                          right: 16.w,
-                          left: 24.w,
-                        ),
+                        padding: EdgeInsets.only(right: 16.w, left: 24.w),
                         child: Column(
                           children: [
-                            for (var document
-                                in state.property.documents)
+                            for (var document in state.property.documents)
                               BounceIt(
                                 onPressed: () {
-                                  launchUrl(
-                                    Uri.parse(document.documentUrl),
-                                  );
+                                  launchUrl(Uri.parse(document.documentUrl));
                                 },
                                 child: DocumentItem(
                                   title: document.documentName,
@@ -374,9 +325,7 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                               textColor: Colors.black,
                               onPressed: () {},
                               borderColor: Colors.grey,
-                              child: AppSVG(
-                                assetName: Assets.message,
-                              ),
+                              child: AppSVG(assetName: Assets.message),
                             ),
                             SizedBox(height: 34.h),
                             Row(
@@ -390,9 +339,7 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                                 AppText(
                                   S().similarProperties,
                                   style: font18w500,
-                                  textPadding: EdgeInsets.only(
-                                    top: 6.h,
-                                  ),
+                                  textPadding: EdgeInsets.only(top: 6.h),
                                 ),
                               ],
                             ),

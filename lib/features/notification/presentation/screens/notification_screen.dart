@@ -12,20 +12,18 @@ class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
 
   @override
-  State<NotificationScreen> createState() =>
-      _NotificationScreenState();
+  State<NotificationScreen> createState() => _NotificationScreenState();
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
-  late final _pagingController =
-      PagingController<int, NotificationData>(
-        getNextPageKey: (state) =>
-            state.lastPageIsEmpty ? null : state.nextIntPageKey,
-        fetchPage: (pageKey) {
-          final cubit = context.read<NotificationCubit>();
-          return cubit.getNotifications(pageKey);
-        },
-      );
+  late final _pagingController = PagingController<int, NotificationData>(
+    getNextPageKey: (state) =>
+        state.lastPageIsEmpty ? null : state.nextIntPageKey,
+    fetchPage: (pageKey) {
+      final cubit = context.read<NotificationCubit>();
+      return cubit.getNotifications(pageKey);
+    },
+  );
 
   @override
   void dispose() {

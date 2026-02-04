@@ -17,9 +17,7 @@ class SavedPropertiesResponse {
     required this.meta,
   });
 
-  factory SavedPropertiesResponse.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory SavedPropertiesResponse.fromJson(Map<String, dynamic> json) {
     return SavedPropertiesResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
@@ -131,8 +129,7 @@ class SavedProperty {
       totalPrice: (json['total_price'] ?? 0).toDouble(),
       investedPrice: (json['invested_price'] ?? 0).toDouble(),
       percentageFunded: (json['percentage_funded'] ?? 0).toDouble(),
-      availableToInvest: (json['available_to_invest'] ?? 0)
-          .toDouble(),
+      availableToInvest: (json['available_to_invest'] ?? 0).toDouble(),
       investorCount: json['investor_count'] ?? 0,
       beds: json['beds']?.toString(),
       bathrooms: json['bathrooms']?.toString(),
@@ -140,8 +137,7 @@ class SavedProperty {
       investmentTerm: json['investment_term'],
       netYield: json['net_yield']?.toDouble(),
       annualCapitalGrowth: json['annual_capital_growth']?.toDouble(),
-      yearlyInvestmentReturn: json['yearly_investment_return']
-          ?.toDouble(),
+      yearlyInvestmentReturn: json['yearly_investment_return']?.toDouble(),
       totalReturn: json['total_return']?.toDouble(),
       annualizedReturn: json['annualized_return']?.toDouble(),
       deadline: json['deadline'],

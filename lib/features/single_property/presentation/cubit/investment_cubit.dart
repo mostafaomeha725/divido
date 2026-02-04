@@ -35,14 +35,12 @@ class InvestmentCubit extends Cubit<InvestmentState> {
           result.getRight()?.data != null) {
         emit(CalculateReturnsSuccess(data: result.getRight()!.data!));
       } else {
-        final errorMessage =
-            result.getRight()?.message ?? 'An error occurred';
+        final errorMessage = result.getRight()?.message ?? 'An error occurred';
         showError(errorMessage);
         emit(CalculateReturnsFailure(message: errorMessage));
       }
     } else {
-      final errorMessage =
-          result.getLeft()?.message ?? 'An error occurred';
+      final errorMessage = result.getLeft()?.message ?? 'An error occurred';
       showError(errorMessage);
       emit(CalculateReturnsFailure(message: errorMessage));
     }
@@ -67,14 +65,12 @@ class InvestmentCubit extends Cubit<InvestmentState> {
           result.getRight()?.data != null) {
         emit(InvestWalletSuccess(data: result.getRight()!.data!));
       } else {
-        final errorMessage =
-            result.getRight()?.message ?? 'An error occurred';
+        final errorMessage = result.getRight()?.message ?? 'An error occurred';
         showError(errorMessage);
         emit(InvestWalletFailure(message: errorMessage));
       }
     } else {
-      final errorMessage =
-          result.getLeft()?.message ?? 'An error occurred';
+      final errorMessage = result.getLeft()?.message ?? 'An error occurred';
       showError(errorMessage);
       emit(InvestWalletFailure(message: errorMessage));
     }
@@ -99,14 +95,12 @@ class InvestmentCubit extends Cubit<InvestmentState> {
           result.getRight()?.data != null) {
         emit(InvestCardSuccess(data: result.getRight()!.data!));
       } else {
-        final errorMessage =
-            result.getRight()?.message ?? 'An error occurred';
+        final errorMessage = result.getRight()?.message ?? 'An error occurred';
         showError(errorMessage);
         emit(InvestCardFailure(message: errorMessage));
       }
     } else {
-      final errorMessage =
-          result.getLeft()?.message ?? 'An error occurred';
+      final errorMessage = result.getLeft()?.message ?? 'An error occurred';
       showError(errorMessage);
       emit(InvestCardFailure(message: errorMessage));
     }
@@ -123,10 +117,7 @@ class InvestmentCubit extends Cubit<InvestmentState> {
         amount: selectedAmount.toDouble(),
       );
     } else if (selectedPaymentMethod == S().card) {
-      investWithCard(
-        propertyId: propertyId,
-        amount: selectedAmount.toDouble(),
-      );
+      investWithCard(propertyId: propertyId, amount: selectedAmount.toDouble());
     }
   }
 

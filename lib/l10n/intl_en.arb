@@ -471,5 +471,11 @@
 "invalidPhoneNumber": "Invalid phone number",
 "passwordRequired": "Password is required",
 "passwordDoesNotMeetRequirements": "Password does not meet the requirements",
-"noSavedProperties": "No saved properties"
+"noSavedProperties": "No saved properties",
+"communityGrowth": "Community Growth",
+"happyInvestors": "5,000+ Happy Investors",
+"videoTestimonials": "Video Testimonials",
+"successStories": "Success Stories",
+"readFullStory": "Read full story"
+
 }

@@ -35,9 +35,7 @@ class NotificationScreenBody extends StatelessWidget {
             AppButton(
               text: S().seePreviousNotifications,
               onPressed: () {
-                GoRouter.of(
-                  context,
-                ).push(Routes.emptyNotificationsScreen);
+                GoRouter.of(context).push(Routes.emptyNotificationsScreen);
               },
               color: Colors.white,
               borderColor: const Color(0xffFF7000),

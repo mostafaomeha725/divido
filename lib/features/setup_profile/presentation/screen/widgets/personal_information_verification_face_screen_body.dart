@@ -17,13 +17,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class PersonalInformationVerificationFaceScreenBody
-    extends StatefulWidget {
+class PersonalInformationVerificationFaceScreenBody extends StatefulWidget {
   const PersonalInformationVerificationFaceScreenBody({super.key});
 
   @override
-  State<PersonalInformationVerificationFaceScreenBody>
-  createState() =>
+  State<PersonalInformationVerificationFaceScreenBody> createState() =>
       _PersonalInformationVerificationFaceScreenBodyState();
 }
 
@@ -40,9 +38,7 @@ class _PersonalInformationVerificationFaceScreenBodyState
         _hasCapturedImage = true;
       });
       // Navigate to next screen
-      GoRouter.of(
-        context,
-      ).push(Routes.personalInformationVerificationFrontId);
+      GoRouter.of(context).push(Routes.personalInformationVerificationFrontId);
     });
 
     // final image = await ImagePickerService.pickImageFromCamera();
@@ -77,10 +73,7 @@ class _PersonalInformationVerificationFaceScreenBodyState
                 SizedBox(height: 16.h),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: AppText(
-                    S().identityVerification,
-                    style: font18w500,
-                  ),
+                  child: AppText(S().identityVerification, style: font18w500),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(
@@ -89,9 +82,7 @@ class _PersonalInformationVerificationFaceScreenBodyState
                   ),
                   child: AppText(
                     S().idInstruction,
-                    style: font14w400.copyWith(
-                      color: Color(0xff8A8A8A),
-                    ),
+                    style: font14w400.copyWith(color: Color(0xff8A8A8A)),
                   ),
                 ),
                 Padding(
@@ -107,11 +98,7 @@ class _PersonalInformationVerificationFaceScreenBodyState
                               child: CameraPreview(controller!),
                             )
                           : SizedBox.shrink(),
-                      AppAsset(
-                        assetName: 'gril',
-                        width: 380.w,
-                        height: 330.h,
-                      ),
+                      AppAsset(assetName: 'gril', width: 380.w, height: 330.h),
                     ],
                   ),
                 ),

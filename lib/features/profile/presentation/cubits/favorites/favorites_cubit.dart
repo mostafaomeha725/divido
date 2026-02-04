@@ -28,8 +28,9 @@ class FavoritesCubit extends Cubit<FavoritesState> {
         emit(FavoritesFailure(failure.message));
       },
       (response) {
-        final savedPropertiesResponse =
-            SavedPropertiesResponse.fromJson(response);
+        final savedPropertiesResponse = SavedPropertiesResponse.fromJson(
+          response,
+        );
         if (savedPropertiesResponse.success) {
           emit(FavoritesSuccess(savedPropertiesResponse.data.items));
         } else {

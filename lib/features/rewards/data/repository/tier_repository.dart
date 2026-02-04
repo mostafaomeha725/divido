@@ -26,9 +26,7 @@ class TierRepository {
   }
 
   Future<Either<Failure, RewardsResponse>> getRewards() async {
-    final response = await networkService.getData(
-      endPoint: EndPoints.rewards,
-    );
+    final response = await networkService.getData(endPoint: EndPoints.rewards);
 
     return response.fold((failure) => Left(failure), (data) {
       try {

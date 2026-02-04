@@ -43,13 +43,10 @@ class _ImagePropertyScreenBodyWidgetState
       vsync: this,
     );
 
-    _offsetAnimation =
-        Tween<Offset>(
-          begin: const Offset(0, 0.5),
-          end: Offset.zero,
-        ).animate(
-          CurvedAnimation(parent: _controller, curve: Curves.easeOut),
-        );
+    _offsetAnimation = Tween<Offset>(
+      begin: const Offset(0, 0.5),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
     _controller.forward();
   }
@@ -67,10 +64,7 @@ class _ImagePropertyScreenBodyWidgetState
 
     context.push(
       Routes.fullImageViewerScreen,
-      extra: FullImageViewerArgs(
-        images: images,
-        initialImage: imagePath,
-      ),
+      extra: FullImageViewerArgs(images: images, initialImage: imagePath),
     );
   }
 
@@ -82,14 +76,12 @@ class _ImagePropertyScreenBodyWidgetState
       await file.writeAsBytes(byteData.buffer.asUint8List());
 
       // ignore: deprecated_member_use
-      await Share.shareXFiles([
-        XFile(file.path),
-      ], subject: S().dividoProperty);
+      await Share.shareXFiles([XFile(file.path)], subject: S().dividoProperty);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: AppText(S().errorSharingImage)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: AppText(S().errorSharingImage)));
       }
     }
   }
@@ -97,8 +89,7 @@ class _ImagePropertyScreenBodyWidgetState
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<SinglePropertyCubit, SinglePropertyState>(
-      buildWhen: (previous, current) =>
-          current is SinglePropertySuccess,
+      buildWhen: (previous, current) => current is SinglePropertySuccess,
       listener: (context, state) {
         if (state is SinglePropertySuccess) {
           selectedImage = state.property.images[0].image;
@@ -152,8 +143,7 @@ class _ImagePropertyScreenBodyWidgetState
                       left: 16.w,
                       right: 16.w,
                       child: Row(
-                        mainAxisAlignment:
-                            MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           AppbarIconProperty(
                             icon: Icons.arrow_back_ios_new,
@@ -164,8 +154,7 @@ class _ImagePropertyScreenBodyWidgetState
                             children: [
                               AppbarIconProperty(
                                 icon: Icons.bookmark_border_sharp,
-                                onTap: () =>
-                                    showWishlistMessage(context),
+                                onTap: () => showWishlistMessage(context),
                               ),
                               SizedBox(width: 12.w),
                               AppbarIconProperty(

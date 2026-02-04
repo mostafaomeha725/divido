@@ -17,7 +17,9 @@ class AllTransactionsResponse {
     return AllTransactionsResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: json['data'] != null ? AllTransactionsData.fromJson(json['data']) : null,
+      data: json['data'] != null
+          ? AllTransactionsData.fromJson(json['data'])
+          : null,
       errors: json['errors'] ?? {},
       meta: json['meta'] ?? {},
     );
@@ -47,7 +49,8 @@ class AllTransactionsData {
 
   factory AllTransactionsData.fromJson(Map<String, dynamic> json) {
     return AllTransactionsData(
-      transactions: (json['transactions'] as List<dynamic>?)
+      transactions:
+          (json['transactions'] as List<dynamic>?)
               ?.map((e) => Transaction.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],

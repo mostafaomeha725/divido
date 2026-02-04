@@ -13,11 +13,8 @@ class SimilarPropertiesSection extends StatefulWidget {
       _SimilarPropertiesSectionState();
 }
 
-class _SimilarPropertiesSectionState
-    extends State<SimilarPropertiesSection> {
-  final PageController _pageController = PageController(
-    viewportFraction: 0.90,
-  );
+class _SimilarPropertiesSectionState extends State<SimilarPropertiesSection> {
+  final PageController _pageController = PageController(viewportFraction: 0.90);
   final int propertyCount = 5;
 
   @override
@@ -42,8 +39,7 @@ class _SimilarPropertiesSectionState
                                 padding: EdgeInsets.only(right: 12.w),
                                 child: PropertyCard(
                                   property: state.properties[index],
-                                  issaved:
-                                      state.properties[index].isSaved,
+                                  issaved: state.properties[index].isSaved,
                                 ),
                               ),
                             ),

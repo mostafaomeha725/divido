@@ -17,9 +17,7 @@ class ResendOtpResponse {
     return ResendOtpResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: json['data'] != null
-          ? ResendOtpData.fromJson(json['data'])
-          : null,
+      data: json['data'] != null ? ResendOtpData.fromJson(json['data']) : null,
       errors: json['errors'] ?? {},
       meta: json['meta'] ?? {},
     );
