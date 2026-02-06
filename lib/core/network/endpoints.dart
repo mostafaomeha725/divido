@@ -37,6 +37,9 @@ class EndPoints {
   static const String rewardsTier = 'rewards/tier';
   static const String rewards = 'rewards';
 
+  /// Referral endpoints
+  static const String referralStats = 'referral/stats';
+
   /// Deposit endpoints
   static const String deposit = 'payments/deposit-intent';
 

@@ -4,7 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ReferralStats extends StatelessWidget {
-  const ReferralStats({super.key});
+  const ReferralStats({
+    super.key,
+    this.friendsJoined = 0,
+    this.friendsInvested = 0,
+  });
+
+  final int friendsJoined;
+  final int friendsInvested;
 
   @override
   Widget build(BuildContext context) {
@@ -17,13 +24,19 @@ class ReferralStats extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            BuildStatColumn(title: S().friendsJoined, value: '0'),
+            BuildStatColumn(
+              title: S().friendsJoined,
+              value: friendsJoined.toString(),
+            ),
             VerticalDivider(
               color: Colors.grey.shade400,
               thickness: 1.w,
               width: 32.w,
             ),
-            BuildStatColumn(title: S().friendsInvested, value: '0'),
+            BuildStatColumn(
+              title: S().friendsInvested,
+              value: friendsInvested.toString(),
+            ),
           ],
         ),
       ),

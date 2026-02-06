@@ -32,7 +32,8 @@ import 'package:divido/features/profile/presentation/screen/account_info_screen.
 import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
 import 'package:divido/features/profile/presentation/screen/learn_with_divido_screen.dart';
 import 'package:divido/features/profile/presentation/screen/security_and_privacy_screen.dart';
-import 'package:divido/features/rewards/presentation/screen/referrals_screen.dart';
+import 'package:divido/features/referral/cubit/referral_stats_cubit.dart';
+import 'package:divido/features/referral/page/referrals_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/agreement_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_info_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_screen.dart';
@@ -427,7 +428,10 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.referralsScreen,
       builder: (context, state) {
-        return ReferralsScreen();
+        return BlocProvider(
+          create: (context) => sl<ReferralStatsCubit>()..getReferralStats(),
+          child: const ReferralsScreen(),
+        );
       },
     ),
     GoRoute(
