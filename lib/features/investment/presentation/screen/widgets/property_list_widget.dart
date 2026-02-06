@@ -1,33 +1,75 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/features/investment/presentation/cubit/available_properties_cubit.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/property_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class PropertyListWidget extends StatefulWidget {
-  const PropertyListWidget({super.key});
+class PropertyListWidget extends StatelessWidget {
+  const PropertyListWidget({super.key, required this.tabIndex});
 
-  @override
-  State<PropertyListWidget> createState() => _PropertyListWidgetState();
-}
+  final int tabIndex;
 
-class _PropertyListWidgetState extends State<PropertyListWidget> {
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      padding: EdgeInsets.all(16.w),
-      itemCount: 3,
-      separatorBuilder: (_, __) => SizedBox(height: 16.h),
-      itemBuilder: (context, index) {
-        return PropertyCardWidget(
-          image: Assets.propertyimage, // Replace with real images
-          title: 'Blissful Living Studio',
-          location: 'Cairo, Egypt',
-          amount: index == 0 ? '1658.00' : '4545.00',
-          percentage: index == 0 ? '1.76%' : '2.76%',
-          isUp: index == 0,
-          chartAsset: index == 0 ? Assets.graphup : Assets.graph,
-        );
+    if (tabIndex != 0) {
+      return ListView.separated(
+        padding: EdgeInsets.all(16.w),
+        itemCount: 0,
+        physics: const NeverScrollableScrollPhysics(),
+        separatorBuilder: (_, _) => SizedBox(height: 16.h),
+        itemBuilder: (_, _) => const SizedBox.shrink(),
+      );
+    }
+    return BlocBuilder<AvailablePropertiesCubit, AvailablePropertiesState>(
+      builder: (context, state) {
+        if (state is AvailablePropertiesLoading) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (state is AvailablePropertiesFailure) {
+          return Center(
+            child: Padding(
+              padding: EdgeInsets.all(16.w),
+              child: Text(state.message),
+            ),
+          );
+        }
+        if (state is AvailablePropertiesSuccess) {
+          final list = state.properties;
+          if (list.isEmpty) {
+            return const Center(child: Text('No properties available'));
+          }
+          return ListView.separated(
+            padding: EdgeInsets.all(16.w),
+            itemCount: list.length,
+            physics: const NeverScrollableScrollPhysics(),
+            separatorBuilder: (_, __) => SizedBox(height: 16.h),
+            itemBuilder: (context, index) {
+              final p = list[index];
+              return PropertyCardWidget(
+                image: Assets.propertyimage,
+                title: p.title,
+                location: p.status.title,
+                amount: _formatAmount(p.investedAmount),
+                percentage: '${(p.netYield * 100).toStringAsFixed(1)}%',
+                isUp: true,
+                chartAsset: Assets.graphup,
+              );
+            },
+          );
+        }
+        return const SizedBox.shrink();
       },
     );
+  }
+
+  static String _formatAmount(int amount) {
+    if (amount >= 1000000) {
+      return '${(amount / 1000000).toStringAsFixed(1)}M';
+    }
+    if (amount >= 1000) {
+      return '${(amount / 1000).toStringAsFixed(1)}K';
+    }
+    return amount.toString();
   }
 }

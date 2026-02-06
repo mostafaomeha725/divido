@@ -21,6 +21,7 @@ import 'package:divido/features/investment/presentation/screen/investment_screen
 import 'package:divido/features/investment/presentation/screen/portfolio_details_screen.dart';
 import 'package:divido/features/investment/presentation/screen/view_investment_amount_screen.dart';
 import 'package:divido/features/investment/presentation/screen/view_portfolio_amount_details_screen.dart';
+import 'package:divido/features/investment/presentation/screen/my_properties_screen.dart';
 import 'package:divido/features/notification/presentation/cubit/notification_cubit.dart';
 import 'package:divido/features/notification/presentation/screens/complete_account_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
@@ -33,7 +34,8 @@ import 'package:divido/features/profile/presentation/screen/book_marks_screen.da
 import 'package:divido/features/profile/presentation/screen/divido_voice_screen.dart';
 import 'package:divido/features/profile/presentation/screen/learn_with_divido_screen.dart';
 import 'package:divido/features/profile/presentation/screen/security_and_privacy_screen.dart';
-import 'package:divido/features/rewards/presentation/screen/referrals_screen.dart';
+import 'package:divido/features/referral/cubit/referral_stats_cubit.dart';
+import 'package:divido/features/referral/page/referrals_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/agreement_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_info_screen.dart';
 import 'package:divido/features/setup_profile/presentation/screen/personal_information_screen.dart';
@@ -415,11 +417,19 @@ final routes = GoRouter(
         return ViewPortfolioAmountDetailsScreen();
       },
     ),
-
+    GoRoute(
+      path: Routes.myPropertiesScreen,
+      builder: (context, state) {
+        return const MyPropertiesScreen();
+      },
+    ),
     GoRoute(
       path: Routes.referralsScreen,
       builder: (context, state) {
-        return ReferralsScreen();
+        return BlocProvider(
+          create: (context) => sl<ReferralStatsCubit>()..getReferralStats(),
+          child: const ReferralsScreen(),
+        );
       },
     ),
     GoRoute(

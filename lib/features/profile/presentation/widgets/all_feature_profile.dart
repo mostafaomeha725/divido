@@ -136,6 +136,9 @@ class AllFeatureProfile extends StatelessWidget {
               FeatureProfile(
                 assetName: Assets.referAfriend,
                 title: S.of(context).referFriend,
+                onTap: () {
+                  context.push(Routes.referralsScreen);
+                },
               ),
               FeatureProfile(
                 title: S.of(context).rateUs,

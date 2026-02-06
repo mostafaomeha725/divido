@@ -37,11 +37,18 @@ class EndPoints {
   static const String rewardsTier = 'rewards/tier';
   static const String rewards = 'rewards';
 
+  /// Referral endpoints
+  static const String referralStats = 'referral/stats';
+
   /// Deposit endpoints
   static const String deposit = 'payments/deposit-intent';
 
   /// Investment endpoints
   static const String investments = 'investments';
   static const String calculateReturns = 'investments/calculate-returns';
+  static const String portfolio = 'portfolio';
+  static const String portfolioProperties = 'portfolio/properties';
+  static const String calculateReturns =
+      'investments/calculate-returns';
   static const String propertyCalculator = 'properties';
 }

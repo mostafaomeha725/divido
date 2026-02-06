@@ -2809,15 +2809,15 @@ class S {
     );
   }
 
-  /// `Active (6)`
+  /// `Active`
   String get statusActive {
     return Intl.message('Active (6)', name: 'statusActive', desc: '', args: []);
   }
 
-  /// `Pending (2)`
+  /// `Pending`
   String get statusPending {
     return Intl.message(
-      'Pending (2)',
+      'Pending',
       name: 'statusPending',
       desc: '',
       args: [],

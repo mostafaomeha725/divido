@@ -1,4 +1,4 @@
-import 'package:divido/features/rewards/presentation/screen/widgets/referrals_screen_body.dart';
+import 'package:divido/features/referral/widgets/referrals_screen_body.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/appbar_profile.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';

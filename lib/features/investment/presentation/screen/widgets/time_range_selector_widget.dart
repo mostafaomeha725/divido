@@ -3,17 +3,17 @@ import 'package:divido/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class TimeRangeSelectorWidget extends StatefulWidget {
-  const TimeRangeSelectorWidget({super.key});
+class TimeRangeSelectorWidget extends StatelessWidget {
+  const TimeRangeSelectorWidget({
+    super.key,
+    this.selectedRange = '1M',
+    this.onRangeSelected,
+  });
 
-  @override
-  State<TimeRangeSelectorWidget> createState() =>
-      _TimeRangeSelectorWidgetState();
-}
+  final String selectedRange;
+  final ValueChanged<String>? onRangeSelected;
 
-class _TimeRangeSelectorWidgetState extends State<TimeRangeSelectorWidget> {
-  final List<String> ranges = ['1D', '1M', '3M', '1Y', '3Y', '5Y'];
-  String selectedRange = '1D';
+  static const List<String> ranges = ['1D', '1M', '3M', '1Y', '3Y', '5Y'];
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +22,7 @@ class _TimeRangeSelectorWidgetState extends State<TimeRangeSelectorWidget> {
       children: ranges.map((range) {
         final bool isSelected = range == selectedRange;
         return GestureDetector(
-          onTap: () {
-            setState(() {
-              selectedRange = range;
-            });
-          },
+          onTap: () => onRangeSelected?.call(range),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
