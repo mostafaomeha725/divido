@@ -1,7 +1,6 @@
 import 'package:divido/core/currency/currency_cubit.dart';
 import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/core/utils/easy_loading.dart';
-import 'package:divido/features/profile/data/model/currencies_response.dart';
 import 'package:divido/features/profile/data/repository/currencies_repository.dart';
 import 'package:divido/features/wallet/data/model/wallet_response.dart';
 import 'package:equatable/equatable.dart';
@@ -28,7 +27,9 @@ class CurrenciesCubit extends Cubit<CurrenciesState> {
       },
       (response) {
         if (response.success) {
-          sl<CurrencyNotifier>().changeCurrency(response.data.currencyCode);
+          sl<CurrencyNotifier>().changeCurrency(
+            response.data.currencyCode,
+          );
           showSuccess(response.message);
           emit(SetCurrencySuccess(response.data.currencyCode));
         } else {
