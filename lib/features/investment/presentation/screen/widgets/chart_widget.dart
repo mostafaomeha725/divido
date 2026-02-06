@@ -4,12 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChartWidget extends StatefulWidget {
   final String selectedRange;
-  final Map<String, List<FlSpot>> chartDataByRange;
+  final List<FlSpot> chartSpots;
 
   const ChartWidget({
     super.key,
     required this.selectedRange,
-    required this.chartDataByRange,
+    required this.chartSpots,
   });
 
   @override
@@ -19,7 +19,7 @@ class ChartWidget extends StatefulWidget {
 class _ChartWidgetState extends State<ChartWidget> {
   @override
   Widget build(BuildContext context) {
-    final spots = widget.chartDataByRange[widget.selectedRange] ?? [];
+    final spots = widget.chartSpots;
     return SizedBox(
       height: 250.h,
       child: LineChart(

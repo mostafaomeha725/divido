@@ -13,6 +13,7 @@ import 'package:divido/features/profile/presentation/cubits/account_info/account
 import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
 import 'package:divido/features/profile/presentation/cubits/favorites/favorites_cubit.dart';
 import 'package:divido/features/investment/presentation/cubit/available_properties_cubit.dart';
+import 'package:divido/features/investment/presentation/cubit/portfolio_cubit.dart';
 import 'package:divido/features/referral/cubit/referral_stats_cubit.dart';
 import 'package:divido/features/rewards/presentation/cubit/reward_tier_cubit.dart';
 import 'package:divido/features/setup_profile/presentation/screen/cubit/setup_profile_cubit.dart';
@@ -64,6 +65,11 @@ class ServicesLocator {
     _initInvestmentCalculator();
     _initReferralStats();
     _initAvailableProperties();
+    _initPortfolio();
+  }
+
+  Future<void> _initPortfolio() async {
+    sl.registerFactory(() => PortfolioCubit(sl()));
   }
 
   Future<void> _initAvailableProperties() async {

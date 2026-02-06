@@ -2,6 +2,7 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/investment/data/model/portfolio_response.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/mini_Card_with_graph.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/mini_card.dart';
 import 'package:divido/generated/l10n.dart';
@@ -9,10 +10,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PortfolioValueCard extends StatelessWidget {
-  const PortfolioValueCard({super.key});
+  const PortfolioValueCard({super.key, this.portfolioData});
+
+  final PortfolioData? portfolioData;
+
+  static String _formatNumber(int value) {
+    if (value >= 1000000) {
+      return '${(value / 1000000).toStringAsFixed(1)}M';
+    }
+    if (value >= 1000) {
+      return '${(value / 1000).toStringAsFixed(0)}K';
+    }
+    return value.toString();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final currency = portfolioData?.currencyCode ?? 'EGP';
+    final propertiesOwned = portfolioData?.propertiesOwned ?? 100;
+    final occupancyRate = portfolioData?.occupancyRate ?? 75;
+    final totalAppreciation = portfolioData?.totalAppreciation ?? 0;
+
     return Container(
       color: const Color(0xfffff7ef),
       child: Container(
@@ -40,13 +58,13 @@ class PortfolioValueCard extends StatelessWidget {
                   text: TextSpan(
                     children: [
                       TextSpan(
-                        text: '20.000 ',
+                        text: '${_formatNumber(portfolioData?.totalInvestment ?? 20000)} ',
                         style: font32w700.copyWith(
                           color: const Color(0xff503E2B),
                         ),
                       ),
                       TextSpan(
-                        text: 'EGP',
+                        text: currency,
                         style: font26w700.copyWith(
                           color: const Color(0xff503E2B),
                         ),
@@ -62,13 +80,13 @@ class PortfolioValueCard extends StatelessWidget {
             Row(
               children: [
                 MiniCard(
-                  title: '100 items',
+                  title: '$propertiesOwned items',
                   subtitle: S().propertiesOwned,
                   icon: Assets.building,
                 ),
                 SizedBox(width: 12.w),
                 MiniCard(
-                  title: '75%',
+                  title: '$occupancyRate%',
                   subtitle: S().occupancyRate,
                   icon: Assets.building,
                 ),
@@ -76,7 +94,7 @@ class PortfolioValueCard extends StatelessWidget {
             ),
             SizedBox(height: 12.h),
             MiniCardWithGraph(
-              title: '75%',
+              title: '$totalAppreciation%',
               subtitle: S().totalAppreciation,
               icon: Assets.building,
               imagePath: Assets.graphup,
