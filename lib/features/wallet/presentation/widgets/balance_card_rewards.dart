@@ -30,10 +30,7 @@ class BalanceCardRewards extends StatelessWidget {
         border: Border.all(color: Colors.white),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 16.w,
-          vertical: 4.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
         child: Row(
           children: [
             Row(

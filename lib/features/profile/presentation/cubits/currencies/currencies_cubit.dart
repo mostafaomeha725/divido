@@ -28,9 +28,7 @@ class CurrenciesCubit extends Cubit<CurrenciesState> {
       },
       (response) {
         if (response.success) {
-          sl<CurrencyNotifier>().changeCurrency(
-            response.data.currencyCode,
-          );
+          sl<CurrencyNotifier>().changeCurrency(response.data.currencyCode);
           showSuccess(response.message);
           emit(SetCurrencySuccess(response.data.currencyCode));
         } else {

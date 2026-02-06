@@ -40,10 +40,7 @@ class ForgotPasswordData {
   final String resetToken;
   final int expiresIn;
 
-  ForgotPasswordData({
-    required this.resetToken,
-    required this.expiresIn,
-  });
+  ForgotPasswordData({required this.resetToken, required this.expiresIn});
 
   factory ForgotPasswordData.fromJson(Map<String, dynamic> json) {
     return ForgotPasswordData(

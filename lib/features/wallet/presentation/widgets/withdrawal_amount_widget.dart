@@ -12,12 +12,10 @@ class WithdrawalAmountWidget extends StatefulWidget {
   final Function(int? amount) onSelect;
 
   @override
-  State<WithdrawalAmountWidget> createState() =>
-      _WithdrawalAmountWidgetState();
+  State<WithdrawalAmountWidget> createState() => _WithdrawalAmountWidgetState();
 }
 
-class _WithdrawalAmountWidgetState
-    extends State<WithdrawalAmountWidget> {
+class _WithdrawalAmountWidgetState extends State<WithdrawalAmountWidget> {
   final TextEditingController _controller = TextEditingController();
   int? selectedAmount;
 
@@ -39,10 +37,7 @@ class _WithdrawalAmountWidgetState
           fillColor: const Color(0xffEDEDED),
           suffixIcon: Padding(
             padding: EdgeInsets.only(right: 12.w, top: 14.h),
-            child: Text(
-              'EGP',
-              style: font16w500.copyWith(color: Colors.grey),
-            ),
+            child: Text('EGP', style: font16w500.copyWith(color: Colors.grey)),
           ),
         ),
         SizedBox(height: 10.h),

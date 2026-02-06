@@ -17,9 +17,7 @@ class TierResponse {
     return TierResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: json['data'] != null
-          ? TierData.fromJson(json['data'])
-          : null,
+      data: json['data'] != null ? TierData.fromJson(json['data']) : null,
       errors: json['errors'] ?? {},
       meta: json['meta'] ?? {},
     );

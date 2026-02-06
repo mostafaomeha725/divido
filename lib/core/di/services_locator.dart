@@ -155,9 +155,7 @@ class ServicesLocator {
 
   Future<void> _initSharedPreferencesStorage() async {
     final sharedPreferences = await SharedPreferences.getInstance();
-    sl.registerLazySingleton(
-      () => PreferencesStorage(sharedPreferences),
-    );
+    sl.registerLazySingleton(() => PreferencesStorage(sharedPreferences));
   }
 
   void _initFlutterSecureStorage() {

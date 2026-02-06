@@ -29,9 +29,7 @@ class PropertyCubit extends Cubit<PropertyState> {
       (response) {
         final propertyResponse = PropertyResponse.fromJson(response);
         if (propertyResponse.success) {
-          emit(
-            PropertySuccess(propertyResponse.data.values.toList()),
-          );
+          emit(PropertySuccess(propertyResponse.data.values.toList()));
         } else {
           showError(propertyResponse.message);
           emit(PropertyFailure(propertyResponse.message));

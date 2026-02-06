@@ -70,11 +70,7 @@ class InvestmentStrategyCard extends StatelessWidget {
                   color: colorImage,
                   shape: BoxShape.circle,
                 ),
-                child: AppImage(
-                  imageUrl: assetName,
-                  width: 70.w,
-                  height: 70.h,
-                ),
+                child: AppImage(imageUrl: assetName, width: 70.w, height: 70.h),
               ),
             ],
           ),
@@ -111,10 +107,7 @@ class InvestmentStrategyCard extends StatelessWidget {
                   );
                 },
                 separatorBuilder: (context, index) {
-                  return Divider(
-                    height: 20.h,
-                    color: const Color(0xFFDCDCDC),
-                  );
+                  return Divider(height: 20.h, color: const Color(0xFFDCDCDC));
                 },
                 itemCount: lists.length,
                 shrinkWrap: true,

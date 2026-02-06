@@ -16,18 +16,14 @@ class InvestmentAmountSheetScreen {
       context: context,
       widgets: BlocProvider.value(
         value: context.read<InvestmentCubit>(),
-        child: InvestmentAmountSheetScreenBody(
-          propertyId: propertyId,
-        ),
+        child: InvestmentAmountSheetScreenBody(propertyId: propertyId),
       ),
       onPressed: () {
         GoRouter.of(context).pop();
       },
     ).whenComplete(() {
       if (context.mounted) {
-        context.read<SinglePropertyCubit>().getSingleProperty(
-          propertyId,
-        );
+        context.read<SinglePropertyCubit>().getSingleProperty(propertyId);
       }
     });
   }

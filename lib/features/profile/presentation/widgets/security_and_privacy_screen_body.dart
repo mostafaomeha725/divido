@@ -37,9 +37,8 @@ class SecurityAndPrivacyScreenBody extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => PublicContentScreen(
-                    title: S().termsAndConditions,
-                  ),
+                  builder: (context) =>
+                      PublicContentScreen(title: S().termsAndConditions),
                 ),
               );
             },

@@ -39,7 +39,7 @@ class AllTransactionsSuccess extends WalletState {
 }
 
 class AllTransactionsFailure extends WalletState {
-  final String message; 
+  final String message;
 
   const AllTransactionsFailure({required this.message});
 
@@ -57,7 +57,7 @@ class DepositSuccess extends WalletState {
 }
 
 class DepositFailure extends WalletState {
-  final String message;   
+  final String message;
 
   const DepositFailure({required this.message});
 

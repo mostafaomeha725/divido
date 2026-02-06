@@ -48,9 +48,7 @@ class RecentInvestorsBanner extends StatelessWidget {
               child: AppText(
                 S().peopleInvested,
                 alignment: AlignmentDirectional.centerStart,
-                style: font12w500.copyWith(
-                  color: const Color(0xffFF7000),
-                ),
+                style: font12w500.copyWith(color: const Color(0xffFF7000)),
                 overflow: TextOverflow.visible,
               ),
             ),

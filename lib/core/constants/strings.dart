@@ -1,6 +1,5 @@
 class AppStrings {
-  static const String baseUrl =
-      'https://tempweb90.com/divido/api/';
+  static const String baseUrl = 'https://tempweb90.com/divido/api/';
   static const String perPage = '10';
   static const String googlePlayUrl = '';
   static const String appStoreUrl = '';

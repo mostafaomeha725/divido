@@ -12,9 +12,7 @@ class WalletScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (context) => sl<WalletCubit>()..getWalletData(),
-        ),
+        BlocProvider(create: (context) => sl<WalletCubit>()..getWalletData()),
         BlocProvider(create: (context) => sl<CurrenciesCubit>()),
       ],
       child: BlocBuilder<WalletCubit, WalletState>(

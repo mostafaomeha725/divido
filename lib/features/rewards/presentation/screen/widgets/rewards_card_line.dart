@@ -12,10 +12,7 @@ class RewardsCardLine extends StatelessWidget {
       borderRadius: BorderRadius.circular(10.r),
       child: Stack(
         children: [
-          Container(
-            height: 10.h,
-            color: Colors.white.withValues(alpha: 0.7),
-          ),
+          Container(height: 10.h, color: Colors.white.withValues(alpha: 0.7)),
           FractionallySizedBox(
             alignment: Alignment.centerLeft,
             widthFactor: widthFactor,

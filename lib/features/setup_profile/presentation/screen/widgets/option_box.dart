@@ -66,10 +66,7 @@ class _OptionBoxState extends State<OptionBox> {
             },
             child: Container(
               margin: EdgeInsets.symmetric(vertical: 8.h),
-              padding: EdgeInsets.symmetric(
-                horizontal: 16.w,
-                vertical: 20.h,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
               decoration: BoxDecoration(
                 color: backgroundColor,
                 border: Border.all(color: borderColor, width: 1.5.w),
@@ -90,10 +87,7 @@ class _OptionBoxState extends State<OptionBox> {
                     height: 22.h,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: borderColor,
-                        width: 2.w,
-                      ),
+                      border: Border.all(color: borderColor, width: 2.w),
                     ),
                     child: innerCircle,
                   ),

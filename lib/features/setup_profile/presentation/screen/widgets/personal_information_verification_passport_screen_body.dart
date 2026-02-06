@@ -17,15 +17,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class PersonalInformationVerificationPassportScreenBody
-    extends StatefulWidget {
-  const PersonalInformationVerificationPassportScreenBody({
-    super.key,
-  });
+class PersonalInformationVerificationPassportScreenBody extends StatefulWidget {
+  const PersonalInformationVerificationPassportScreenBody({super.key});
 
   @override
-  State<PersonalInformationVerificationPassportScreenBody>
-  createState() =>
+  State<PersonalInformationVerificationPassportScreenBody> createState() =>
       _PersonalInformationVerificationPassportScreenBodyState();
 }
 
@@ -70,10 +66,7 @@ class _PersonalInformationVerificationPassportScreenBodyState
                 SizedBox(height: 16.h),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: AppText(
-                    S().uploadYourPassport,
-                    style: font18w500,
-                  ),
+                  child: AppText(S().uploadYourPassport, style: font18w500),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -88,11 +81,7 @@ class _PersonalInformationVerificationPassportScreenBodyState
                               child: CameraPreview(controller!),
                             )
                           : SizedBox.shrink(),
-                      AppAsset(
-                        assetName: 'gril',
-                        width: 380.w,
-                        height: 330.h,
-                      ),
+                      AppAsset(assetName: 'gril', width: 380.w, height: 330.h),
                     ],
                   ),
                 ),

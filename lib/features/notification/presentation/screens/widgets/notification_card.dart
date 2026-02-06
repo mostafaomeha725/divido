@@ -22,9 +22,7 @@ class NotificationCard extends StatelessWidget {
       margin: EdgeInsets.symmetric(vertical: 8.h),
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
-        color: isRead
-            ? const Color(0xfff6f6fe)
-            : const Color(0xFFfff1e5),
+        color: isRead ? const Color(0xfff6f6fe) : const Color(0xFFfff1e5),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Row(
@@ -36,10 +34,7 @@ class NotificationCard extends StatelessWidget {
             height: 55.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(
-                color: const Color(0xFFFF7A00),
-                width: 1.5.w,
-              ),
+              border: Border.all(color: const Color(0xFFFF7A00), width: 1.5.w),
             ),
             child: Padding(
               padding: EdgeInsets.all(10.w),
@@ -55,10 +50,7 @@ class NotificationCard extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: AppText(
-                        notificationData.title,
-                        style: font16w500,
-                      ),
+                      child: AppText(notificationData.title, style: font16w500),
                     ),
                     AppText(
                       AppDateTime.utcToLocalDateOnly(
@@ -72,9 +64,7 @@ class NotificationCard extends StatelessWidget {
                 AppText(
                   notificationData.description,
                   maxLines: 2,
-                  style: font16w400.copyWith(
-                    color: const Color(0xff8A8A8A),
-                  ),
+                  style: font16w400.copyWith(color: const Color(0xff8A8A8A)),
                 ),
               ],
             ),

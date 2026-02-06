@@ -29,11 +29,7 @@ class ProfileChangeImage extends StatelessWidget {
                   child: CircleAvatar(
                     radius: 16.r,
                     backgroundColor: Colors.orange,
-                    child: Icon(
-                      Icons.edit,
-                      size: 20.sp,
-                      color: Colors.white,
-                    ),
+                    child: Icon(Icons.edit, size: 20.sp, color: Colors.white),
                   ),
                 ),
               ],

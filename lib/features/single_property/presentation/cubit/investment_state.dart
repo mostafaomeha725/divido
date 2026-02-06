@@ -71,4 +71,3 @@ final class InvestCardFailure extends InvestmentState {
   @override
   List<Object> get props => [message];
 }
-

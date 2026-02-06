@@ -15,16 +15,14 @@ class InvestmentRepository {
   }) async {
     final response = await networkService.postData(
       endPoint: EndPoints.calculateReturns,
-      data: {
-        'property_id': propertyId,
-        'amount': amount,
-      },
+      data: {'property_id': propertyId, 'amount': amount},
     );
 
     return response.fold((failure) => Left(failure), (data) {
       try {
-        final calculateReturnsResponse =
-            CalculateReturnsResponse.fromJson(data);
+        final calculateReturnsResponse = CalculateReturnsResponse.fromJson(
+          data,
+        );
         return Right(calculateReturnsResponse);
       } catch (e) {
         return Left(Failure(e.toString()));
@@ -47,8 +45,9 @@ class InvestmentRepository {
 
     return response.fold((failure) => Left(failure), (data) {
       try {
-        final investmentWalletResponse =
-            InvestmentWalletResponse.fromJson(data);
+        final investmentWalletResponse = InvestmentWalletResponse.fromJson(
+          data,
+        );
         return Right(investmentWalletResponse);
       } catch (e) {
         return Left(Failure(e.toString()));
@@ -86,16 +85,12 @@ class InvestmentRepository {
   }) async {
     final response = await networkService.postData(
       endPoint: '${EndPoints.propertyCalculator}/$propertyId/calculator',
-      data: {
-        'amount': amount,
-        'years': years,
-      },
+      data: {'amount': amount, 'years': years},
     );
 
     return response.fold((failure) => Left(failure), (data) {
       try {
-        final calculatorResponse =
-            InvestmentCalculatorResponse.fromJson(data);
+        final calculatorResponse = InvestmentCalculatorResponse.fromJson(data);
         return Right(calculatorResponse);
       } catch (e) {
         return Left(Failure(e.toString()));
@@ -103,4 +98,3 @@ class InvestmentRepository {
     });
   }
 }
-

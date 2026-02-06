@@ -4,8 +4,5 @@ class DepositArgs {
   final String amount;
   final WalletCubit walletCubit;
 
-  DepositArgs({
-    required this.amount,
-    required this.walletCubit,
-  });
+  DepositArgs({required this.amount, required this.walletCubit});
 }

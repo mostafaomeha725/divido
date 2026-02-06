@@ -21,11 +21,9 @@ class ForgetPasswordScreenBody extends StatefulWidget {
       _ForgetPasswordScreenBodyState();
 }
 
-class _ForgetPasswordScreenBodyState
-    extends State<ForgetPasswordScreenBody> {
+class _ForgetPasswordScreenBodyState extends State<ForgetPasswordScreenBody> {
   String countryCode = '20';
-  final TextEditingController phoneController =
-      TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
 
   late ForgotPasswordCubit forgotPasswordCubit;
   String? resetToken;
@@ -107,9 +105,6 @@ class _ForgetPasswordScreenBodyState
   }
 
   void forgotPassword() {
-    forgotPasswordCubit.forgotPassword(
-      countryCode,
-      phoneController.text,
-    );
+    forgotPasswordCubit.forgotPassword(countryCode, phoneController.text);
   }
 }

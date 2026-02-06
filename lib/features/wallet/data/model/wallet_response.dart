@@ -17,9 +17,7 @@ class WalletResponse {
     return WalletResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: json['data'] != null
-          ? WalletData.fromJson(json['data'])
-          : null,
+      data: json['data'] != null ? WalletData.fromJson(json['data']) : null,
       errors: json['errors'] ?? {},
       meta: json['meta'] ?? {},
     );
@@ -67,9 +65,7 @@ class WalletData {
       'total_balance': totalBalance,
       'rewards_balance': rewardsBalance,
       'currency': currency.toJson(),
-      'recent_transactions': recentTransactions
-          .map((e) => e.toJson())
-          .toList(),
+      'recent_transactions': recentTransactions.map((e) => e.toJson()).toList(),
     };
   }
 }
@@ -79,11 +75,7 @@ class Currency {
   final String currencyCode;
   final String icon;
 
-  Currency({
-    required this.id,
-    required this.currencyCode,
-    required this.icon,
-  });
+  Currency({required this.id, required this.currencyCode, required this.icon});
 
   factory Currency.fromJson(Map<String, dynamic> json) {
     return Currency(

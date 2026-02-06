@@ -22,10 +22,8 @@ class ResetPasswordScreenBody extends StatefulWidget {
       _ResetPasswordScreenBodyState();
 }
 
-class _ResetPasswordScreenBodyState
-    extends State<ResetPasswordScreenBody> {
-  final TextEditingController passwordController =
-      TextEditingController();
+class _ResetPasswordScreenBodyState extends State<ResetPasswordScreenBody> {
+  final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmpasswordController =
       TextEditingController();
   bool obscurePassword = true;
@@ -55,25 +53,23 @@ class _ResetPasswordScreenBodyState
     }
 
     if (passwordController.text != confirmpasswordController.text) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Passwords do not match')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Passwords do not match')));
       return;
     }
 
     if (passwordController.text.length < 8) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Password must be at least 8 characters'),
-        ),
+        const SnackBar(content: Text('Password must be at least 8 characters')),
       );
       return;
     }
 
     if (widget.args?.resetToken == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Reset token is missing')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Reset token is missing')));
       return;
     }
 
@@ -100,10 +96,7 @@ class _ResetPasswordScreenBodyState
         child: Column(
           children: [
             SizedBox(height: 22.h),
-            AppText(
-              S.of(context).createNewPassword,
-              style: font24w700,
-            ),
+            AppText(S.of(context).createNewPassword, style: font24w700),
             SizedBox(height: 8.h),
             AppText(
               S().enterStrongPassword,
@@ -123,9 +116,7 @@ class _ResetPasswordScreenBodyState
               keyboardType: TextInputType.visiblePassword,
               suffixIcon: IconButton(
                 icon: Icon(
-                  obscurePassword
-                      ? Icons.visibility_off
-                      : Icons.visibility,
+                  obscurePassword ? Icons.visibility_off : Icons.visibility,
                   color: Colors.grey,
                 ),
                 onPressed: () {

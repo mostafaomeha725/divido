@@ -10,8 +10,7 @@ class PublicContentScreen extends StatefulWidget {
   final String title;
 
   @override
-  State<PublicContentScreen> createState() =>
-      _PublicContentScreenState();
+  State<PublicContentScreen> createState() => _PublicContentScreenState();
 }
 
 class _PublicContentScreenState extends State<PublicContentScreen> {

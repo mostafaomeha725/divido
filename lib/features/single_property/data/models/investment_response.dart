@@ -246,15 +246,11 @@ class InvestmentMeta {
   InvestmentMeta({this.status});
 
   factory InvestmentMeta.fromJson(Map<String, dynamic> json) {
-    return InvestmentMeta(
-      status: json['status'],
-    );
+    return InvestmentMeta(status: json['status']);
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'status': status,
-    };
+    return {'status': status};
   }
 }
 
@@ -336,7 +332,8 @@ class InvestmentCalculatorData {
       sharePrice: (json['share_price'] ?? 0).toDouble(),
       units: json['units'] ?? 0,
       netYieldPercentAnnual: (json['net_yield_percent_annual'] ?? 0).toDouble(),
-      annualCapitalGrowthPercent: (json['annual_capital_growth_percent'] ?? 0).toDouble(),
+      annualCapitalGrowthPercent: (json['annual_capital_growth_percent'] ?? 0)
+          .toDouble(),
       annualIncome: (json['annual_income'] ?? 0).toDouble(),
       totalIncome: (json['total_income'] ?? 0).toDouble(),
       capitalAppreciation: (json['capital_appreciation'] ?? 0).toDouble(),

@@ -184,6 +184,8 @@ class Assets {
   static const String stardown = "assets/svg/stardown.svg";
   static const String medicalHub = "assets/svg/medical.webp";
   static const String hugeiconsVideo = "assets/svg/hugeicons_video-02 (1).svg";
+  static const String usergroup = "assets/svg/hugeicons_user-group.svg";
+  static const String successstory = "assets/svg/success story.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

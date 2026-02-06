@@ -47,11 +47,7 @@ class ViewPortfolioAmountDetailsBottomCard extends StatelessWidget {
                       const ClassificationCard(),
                     ],
                   ),
-                  Icon(
-                    Icons.chevron_right,
-                    color: Colors.grey,
-                    size: 16.sp,
-                  ),
+                  Icon(Icons.chevron_right, color: Colors.grey, size: 16.sp),
                 ],
               ),
               SizedBox(height: 8.h),
@@ -66,9 +62,7 @@ class ViewPortfolioAmountDetailsBottomCard extends StatelessWidget {
                   AppText(S().total, style: font18w700),
                   AppText(
                     'EGP 5,000',
-                    style: font18w500.copyWith(
-                      color: const Color(0XFF8A8A8A),
-                    ),
+                    style: font18w500.copyWith(color: const Color(0XFF8A8A8A)),
                   ),
                 ],
               ),

@@ -15,8 +15,7 @@ class FundingTimelineSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SinglePropertyCubit, SinglePropertyState>(
-      buildWhen: (previous, current) =>
-          current is FundingTimelineSuccess,
+      buildWhen: (previous, current) => current is FundingTimelineSuccess,
       builder: (context, state) {
         return state is FundingTimelineSuccess
             ? Padding(
@@ -28,10 +27,7 @@ class FundingTimelineSection extends StatelessWidget {
                       children: [
                         AppSVG(assetName: Assets.calendar),
                         SizedBox(width: 10.h),
-                        AppText(
-                          S().fundingTimeline,
-                          style: font18w500,
-                        ),
+                        AppText(S().fundingTimeline, style: font18w500),
                       ],
                     ),
                     SizedBox(height: 20.h),

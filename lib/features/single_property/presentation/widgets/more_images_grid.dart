@@ -34,10 +34,7 @@ class MoreImagesGrid extends StatelessWidget {
               },
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12.r),
-                child: AppImage(
-                  imageUrl: images[index],
-                  fit: BoxFit.cover,
-                ),
+                child: AppImage(imageUrl: images[index], fit: BoxFit.cover),
               ),
             );
           },

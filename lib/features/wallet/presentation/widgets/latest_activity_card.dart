@@ -31,10 +31,7 @@ class LatestActivityCard extends StatelessWidget {
         border: Border.all(color: Colors.white),
       ),
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 25.w,
-          vertical: 14.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 25.w, vertical: 14.h),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -43,15 +40,11 @@ class LatestActivityCard extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(8.r),
                   decoration: BoxDecoration(
-                    color: isDeposit
-                        ? Color(0x1A1FC16B)
-                        : Color(0xfffaeaea),
+                    color: isDeposit ? Color(0x1A1FC16B) : Color(0xfffaeaea),
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: AppSVG(
-                    assetName: isDeposit
-                        ? Assets.arrowup
-                        : Assets.arrowDown,
+                    assetName: isDeposit ? Assets.arrowup : Assets.arrowDown,
                   ),
                 ),
                 SizedBox(width: 12.w),
@@ -65,9 +58,7 @@ class LatestActivityCard extends StatelessWidget {
                     ),
                     AppText(
                       S().completed,
-                      style: font10w400.copyWith(
-                        color: Color(0xff8A8A8A),
-                      ),
+                      style: font10w400.copyWith(color: Color(0xff8A8A8A)),
                     ),
                   ],
                 ),
@@ -80,16 +71,12 @@ class LatestActivityCard extends StatelessWidget {
                 AppText(
                   '${amount}EGP',
                   style: font16w700.copyWith(
-                    color: isDeposit
-                        ? Colors.green
-                        : Color(0xffD00416),
+                    color: isDeposit ? Colors.green : Color(0xffD00416),
                   ),
                 ),
                 AppText(
                   AppDateTime.utcToLocalDateOnly(date),
-                  style: font12w400.copyWith(
-                    color: Color(0xff8A8A8A),
-                  ),
+                  style: font12w400.copyWith(color: Color(0xff8A8A8A)),
                 ),
               ],
             ),

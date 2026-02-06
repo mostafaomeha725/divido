@@ -11,10 +11,7 @@ class ResetPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: BackWidget(),
-      ),
+      appBar: AppBar(automaticallyImplyLeading: false, title: BackWidget()),
       body: ResetPasswordScreenBody(args: args),
     );
   }

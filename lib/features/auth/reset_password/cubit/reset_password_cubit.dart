@@ -8,8 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'reset_password_state.dart';
 
 class ResetPasswordCubit extends Cubit<ResetPasswordState> {
-  ResetPasswordCubit(this.networkService)
-    : super(ResetPasswordInitial());
+  ResetPasswordCubit(this.networkService) : super(ResetPasswordInitial());
 
   final NetworkService networkService;
 
@@ -38,9 +37,7 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
         emit(ResetPasswordFailure(failure.message));
       },
       (response) {
-        final resetPasswordResponse = ResetPasswordResponse.fromJson(
-          response,
-        );
+        final resetPasswordResponse = ResetPasswordResponse.fromJson(response);
         if (resetPasswordResponse.success &&
             resetPasswordResponse.data?.passwordChanged == true) {
           emit(ResetPasswordSuccess(resetPasswordResponse.message));

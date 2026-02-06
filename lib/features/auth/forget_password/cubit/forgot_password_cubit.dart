@@ -7,23 +7,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'forgot_password_state.dart';
 
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
-  ForgotPasswordCubit(this.networkService)
-    : super(ForgotPasswordInitial());
+  ForgotPasswordCubit(this.networkService) : super(ForgotPasswordInitial());
 
   final NetworkService networkService;
 
-  Future<void> forgotPassword(
-    String countryCode,
-    String phoneNumber,
-  ) async {
+  Future<void> forgotPassword(String countryCode, String phoneNumber) async {
     showLoading();
 
     final response = await networkService.postData(
       endPoint: EndPoints.forgotPassword,
-      data: {
-        'country_code': '+$countryCode',
-        'phone_number': phoneNumber,
-      },
+      data: {'country_code': '+$countryCode', 'phone_number': phoneNumber},
     );
 
     hideLoading();
@@ -34,8 +27,9 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
         emit(ForgotPasswordFailure(failure.message));
       },
       (response) {
-        final forgotPasswordResponse =
-            ForgotPasswordResponse.fromJson(response);
+        final forgotPasswordResponse = ForgotPasswordResponse.fromJson(
+          response,
+        );
         if (forgotPasswordResponse.success) {
           showSuccess(forgotPasswordResponse.message);
           emit(

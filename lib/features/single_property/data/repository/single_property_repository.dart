@@ -20,8 +20,7 @@ class SinglePropertyRepository {
 
     return response.fold((failure) => Left(failure), (data) {
       try {
-        final singlePropertyResponse =
-            SinglePropertyResponse.fromJson(data);
+        final singlePropertyResponse = SinglePropertyResponse.fromJson(data);
         return Right(singlePropertyResponse);
       } catch (e) {
         return Left(Failure(e.toString()));
@@ -38,8 +37,7 @@ class SinglePropertyRepository {
 
     return response.fold((failure) => Left(failure), (data) {
       try {
-        final fundingTimelineResponse =
-            FundingTimelineResponse.fromJson(data);
+        final fundingTimelineResponse = FundingTimelineResponse.fromJson(data);
         return Right(fundingTimelineResponse);
       } catch (e) {
         return Left(Failure(e.toString()));
@@ -58,8 +56,9 @@ class SinglePropertyRepository {
 
     return response.fold((failure) => Left(failure), (data) {
       try {
-        final similarPropertiesResponse =
-            SimilarPropertiesResponse.fromJson(data);
+        final similarPropertiesResponse = SimilarPropertiesResponse.fromJson(
+          data,
+        );
         return Right(similarPropertiesResponse);
       } catch (e) {
         return Left(Failure(e.toString()));

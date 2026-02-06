@@ -7,8 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'investment_calculator_state.dart';
 
-class InvestmentCalculatorCubit
-    extends Cubit<InvestmentCalculatorState> {
+class InvestmentCalculatorCubit extends Cubit<InvestmentCalculatorState> {
   final InvestmentRepository repository;
 
   InvestmentCalculatorCubit(this.repository)
@@ -36,18 +35,14 @@ class InvestmentCalculatorCubit
     if (result.isRight()) {
       if (result.getRight()?.success == true &&
           result.getRight()?.data != null) {
-        emit(
-          InvestmentCalculatorSuccess(data: result.getRight()!.data!),
-        );
+        emit(InvestmentCalculatorSuccess(data: result.getRight()!.data!));
       } else {
-        final errorMessage =
-            result.getRight()?.message ?? 'An error occurred';
+        final errorMessage = result.getRight()?.message ?? 'An error occurred';
         showError(errorMessage);
         emit(InvestmentCalculatorFailure(message: errorMessage));
       }
     } else {
-      final errorMessage =
-          result.getLeft()?.message ?? 'An error occurred';
+      final errorMessage = result.getLeft()?.message ?? 'An error occurred';
       showError(errorMessage);
       emit(InvestmentCalculatorFailure(message: errorMessage));
     }

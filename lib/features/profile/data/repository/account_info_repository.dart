@@ -9,17 +9,12 @@ class AccountInfoRepository {
 
   AccountInfoRepository(this.networkService);
 
-  Future<Either<Failure, AccountInfoResponse>>
-  getAccountInfo() async {
-    final response = await networkService.getData(
-      endPoint: EndPoints.profile,
-    );
+  Future<Either<Failure, AccountInfoResponse>> getAccountInfo() async {
+    final response = await networkService.getData(endPoint: EndPoints.profile);
 
     return response.fold((failure) => Left(failure), (data) {
       try {
-        final accountInfoResponse = AccountInfoResponse.fromJson(
-          data,
-        );
+        final accountInfoResponse = AccountInfoResponse.fromJson(data);
         return Right(accountInfoResponse);
       } catch (e) {
         return Left(Failure('Failed to parse account info response'));

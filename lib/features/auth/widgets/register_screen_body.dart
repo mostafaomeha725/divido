@@ -21,19 +21,14 @@ class RegisterScreenBody extends StatefulWidget {
   const RegisterScreenBody({super.key});
 
   @override
-  State<RegisterScreenBody> createState() =>
-      _RegisterScreenBodyState();
+  State<RegisterScreenBody> createState() => _RegisterScreenBodyState();
 }
 
 class _RegisterScreenBodyState extends State<RegisterScreenBody> {
-  final TextEditingController phoneController =
-      TextEditingController();
-  final TextEditingController passwordController =
-      TextEditingController();
-  final TextEditingController fullnameController =
-      TextEditingController();
-  final TextEditingController emailController =
-      TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController fullnameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
 
   bool obscurePassword = true;
   String countryCode = '20'; // Default to Egypt
@@ -58,9 +53,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
   @override
   Widget build(BuildContext context) {
     final password = passwordController.text;
-    final passwordErrors = Validators.getPasswordValidationErrors(
-      password,
-    );
+    final passwordErrors = Validators.getPasswordValidationErrors(password);
     final allConditions = PasswordConditions.getAllConditions();
 
     return Padding(
@@ -72,10 +65,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
             SizedBox(height: 22.h),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w),
-              child: AppText(
-                S.of(context).createAccount,
-                style: font24w700,
-              ),
+              child: AppText(S.of(context).createAccount, style: font24w700),
             ),
             SizedBox(height: 8.h),
             AppText(S().startOwningRealEstate, style: font18w500),
@@ -135,9 +125,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
               keyboardType: TextInputType.visiblePassword,
               suffixIcon: IconButton(
                 icon: Icon(
-                  obscurePassword
-                      ? Icons.visibility_off
-                      : Icons.visibility,
+                  obscurePassword ? Icons.visibility_off : Icons.visibility,
                   color: Colors.grey,
                 ),
                 onPressed: () {
@@ -163,9 +151,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
                 child: Row(
                   children: [
                     Icon(
-                      isMet
-                          ? Icons.check_circle
-                          : Icons.radio_button_unchecked,
+                      isMet ? Icons.check_circle : Icons.radio_button_unchecked,
                       color: isMet ? Colors.green : Colors.grey,
                       size: 18,
                     ),
@@ -174,9 +160,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
                       condition,
                       style: TextStyle(
                         color: isMet ? Colors.green : Colors.grey,
-                        fontWeight: isMet
-                            ? FontWeight.w600
-                            : FontWeight.normal,
+                        fontWeight: isMet ? FontWeight.w600 : FontWeight.normal,
                       ),
                     ),
                   ],
@@ -203,9 +187,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
               children: [
                 AppText(
                   "${S().alreadyhaveaccount} ",
-                  style: font18w400.copyWith(
-                    color: const Color(0xff8a8a8a),
-                  ),
+                  style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
                 ),
                 GestureDetector(
                   onTap: () {
@@ -267,10 +249,7 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
       showError(S.of(context).phoneNumberRequired);
       return false;
     }
-    if (!Validators.isPhoneNumberValid(
-      phoneController.text,
-      countryCode,
-    )) {
+    if (!Validators.isPhoneNumberValid(phoneController.text, countryCode)) {
       showError(S.of(context).invalidPhoneNumber);
       return false;
     }

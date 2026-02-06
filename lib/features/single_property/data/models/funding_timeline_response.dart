@@ -13,9 +13,7 @@ class FundingTimelineResponse {
     required this.meta,
   });
 
-  factory FundingTimelineResponse.fromJson(
-    Map<String, dynamic> json,
-  ) {
+  factory FundingTimelineResponse.fromJson(Map<String, dynamic> json) {
     final Map<String, FundingTimelineEvent> events = {};
     if (json['data'] != null) {
       json['data'].forEach((key, value) {

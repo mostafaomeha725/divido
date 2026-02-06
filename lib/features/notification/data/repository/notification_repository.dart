@@ -19,9 +19,7 @@ class NotificationRepository {
 
     return response.fold((failure) => Left(failure), (data) {
       try {
-        final notificationResponse = NotificationResponse.fromJson(
-          data,
-        );
+        final notificationResponse = NotificationResponse.fromJson(data);
         return Right(notificationResponse);
       } catch (e) {
         return Left(Failure(e.toString()));

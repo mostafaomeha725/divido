@@ -26,11 +26,7 @@ class LocationTextPropertyCard extends StatelessWidget {
           SizedBox(width: 6.w),
           AppText(bedroomsNumber, style: font12w400),
           SizedBox(width: 16.w),
-          AppSVG(
-            assetName: Assets.checkmarkcircle,
-            width: 18.w,
-            height: 18.h,
-          ),
+          AppSVG(assetName: Assets.checkmarkcircle, width: 18.w, height: 18.h),
           SizedBox(width: 6.w),
           AppText(S().ready, style: font12w400),
           SizedBox(width: 16.w),

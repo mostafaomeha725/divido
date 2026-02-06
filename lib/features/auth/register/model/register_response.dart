@@ -17,9 +17,7 @@ class RegisterResponse {
     return RegisterResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: json['data'] != null
-          ? RegisterData.fromJson(json['data'])
-          : null,
+      data: json['data'] != null ? RegisterData.fromJson(json['data']) : null,
       errors: json['errors'] ?? {},
       meta: json['meta'] ?? {},
     );

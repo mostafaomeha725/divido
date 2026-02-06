@@ -41,18 +41,14 @@ class PropertyGallery extends StatelessWidget {
           separatorBuilder: (context, index) => SizedBox(width: 8.w),
           itemBuilder: (context, index) {
             if (index < visibleImages.length) {
-              final isSelected =
-                  selectedImage == visibleImages[index];
+              final isSelected = selectedImage == visibleImages[index];
               return GestureDetector(
                 onTap: () => onImageTap(visibleImages[index]),
                 child: Container(
                   decoration: BoxDecoration(
                     color: const Color(0xffc4c3c2),
                     border: isSelected
-                        ? Border.all(
-                            color: const Color(0xffFF7000),
-                            width: 2.w,
-                          )
+                        ? Border.all(color: const Color(0xffFF7000), width: 2.w)
                         : null,
                     borderRadius: BorderRadius.circular(14.r),
                   ),
@@ -123,9 +119,7 @@ class PropertyGallery extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: isSelected
-                      ? Colors.orange
-                      : Colors.transparent,
+                  color: isSelected ? Colors.orange : Colors.transparent,
                   width: 2.w,
                 ),
                 borderRadius: BorderRadius.circular(8.r),

@@ -14,8 +14,7 @@ class PhoneNumberTextField extends StatefulWidget {
   final Function(Country) onCountrySelected;
 
   @override
-  State<PhoneNumberTextField> createState() =>
-      _PhoneNumberTextFieldState();
+  State<PhoneNumberTextField> createState() => _PhoneNumberTextFieldState();
 }
 
 class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
@@ -41,10 +40,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
       fillColor: Colors.grey.shade200,
       borderColor: Colors.transparent,
 
-      contentPadding: EdgeInsets.symmetric(
-        vertical: 24.h,
-        horizontal: 16.w,
-      ),
+      contentPadding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 16.w),
       prefixIcon: InkWell(
         onTap: () {
           showCountryPicker(

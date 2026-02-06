@@ -19,8 +19,7 @@ class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
 
   @override
-  State<MainNavigationScreen> createState() =>
-      _MainNavigationScreenState();
+  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
 }
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
@@ -73,31 +72,19 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           type: BottomNavigationBarType.fixed,
           selectedItemColor: Colors.orange,
           unselectedItemColor: Colors.grey,
-          selectedLabelStyle: font12w400.copyWith(
-            color: Color(0xffFF7000),
-          ),
-          unselectedLabelStyle: font12w400.copyWith(
-            color: Color(0xff282828),
-          ),
+          selectedLabelStyle: font12w400.copyWith(color: Color(0xffFF7000)),
+          unselectedLabelStyle: font12w400.copyWith(color: Color(0xff282828)),
           showUnselectedLabels: true,
           items: [
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(
-                  0,
-                  Assets.homeOrange,
-                  Assets.home,
-                ),
+                assetName: getTabIcon(0, Assets.homeOrange, Assets.home),
               ),
               label: S().home,
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(
-                  1,
-                  Assets.walletOrange,
-                  Assets.wallet,
-                ),
+                assetName: getTabIcon(1, Assets.walletOrange, Assets.wallet),
               ),
               label: S().wallet,
             ),
@@ -113,21 +100,13 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(
-                  3,
-                  Assets.rewardsOrange,
-                  Assets.rewards,
-                ),
+                assetName: getTabIcon(3, Assets.rewardsOrange, Assets.rewards),
               ),
               label: S().rewards,
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(
-                  4,
-                  Assets.userOrange,
-                  Assets.user,
-                ),
+                assetName: getTabIcon(4, Assets.userOrange, Assets.user),
               ),
               label: S().profile,
             ),

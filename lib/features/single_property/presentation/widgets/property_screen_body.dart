@@ -16,8 +16,7 @@ class PropertyScreenBody extends StatefulWidget {
   final String propertyId;
 
   @override
-  State<PropertyScreenBody> createState() =>
-      _PropertyScreenBodyState();
+  State<PropertyScreenBody> createState() => _PropertyScreenBodyState();
 }
 
 class _PropertyScreenBodyState extends State<PropertyScreenBody> {
@@ -55,10 +54,7 @@ class _PropertyScreenBodyState extends State<PropertyScreenBody> {
         Container(
           margin: EdgeInsets.only(bottom: 10.h),
           color: Colors.white,
-          padding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: 12.h,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           child: Row(
             children: [
               // Expanded(

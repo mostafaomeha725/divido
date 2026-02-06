@@ -31,6 +31,7 @@ import 'package:divido/features/profile/presentation/cubits/favorites/favorites_
 import 'package:divido/features/profile/presentation/screen/Preferences_screen.dart';
 import 'package:divido/features/profile/presentation/screen/account_info_screen.dart';
 import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
+import 'package:divido/features/profile/presentation/screen/divido_voice_screen.dart';
 import 'package:divido/features/profile/presentation/screen/learn_with_divido_screen.dart';
 import 'package:divido/features/profile/presentation/screen/security_and_privacy_screen.dart';
 import 'package:divido/features/referral/cubit/referral_stats_cubit.dart';
@@ -71,8 +72,7 @@ import 'route_paths.dart';
 
 GlobalKey<NavigatorState>? navigatorKey = GlobalKey<NavigatorState>();
 
-final CustomGoRouterObserver customGoRouterObserver =
-    CustomGoRouterObserver();
+final CustomGoRouterObserver customGoRouterObserver = CustomGoRouterObserver();
 
 final routes = GoRouter(
   initialLocation: Routes.splashScreen,
@@ -340,13 +340,9 @@ final routes = GoRouter(
 
         return MultiBlocProvider(
           providers: [
-            BlocProvider(
-              create: (context) => sl<SinglePropertyCubit>(),
-            ),
+            BlocProvider(create: (context) => sl<SinglePropertyCubit>()),
             BlocProvider(create: (context) => sl<InvestmentCubit>()),
-            BlocProvider(
-              create: (context) => sl<InvestmentCalculatorCubit>(),
-            ),
+            BlocProvider(create: (context) => sl<InvestmentCalculatorCubit>()),
           ],
           child: PropertyScreen(propertyId: propertyId),
         );
@@ -360,13 +356,9 @@ final routes = GoRouter(
         return CustomTransitionPage(
           opaque: false,
           barrierColor: Colors.black.withValues(alpha: 0.5),
-          transitionsBuilder:
-              (context, animation, secondaryAnimation, child) {
-                return FadeTransition(
-                  opacity: animation,
-                  child: child,
-                );
-              },
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
           child: FullImageViewerOverlay(
             images: args.images,
             initialImage: args.initialImage,
@@ -474,6 +466,12 @@ final routes = GoRouter(
       path: Routes.learnWithDividoScreen,
       builder: (context, state) {
         return LearnWithDividoScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.dividoVoiceScreen,
+      builder: (context, state) {
+        return DividoVoiceScreen();
       },
     ),
 

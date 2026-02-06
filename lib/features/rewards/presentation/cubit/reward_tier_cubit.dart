@@ -32,8 +32,7 @@ class RewardTierCubit extends Cubit<RewardTierState> {
         emit(RewardTierFailure(message: errorMessage));
       }
     } else {
-      final errorMessage =
-          result.getLeft()?.message ?? 'An error occurred';
+      final errorMessage = result.getLeft()?.message ?? 'An error occurred';
       showError(errorMessage);
       emit(RewardTierFailure(message: errorMessage));
     }
@@ -57,8 +56,7 @@ class RewardTierCubit extends Cubit<RewardTierState> {
         emit(RewardsFailure(message: errorMessage));
       }
     } else {
-      final errorMessage =
-          result.getLeft()?.message ?? 'An error occurred';
+      final errorMessage = result.getLeft()?.message ?? 'An error occurred';
       showError(errorMessage);
       emit(RewardsFailure(message: errorMessage));
     }

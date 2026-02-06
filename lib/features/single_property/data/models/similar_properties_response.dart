@@ -90,7 +90,8 @@ class SimilarProperty {
           : null,
       isSaved: json['is_saved'] ?? false,
       strategy: PropertyStrategy.fromJson(json['strategy'] ?? {}),
-      strategies: (json['strategies'] as List<dynamic>?)
+      strategies:
+          (json['strategies'] as List<dynamic>?)
               ?.map((e) => PropertyStrategy.fromJson(e))
               .toList() ??
           [],
@@ -114,4 +115,3 @@ class SimilarProperty {
     };
   }
 }
-

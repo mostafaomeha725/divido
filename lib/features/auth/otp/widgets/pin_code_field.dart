@@ -21,8 +21,7 @@ class _PinCodeFieldState extends State<PinCodeField> {
   @override
   void initState() {
     super.initState();
-    _errorController =
-        StreamController<ErrorAnimationType>.broadcast();
+    _errorController = StreamController<ErrorAnimationType>.broadcast();
   }
 
   @override
@@ -51,10 +50,7 @@ class _PinCodeFieldState extends State<PinCodeField> {
             showCursor: false,
             cursorColor: Colors.transparent,
             keyboardType: TextInputType.number,
-            textStyle: TextStyle(
-              fontSize: 24.sp,
-              fontWeight: FontWeight.w500,
-            ),
+            textStyle: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.w500),
             pinTheme: PinTheme(
               shape: PinCodeFieldShape.box,
               borderRadius: BorderRadius.circular(12.r),

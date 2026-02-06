@@ -20,9 +20,7 @@ class PreferencesScreenBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentLang = Localizations.localeOf(context).languageCode;
-    final String otherLangText = currentLang == 'en'
-        ? 'English'
-        : 'Arabic';
+    final String otherLangText = currentLang == 'en' ? 'English' : 'Arabic';
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -54,9 +52,7 @@ class PreferencesScreenBody extends StatelessWidget {
                       context: context,
                       currencies: state.currencies.values.toList(),
                       onChooseCurrency: (currency) {
-                        context.read<CurrenciesCubit>().setCurrency(
-                          -2026,
-                        );
+                        context.read<CurrenciesCubit>().setCurrency(-2026);
                       },
                     );
                   }
@@ -75,10 +71,7 @@ class PreferencesScreenBody extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Container(
-            padding: EdgeInsets.symmetric(
-              vertical: 5.h,
-              horizontal: 6.w,
-            ),
+            padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 6.w),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12.r),
               color: Colors.grey.shade200,

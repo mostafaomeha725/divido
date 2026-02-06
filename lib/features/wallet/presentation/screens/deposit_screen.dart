@@ -21,9 +21,7 @@ class DepositScreen extends StatelessWidget {
             context,
             MaterialPageRoute(
               builder: (context) {
-                return WebviewPayScreen(
-                  redirectUrl: state.redirectUrl,
-                );
+                return WebviewPayScreen(redirectUrl: state.redirectUrl);
               },
             ),
           ).then((value) {
