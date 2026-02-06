@@ -1,24 +1,33 @@
 class AvailablePropertiesResponse {
   final bool success;
   final String message;
-  final Map<String, dynamic>? data;
+  final List<AvailableProperty> items;
   final Map<String, dynamic> errors;
   final AvailablePropertiesMeta? meta;
 
   AvailablePropertiesResponse({
     required this.success,
     required this.message,
-    this.data,
+    required this.items,
     required this.errors,
     this.meta,
   });
 
   factory AvailablePropertiesResponse.fromJson(Map<String, dynamic> json) {
-    final dataRaw = json['data'];
+    final dataRaw = json['data'] as Map<String, dynamic>?;
+    List<AvailableProperty> itemsList = [];
+    if (dataRaw != null && dataRaw['items'] != null) {
+      final itemsRaw = dataRaw['items'] as List<dynamic>? ?? [];
+      itemsList = itemsRaw
+          .map((e) =>
+              AvailableProperty.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    }
+
     return AvailablePropertiesResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: dataRaw != null ? Map<String, dynamic>.from(dataRaw) : null,
+      items: itemsList,
       errors: json['errors'] != null
           ? Map<String, dynamic>.from(json['errors'])
           : {},
@@ -29,67 +38,81 @@ class AvailablePropertiesResponse {
     );
   }
 
-  /// Returns data as list (API returns object with "0", "1", ... keys).
-  List<AvailableProperty> get propertiesList {
-    if (data == null || data!.isEmpty) return [];
-    return data!.entries
-        .map((e) => AvailableProperty.fromJson(
-            Map<String, dynamic>.from(e.value as Map)))
-        .toList();
-  }
+  List<AvailableProperty> get propertiesList => items;
 }
 
 class AvailableProperty {
-  final int id;
-  final String name;
+  final String id;
+  final String title;
+  final int shares;
   final int sharePrice;
-  final int minInvestment;
-  final num expectedRoi;
-  final String investmentTerm;
-  final int availableShares;
-  final int availableAmount;
+  final int investedAmount;
+  final String beds;
+  final num annualCapitalGrowth;
+  final num netYield;
+  final String image;
+  final bool isSaved;
+  final bool isActive;
+  final String state;
   final AvailablePropertyStatus status;
 
   AvailableProperty({
     required this.id,
-    required this.name,
+    required this.title,
+    required this.shares,
     required this.sharePrice,
-    required this.minInvestment,
-    required this.expectedRoi,
-    required this.investmentTerm,
-    required this.availableShares,
-    required this.availableAmount,
+    required this.investedAmount,
+    required this.beds,
+    required this.annualCapitalGrowth,
+    required this.netYield,
+    required this.image,
+    required this.isSaved,
+    required this.isActive,
+    required this.state,
     required this.status,
   });
 
   factory AvailableProperty.fromJson(Map<String, dynamic> json) {
     return AvailableProperty(
-      id: json['id'] as int? ?? 0,
-      name: json['name'] as String? ?? '',
+      id: json['id']?.toString() ?? '',
+      title: json['title'] as String? ?? '',
+      shares: (json['shares'] as num?)?.toInt() ?? 0,
       sharePrice: (json['share_price'] as num?)?.toInt() ?? 0,
-      minInvestment: (json['min_investment'] as num?)?.toInt() ?? 0,
-      expectedRoi: (json['expected_roi'] as num?) ?? 0,
-      investmentTerm: json['investment_term'] as String? ?? '',
-      availableShares: (json['available_shares'] as num?)?.toInt() ?? 0,
-      availableAmount: (json['available_amount'] as num?)?.toInt() ?? 0,
+      investedAmount: (json['invested_amount'] as num?)?.toInt() ?? 0,
+      beds: json['beds']?.toString() ?? '',
+      annualCapitalGrowth: (json['annual_capital_growth'] as num?) ?? 0,
+      netYield: (json['net_yield'] as num?) ?? 0,
+      image: json['image'] as String? ?? '',
+      isSaved: json['is_saved'] as bool? ?? false,
+      isActive: json['is_active'] as bool? ?? false,
+      state: json['state'] as String? ?? '',
       status: json['status'] != null
           ? AvailablePropertyStatus.fromJson(
               Map<String, dynamic>.from(json['status'] as Map))
-          : AvailablePropertyStatus(id: 0, title: ''),
+          : AvailablePropertyStatus(id: 0, titleEn: '', titleAr: ''),
     );
   }
 }
 
 class AvailablePropertyStatus {
   final int id;
-  final String title;
+  final String titleEn;
+  final String titleAr;
 
-  AvailablePropertyStatus({required this.id, required this.title});
+  AvailablePropertyStatus({
+    required this.id,
+    required this.titleEn,
+    required this.titleAr,
+  });
+
+  /// Use for display; prefer title_en for English, title_ar for Arabic.
+  String get title => titleEn.isNotEmpty ? titleEn : titleAr;
 
   factory AvailablePropertyStatus.fromJson(Map<String, dynamic> json) {
     return AvailablePropertyStatus(
       id: (json['id'] as num?)?.toInt() ?? 0,
-      title: json['title'] as String? ?? '',
+      titleEn: json['title_en'] as String? ?? '',
+      titleAr: json['title_ar'] as String? ?? '',
     );
   }
 }

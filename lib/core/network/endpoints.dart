@@ -45,8 +45,7 @@ class EndPoints {
 
   /// Investment endpoints
   static const String investments = 'investments';
-  static const String availableProperties =
-      'investments/available-properties';
+  static const String portfolioProperties = 'portfolio/properties';
   static const String calculateReturns =
       'investments/calculate-returns';
   static const String propertyCalculator = 'properties';

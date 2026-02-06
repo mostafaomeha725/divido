@@ -19,7 +19,7 @@ class AvailablePropertiesCubit extends Cubit<AvailablePropertiesState> {
     showLoading();
 
     final response = await _networkService.getData(
-      endPoint: EndPoints.availableProperties,
+      endPoint: EndPoints.portfolioProperties,
       queryParameters: {'per_page': _perPage, 'page': page},
     );
 

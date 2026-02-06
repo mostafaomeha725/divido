@@ -55,10 +55,10 @@ class MyPropertiesScreen extends StatelessWidget {
                   final p = list[index];
                   return PropertyCardWidget(
                     image: Assets.propertyimage,
-                    title: p.name,
+                    title: p.title,
                     location: p.status.title,
-                    amount: _formatAmount(p.minInvestment),
-                    percentage: '${p.expectedRoi.toStringAsFixed(1)}%',
+                    amount: _formatAmount(p.investedAmount),
+                    percentage: '${(p.netYield * 100).toStringAsFixed(1)}%',
                     isUp: true,
                     chartAsset: Assets.graphup,
                   );
