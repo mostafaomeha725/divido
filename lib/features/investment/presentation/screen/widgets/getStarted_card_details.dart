@@ -15,7 +15,8 @@ class GetStartedCardDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        GoRouter.of(context).push(Routes.getStartedPortofolioScreen);
+        context.push(Routes.learnWithDividoScreen);
+        // GoRouter.of(context).push(Routes.getStartedPortofolioScreen);
       },
       child: Padding(
         padding: EdgeInsets.all(20.w),
@@ -48,7 +49,9 @@ class GetStartedCardDetails extends StatelessWidget {
                   SizedBox(height: 2),
                   AppText(
                     S().firstInvestmentPrompt,
-                    style: font14w400.copyWith(color: const Color(0xff8A8A8A)),
+                    style: font14w400.copyWith(
+                      color: const Color(0xff8A8A8A),
+                    ),
                     overflow: TextOverflow.visible,
                   ),
                 ],
