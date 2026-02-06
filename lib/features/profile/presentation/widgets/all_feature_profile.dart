@@ -6,9 +6,11 @@ import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:in_app_review/in_app_review.dart';
 
 class AllFeatureProfile extends StatelessWidget {
-  const AllFeatureProfile({super.key});
+  AllFeatureProfile({super.key});
+  final InAppReview inAppReview = InAppReview.instance;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +49,9 @@ class AllFeatureProfile extends StatelessWidget {
                 title: S.of(context).securityPrivacy,
                 assetName: Assets.securitylock,
                 onTap: () {
-                  GoRouter.of(context).push(Routes.securityAndPrivacyScreen);
+                  GoRouter.of(
+                    context,
+                  ).push(Routes.securityAndPrivacyScreen);
                 },
               ),
               SizedBox(height: 16.h),
@@ -87,8 +91,9 @@ class AllFeatureProfile extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) =>
-                          PublicContentScreen(title: S.of(context).aboutDivido),
+                      builder: (context) => PublicContentScreen(
+                        title: S.of(context).aboutDivido,
+                      ),
                     ),
                   );
                 },
@@ -114,8 +119,9 @@ class AllFeatureProfile extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) =>
-                          PublicContentScreen(title: S.of(context).helpSupport),
+                      builder: (context) => PublicContentScreen(
+                        title: S.of(context).helpSupport,
+                      ),
                     ),
                   );
                 },
@@ -143,6 +149,11 @@ class AllFeatureProfile extends StatelessWidget {
               FeatureProfile(
                 title: S.of(context).rateUs,
                 assetName: Assets.rateUs,
+                onTap: () async {
+                  if (await inAppReview.isAvailable()) {
+                    inAppReview.requestReview();
+                  }
+                },
               ),
               FeatureProfile(
                 title: S.of(context).feedbackSurvey,
