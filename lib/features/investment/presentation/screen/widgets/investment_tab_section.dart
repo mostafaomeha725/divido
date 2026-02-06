@@ -1,7 +1,10 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/core/di/services_locator.dart';
+import 'package:divido/features/investment/presentation/cubit/available_properties_cubit.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/chart_widget.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/get_started_card.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/income_summary_widget.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/mini_card.dart';
@@ -9,6 +12,8 @@ import 'package:divido/features/investment/presentation/screen/widgets/portfolio
 import 'package:divido/features/investment/presentation/screen/widgets/portfolio_value_card.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/projection_legend.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/property_list_screen.dart';
+import 'package:divido/core/routes/route_paths.dart';
+import 'package:go_router/go_router.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/styled_dropdown.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/time_range_selector_widget.dart';
 import 'package:divido/features/investment/presentation/screen/widgets/top_numbers_row.dart';
@@ -162,15 +167,25 @@ class _InvestmentTabSectionState extends State<InvestmentTabSection> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 AppText(S().myProperties, style: font18w700),
-                AppText(
-                  S().seeAll,
-                  style: font16w400.copyWith(color: const Color(0xffFF7000)),
+                GestureDetector(
+                  onTap: () => context.push(Routes.myPropertiesScreen),
+                  child: AppText(
+                    S().seeAll,
+                    style: font16w400.copyWith(color: const Color(0xffFF7000)),
+                  ),
                 ),
               ],
             ),
           ),
           SizedBox(height: 6.h),
-          SizedBox(height: 460.h, child: const PropertyListScreen()),
+          SizedBox(
+            height: 460.h,
+            child: BlocProvider(
+              create: (_) =>
+                  sl<AvailablePropertiesCubit>()..loadAvailableProperties(),
+              child: const PropertyListScreen(),
+            ),
+          ),
         ],
       ),
     );

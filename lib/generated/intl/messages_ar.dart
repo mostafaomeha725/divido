@@ -650,9 +650,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ابدأ بـ 25 ألف جنيه"),
         "startWith25kTitle":
             MessageLookupByLibrary.simpleMessage("ابدأ بـ 25 ألف جنيه فقط"),
-        "statusActive": MessageLookupByLibrary.simpleMessage("نشط (6)"),
-        "statusPending":
-            MessageLookupByLibrary.simpleMessage("قيد الانتظار (2)"),
+        "statusActive": MessageLookupByLibrary.simpleMessage("نشط "),
+        "statusPending": MessageLookupByLibrary.simpleMessage("قيد الانتظار"),
         "step1": MessageLookupByLibrary.simpleMessage("الخطوة 1"),
         "step2": MessageLookupByLibrary.simpleMessage("الخطوة 2"),
         "step3": MessageLookupByLibrary.simpleMessage("الخطوة 3"),

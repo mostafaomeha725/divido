@@ -656,8 +656,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Start with 25K EGP."),
         "startWith25kTitle":
             MessageLookupByLibrary.simpleMessage("Start with Just 25K EGP"),
-        "statusActive": MessageLookupByLibrary.simpleMessage("Active (6)"),
-        "statusPending": MessageLookupByLibrary.simpleMessage("Pending (2)"),
+        "statusActive": MessageLookupByLibrary.simpleMessage("Active"),
+        "statusPending": MessageLookupByLibrary.simpleMessage("Pending"),
         "step1": MessageLookupByLibrary.simpleMessage("Step 1"),
         "step2": MessageLookupByLibrary.simpleMessage("Step 2"),
         "step3": MessageLookupByLibrary.simpleMessage("Step 3"),
