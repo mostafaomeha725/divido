@@ -266,7 +266,7 @@ final routes = GoRouter(
     GoRoute(
       path: Routes.mainNavigationScreen,
       builder: (context, state) {
-        return MainNavigationScreen();
+        return MainNavigationScreen(key: mainNavigationKey);
       },
     ),
     GoRoute(

@@ -15,15 +15,31 @@ import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// Global key to access [MainNavigationScreen] state from other screens.
+/// Use [MainNavigationScreenState.goToTab] to switch tabs, e.g.:
+/// `mainNavigationKey.currentState?.goToTab(1);`
+final GlobalKey<MainNavigationScreenState> mainNavigationKey =
+    GlobalKey<MainNavigationScreenState>();
+
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
 
   @override
-  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
+  State<MainNavigationScreen> createState() =>
+      MainNavigationScreenState();
 }
 
-class _MainNavigationScreenState extends State<MainNavigationScreen> {
+class MainNavigationScreenState extends State<MainNavigationScreen> {
   int _currentIndex = 0;
+
+  /// Switch to tab by index (0: Home, 1: Wallet, 2: Investment, 3: Rewards, 4: Profile).
+  void goToTab(int index) {
+    if (index >= 0 &&
+        index < _screens.length &&
+        index != _currentIndex) {
+      setState(() => _currentIndex = index);
+    }
+  }
 
   final List<Widget> _screens = [
     HomeScreen(),
@@ -72,19 +88,31 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           type: BottomNavigationBarType.fixed,
           selectedItemColor: Colors.orange,
           unselectedItemColor: Colors.grey,
-          selectedLabelStyle: font12w400.copyWith(color: Color(0xffFF7000)),
-          unselectedLabelStyle: font12w400.copyWith(color: Color(0xff282828)),
+          selectedLabelStyle: font12w400.copyWith(
+            color: Color(0xffFF7000),
+          ),
+          unselectedLabelStyle: font12w400.copyWith(
+            color: Color(0xff282828),
+          ),
           showUnselectedLabels: true,
           items: [
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(0, Assets.homeOrange, Assets.home),
+                assetName: getTabIcon(
+                  0,
+                  Assets.homeOrange,
+                  Assets.home,
+                ),
               ),
               label: S().home,
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(1, Assets.walletOrange, Assets.wallet),
+                assetName: getTabIcon(
+                  1,
+                  Assets.walletOrange,
+                  Assets.wallet,
+                ),
               ),
               label: S().wallet,
             ),
@@ -100,13 +128,21 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(3, Assets.rewardsOrange, Assets.rewards),
+                assetName: getTabIcon(
+                  3,
+                  Assets.rewardsOrange,
+                  Assets.rewards,
+                ),
               ),
               label: S().rewards,
             ),
             BottomNavigationBarItem(
               icon: IconMainNavigationScreen(
-                assetName: getTabIcon(4, Assets.userOrange, Assets.user),
+                assetName: getTabIcon(
+                  4,
+                  Assets.userOrange,
+                  Assets.user,
+                ),
               ),
               label: S().profile,
             ),
