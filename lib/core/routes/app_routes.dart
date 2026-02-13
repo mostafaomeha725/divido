@@ -18,14 +18,15 @@ import 'package:divido/features/home/presentation/screens/main_navigation_screen
 import 'package:divido/features/investment/presentation/screen/checkout_portfolio_screen.dart';
 import 'package:divido/features/investment/presentation/screen/get_started_portfolio_screen.dart';
 import 'package:divido/features/investment/presentation/screen/investment_screen.dart';
+import 'package:divido/features/investment/presentation/screen/my_properties_screen.dart';
 import 'package:divido/features/investment/presentation/screen/portfolio_details_screen.dart';
 import 'package:divido/features/investment/presentation/screen/view_investment_amount_screen.dart';
 import 'package:divido/features/investment/presentation/screen/view_portfolio_amount_details_screen.dart';
-import 'package:divido/features/investment/presentation/screen/my_properties_screen.dart';
 import 'package:divido/features/notification/presentation/cubit/notification_cubit.dart';
 import 'package:divido/features/notification/presentation/screens/complete_account_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/empty_notification_screen.dart';
 import 'package:divido/features/notification/presentation/screens/notification_screen.dart';
+import 'package:divido/features/profile/data/model/account_info_response.dart';
 import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
 import 'package:divido/features/profile/presentation/cubits/favorites/favorites_cubit.dart';
 import 'package:divido/features/profile/presentation/screen/Preferences_screen.dart';
@@ -72,7 +73,8 @@ import 'route_paths.dart';
 
 GlobalKey<NavigatorState>? navigatorKey = GlobalKey<NavigatorState>();
 
-final CustomGoRouterObserver customGoRouterObserver = CustomGoRouterObserver();
+final CustomGoRouterObserver customGoRouterObserver =
+    CustomGoRouterObserver();
 
 final routes = GoRouter(
   initialLocation: Routes.splashScreen,
@@ -285,9 +287,10 @@ final routes = GoRouter(
       },
     ),
     GoRoute(
-      path: Routes.completeaccountnotificationsScreen,
+      path: Routes.completeAccountNotificationsScreen,
       builder: (context, state) {
-        return CompleteAccountNotificationScreen();
+        final args = state.extra as SetupSteps;
+        return CompleteAccountNotificationScreen(setupSteps: args);
       },
     ),
     GoRoute(
@@ -340,9 +343,13 @@ final routes = GoRouter(
 
         return MultiBlocProvider(
           providers: [
-            BlocProvider(create: (context) => sl<SinglePropertyCubit>()),
+            BlocProvider(
+              create: (context) => sl<SinglePropertyCubit>(),
+            ),
             BlocProvider(create: (context) => sl<InvestmentCubit>()),
-            BlocProvider(create: (context) => sl<InvestmentCalculatorCubit>()),
+            BlocProvider(
+              create: (context) => sl<InvestmentCalculatorCubit>(),
+            ),
           ],
           child: PropertyScreen(propertyId: propertyId),
         );
@@ -356,9 +363,13 @@ final routes = GoRouter(
         return CustomTransitionPage(
           opaque: false,
           barrierColor: Colors.black.withValues(alpha: 0.5),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
+          transitionsBuilder:
+              (context, animation, secondaryAnimation, child) {
+                return FadeTransition(
+                  opacity: animation,
+                  child: child,
+                );
+              },
           child: FullImageViewerOverlay(
             images: args.images,
             initialImage: args.initialImage,
@@ -427,7 +438,8 @@ final routes = GoRouter(
       path: Routes.referralsScreen,
       builder: (context, state) {
         return BlocProvider(
-          create: (context) => sl<ReferralStatsCubit>()..getReferralStats(),
+          create: (context) =>
+              sl<ReferralStatsCubit>()..getReferralStats(),
           child: const ReferralsScreen(),
         );
       },

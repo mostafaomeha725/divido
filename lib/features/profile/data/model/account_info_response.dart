@@ -36,6 +36,38 @@ class AccountInfoResponse {
   }
 }
 
+class SetupSteps {
+  final bool register;
+  final bool completeData;
+  final bool verification;
+  final bool termsAndConditions;
+
+  const SetupSteps({
+    this.register = false,
+    this.completeData = false,
+    this.verification = false,
+    this.termsAndConditions = false,
+  });
+
+  factory SetupSteps.fromJson(Map<String, dynamic> json) {
+    return SetupSteps(
+      register: json['register'] ?? false,
+      completeData: json['complete_data'] ?? false,
+      verification: json['verification'] ?? false,
+      termsAndConditions: json['terms_and_conditions'] ?? false,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'register': register,
+      'complete_data': completeData,
+      'verification': verification,
+      'terms_and_conditions': termsAndConditions,
+    };
+  }
+}
+
 class AccountInfoData {
   final int id;
   final String fullName;
@@ -48,6 +80,7 @@ class AccountInfoData {
   final String? idFront;
   final String? idBack;
   final String? passport;
+  final SetupSteps setupSteps;
 
   AccountInfoData({
     required this.id,
@@ -61,6 +94,7 @@ class AccountInfoData {
     this.idFront,
     this.idBack,
     this.passport,
+    this.setupSteps = const SetupSteps(),
   });
 
   factory AccountInfoData.fromJson(Map<String, dynamic> json) {
@@ -76,6 +110,11 @@ class AccountInfoData {
       idFront: json['id_front'],
       idBack: json['id_back'],
       passport: json['passport'],
+      setupSteps: json['setup_steps'] != null
+          ? SetupSteps.fromJson(
+              Map<String, dynamic>.from(json['setup_steps'] as Map),
+            )
+          : const SetupSteps(),
     );
   }
 
@@ -92,6 +131,7 @@ class AccountInfoData {
       'id_front': idFront,
       'id_back': idBack,
       'passport': passport,
+      'setup_steps': setupSteps.toJson(),
     };
   }
 }

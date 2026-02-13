@@ -3,13 +3,19 @@ import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/notification/presentation/screens/widgets/check_icon_card.dart';
 import 'package:divido/features/notification/presentation/screens/widgets/step_account_card.dart';
+import 'package:divido/features/profile/data/model/account_info_response.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class CompleteAccountNotificationScreenBody extends StatelessWidget {
-  const CompleteAccountNotificationScreenBody({super.key});
+  const CompleteAccountNotificationScreenBody({
+    super.key,
+    required this.setupSteps,
+  });
+
+  final SetupSteps setupSteps;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +28,9 @@ class CompleteAccountNotificationScreenBody extends StatelessWidget {
           SizedBox(height: 16.h),
           AppText(
             S().completeAccountSetup,
-            style: font16w600.copyWith(color: const Color(0xffFF7000)),
+            style: font16w600.copyWith(
+              color: const Color(0xffFF7000),
+            ),
           ),
           SizedBox(height: 6.h),
           AppText(
@@ -32,23 +40,25 @@ class CompleteAccountNotificationScreenBody extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           StepAccountCard(
-            isActive: true,
+            isActive: setupSteps.register,
             title: S().step1,
             subtitle: S().accountCreation,
+            time: '2 Mins',
           ),
           StepAccountCard(
-            isActive: true,
+            isActive: setupSteps.completeData,
             title: S().step2,
             subtitle: S().personalInformation,
+            time: '2 Mins',
           ),
           StepAccountCard(
-            isActive: false,
+            isActive: setupSteps.verification,
             title: S().step3,
             subtitle: S().verification,
             time: '2 Mins',
           ),
           StepAccountCard(
-            isActive: false,
+            isActive: setupSteps.termsAndConditions,
             title: S().step4,
             subtitle: S().termsAndConditions,
             time: '2 Mins',

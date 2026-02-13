@@ -26,7 +26,7 @@ class ProfileTabSection extends StatelessWidget {
           20.verticalSpace,
           ProfileChangeImage(),
           SizedBox(height: 24.h),
-          ProfileCompletionCard(currentStep: 2, totalSteps: 4),
+          ProfileCompletionCard(),
           SizedBox(height: 24.h),
           AllFeatureProfile(),
           SizedBox(height: 20.h),
