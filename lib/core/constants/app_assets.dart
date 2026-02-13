@@ -186,6 +186,9 @@ class Assets {
   static const String hugeiconsVideo = "assets/svg/hugeicons_video-02 (1).svg";
   static const String usergroup = "assets/svg/hugeicons_user-group.svg";
   static const String successstory = "assets/svg/success story.svg";
+  static const String storyup = "assets/svg/storyup.svg";
+  static const String storydown = "assets/svg/storydown.svg";
+  static const String storygirlimage = "assets/svg/story_girl_image.jpg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

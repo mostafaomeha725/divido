@@ -52,18 +52,35 @@ class _LearnWithDividoTabSectionState extends State<LearnWithDividoTabSection> {
               );
             }),
           ),
-          Row(
-            children: List.generate(tabs.length, (index) {
-              return Expanded(
-                child: Container(
-                  height: 3.h,
-                  color: selectedIndex == index
-                      ? Colors.orange
-                      : Colors.transparent,
-                ),
-              );
-            }),
+
+          Stack(
+            children: [
+              Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Container(height: 2.h, color: const Color(0xffE5E5E7)),
+              ),
+
+              Row(
+                children: List.generate(tabs.length, (index) {
+                  final isSelected = selectedIndex == index;
+                  return Expanded(
+                    child: Container(
+                      height: 4.h,
+                      decoration: BoxDecoration(
+                        color: isSelected
+                            ? const Color(0xffFF7000)
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(2.r),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ],
           ),
+
           LearnWithDividoTabContent(selectedIndex: selectedIndex),
         ],
       ),
