@@ -1,6 +1,5 @@
-import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/theme/styles.dart';
-import 'package:divido/core/widgets/app_asset.dart';
+import 'package:divido/core/widgets/app_image.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -45,17 +44,10 @@ class StoryCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-            child: Image.network(
-              imageUrl,
-              height: 150.h,
-              errorBuilder: (_, __, ___) => AppAsset(
-                assetName: Assets.singleProperty,
-                height: 150.h,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(20.r),
             ),
+            child: AppImage(imageUrl: imageUrl),
           ),
           Padding(
             padding: EdgeInsets.only(
@@ -69,14 +61,18 @@ class StoryCard extends StatelessWidget {
               children: [
                 AppText(
                   title,
-                  style: font14w700.copyWith(fontFamily: 'Montserrat'),
+                  style: font14w700.copyWith(
+                    fontFamily: 'Montserrat',
+                  ),
                 ),
                 SizedBox(height: 12.h),
                 AppText(
                   description,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
-                  style: font14w400.copyWith(fontFamily: 'Montserrat'),
+                  style: font14w400.copyWith(
+                    fontFamily: 'Montserrat',
+                  ),
                 ),
                 SizedBox(height: 16.h),
                 GestureDetector(

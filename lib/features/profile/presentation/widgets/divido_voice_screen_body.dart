@@ -39,15 +39,17 @@ class DividoVoiceScreenBody extends StatelessWidget {
                   children: [
                     AppText(
                       S().videoTestimonials,
-                      style: font14w700.copyWith(fontFamily: 'Montserrat'),
-                    ),
-                    AppText(
-                      S().seeAll,
-                      style: font12w700.copyWith(
-                        color: const Color(0xFFFF7000),
+                      style: font14w700.copyWith(
                         fontFamily: 'Montserrat',
                       ),
                     ),
+                    // AppText(
+                    //   S().seeAll,
+                    //   style: font12w700.copyWith(
+                    //     color: const Color(0xFFFF7000),
+                    //     fontFamily: 'Montserrat',
+                    //   ),
+                    // ),
                   ],
                 ),
               ),
@@ -60,7 +62,9 @@ class DividoVoiceScreenBody extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: AppText(
                   S().successStories,
-                  style: font14w700.copyWith(fontFamily: 'Montserrat'),
+                  style: font14w700.copyWith(
+                    fontFamily: 'Montserrat',
+                  ),
                 ),
               ),
               SizedBox(height: 20.h),
@@ -69,29 +73,29 @@ class DividoVoiceScreenBody extends StatelessWidget {
                   (story) => Padding(
                     padding: EdgeInsets.only(bottom: 20.h),
                     child: StoryCard(
-                      imageUrl:
-                          story.image.isNotEmpty ? story.image.first : '',
+                      imageUrl: story.image.isNotEmpty
+                          ? story.image.first
+                          : '',
                       title: story.title,
                       description: story.description,
                     ),
                   ),
                 )
-              else
-                ...[
-                  StoryCard(
-                    imageUrl: '',
-                    title: 'Title Here',
-                    description:
-                        'Finding a reliable platform for fractional ownership was tough until I found Divido. The transparency about property management',
-                  ),
-                  SizedBox(height: 20.h),
-                  StoryCard(
-                    imageUrl: '',
-                    title: 'Title Here',
-                    description:
-                        'Finding a reliable platform for fractional ownership was tough until I found Divido. The transparency about property management',
-                  ),
-                ],
+              else ...[
+                StoryCard(
+                  imageUrl: '',
+                  title: 'Title Here',
+                  description:
+                      'Finding a reliable platform for fractional ownership was tough until I found Divido. The transparency about property management',
+                ),
+                SizedBox(height: 20.h),
+                StoryCard(
+                  imageUrl: '',
+                  title: 'Title Here',
+                  description:
+                      'Finding a reliable platform for fractional ownership was tough until I found Divido. The transparency about property management',
+                ),
+              ],
               SizedBox(height: 20.h),
             ],
           ),

@@ -410,7 +410,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "investmentTips":
             MessageLookupByLibrary.simpleMessage("نصائح استثمارية"),
         "investments": MessageLookupByLibrary.simpleMessage("الاستثمارات"),
-        "investor": MessageLookupByLibrary.simpleMessage("المستثمر"),
+        "investor": MessageLookupByLibrary.simpleMessage("مستثمر"),
         "inviteAFriendDesc": MessageLookupByLibrary.simpleMessage(
             "شارك رابط الدعوة الخاص بك أدناه."),
         "inviteAFriendTitle":
