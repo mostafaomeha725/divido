@@ -477,7 +477,7 @@
   "passwordDoesNotMeetRequirements": "كلمة المرور لا تستوفي المتطلبات",
   "noSavedProperties": "لا يوجد عقارات محفوظة",
   "communityGrowth": "نمو المجتمع",
-"happyInvestors": "أكثر من 5,000 مستثمر سعيد",
+"happyInvestors": "مستثمر سعيد",
 "videoTestimonials": "شهادات الفيديو",
 "successStories": "قصص النجاح",
 "readFullStory": "اقرأ القصة كاملة",
@@ -502,7 +502,7 @@
   "weeklyLedger": "النشرة الأسبوعية",
   "curatedInsights": "احصل على تحليلات مختارة تصل مباشرة إلى بريدك كل يوم اثنين.",
   "subscribe": "اشترك",
-  "investmentTips": MessageLookupByLibrary.simpleMessage("نصائح استثمارية"),
+  "investmentTips": "نصائح استثمارية"
 
 
 }

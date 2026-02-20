@@ -7,10 +7,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HappyInvestorsCard extends StatelessWidget {
-  const HappyInvestorsCard({super.key});
+  final int? investorsCount;
+
+  const HappyInvestorsCard({super.key, this.investorsCount});
 
   @override
   Widget build(BuildContext context) {
+    final countText = investorsCount != null
+        ? '$investorsCount ${S().happyInvestors}'
+        : S().happyInvestors;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Container(
@@ -39,7 +44,7 @@ class HappyInvestorsCard extends StatelessWidget {
               children: [
                 AppText(S().communityGrowth, style: font12w400),
                 SizedBox(height: 4.h),
-                AppText(S().happyInvestors, style: font16w700),
+                AppText(countText, style: font16w700),
               ],
             ),
           ],

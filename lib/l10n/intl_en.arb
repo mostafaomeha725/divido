@@ -473,7 +473,7 @@
 "passwordDoesNotMeetRequirements": "Password does not meet the requirements",
 "noSavedProperties": "No saved properties",
 "communityGrowth": "Community Growth",
-"happyInvestors": "5,000+ Happy Investors",
+"happyInvestors": "Happy Investors",
 "videoTestimonials": "Video Testimonials",
 "successStories": "Success Stories",
 "readFullStory": "Read full story",
@@ -497,7 +497,7 @@
   "weeklyLedger": "The Weekly Ledger",
   "curatedInsights": "Get curated insights delivered directly to your inbox every Monday.",
   "subscribe": "SUBSCRIBE",
-  "investmentTips": MessageLookupByLibrary.simpleMessage("Investment Tips"),
+  "investmentTips": "Investment Tips"
 
 
 }

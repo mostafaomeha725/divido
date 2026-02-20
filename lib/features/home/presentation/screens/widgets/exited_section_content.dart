@@ -19,7 +19,7 @@ class ExitedSectionContent extends StatelessWidget {
         SizedBox(height: 24.h),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: ProfileCompletionCard(currentStep: 2, totalSteps: 4),
+          child: ProfileCompletionCard(),
         ),
         SizedBox(height: 24.h),
         AppText(
