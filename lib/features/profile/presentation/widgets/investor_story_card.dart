@@ -11,6 +11,7 @@ class InvestorStoryCard extends StatelessWidget {
   final String name;
   final String role;
   final StoryType type;
+  final String? authorAvatarUrl;
 
   const InvestorStoryCard({
     super.key,
@@ -19,6 +20,7 @@ class InvestorStoryCard extends StatelessWidget {
     required this.name,
     required this.role,
     required this.type,
+    this.authorAvatarUrl,
   });
 
   @override
@@ -117,7 +119,7 @@ class InvestorStoryCard extends StatelessWidget {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(50.r),
                           child: AppImage(
-                            imageUrl: image,
+                            imageUrl: authorAvatarUrl ?? image,
                             width: 48.w,
                             height: 48.w,
                             fit: BoxFit.cover,

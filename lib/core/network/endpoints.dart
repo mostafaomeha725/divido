@@ -22,6 +22,7 @@ class EndPoints {
   static const String currencies = 'currencies';
   static const String savedProperties = 'saved-properties';
   static const String dividoVoices = 'divido-voices';
+  static const String academyStories = 'academy/stories';
 
   static const String homeProperties = 'properties';
 
