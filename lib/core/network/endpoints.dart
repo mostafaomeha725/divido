@@ -24,6 +24,7 @@ class EndPoints {
   static const String dividoVoices = 'divido-voices';
   static const String academyStories = 'academy/stories';
   static const String academyLessons = 'academy/lessons';
+  static const String academyInsights = 'academy/insights';
   static String academyLessonComplete(String lessonId) =>
       'academy/lessons/$lessonId/complete';
 
