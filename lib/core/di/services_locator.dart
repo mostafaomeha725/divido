@@ -11,6 +11,7 @@ import 'package:divido/features/notification/presentation/cubit/notification_cub
 import 'package:divido/features/profile/data/repository/currencies_repository.dart';
 import 'package:divido/features/profile/presentation/cubits/account_info/account_info_cubit.dart';
 import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
+import 'package:divido/features/profile/presentation/cubits/academy_lessons/academy_lessons_cubit.dart';
 import 'package:divido/features/profile/presentation/cubits/academy_stories/academy_stories_cubit.dart';
 import 'package:divido/features/profile/presentation/cubits/divido_voice/divido_voice_cubit.dart';
 import 'package:divido/features/profile/presentation/cubits/favorites/favorites_cubit.dart';
@@ -67,6 +68,7 @@ class ServicesLocator {
     _initFavorites();
     _initDividoVoice();
     _initAcademyStories();
+    _initAcademyLessons();
     _initInvestmentCalculator();
     _initReferralStats();
     _initAvailableProperties();
@@ -104,6 +106,10 @@ class ServicesLocator {
 
   Future<void> _initAcademyStories() async {
     sl.registerFactory(() => AcademyStoriesCubit(sl()));
+  }
+
+  Future<void> _initAcademyLessons() async {
+    sl.registerFactory(() => AcademyLessonsCubit(sl()));
   }
 
   Future<void> _initLogin() async {

@@ -23,6 +23,9 @@ class EndPoints {
   static const String savedProperties = 'saved-properties';
   static const String dividoVoices = 'divido-voices';
   static const String academyStories = 'academy/stories';
+  static const String academyLessons = 'academy/lessons';
+  static String academyLessonComplete(String lessonId) =>
+      'academy/lessons/$lessonId/complete';
 
   static const String homeProperties = 'properties';
 
