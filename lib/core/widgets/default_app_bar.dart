@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 import '/core/cache/preferences_storage.dart';
 import '/core/di/services_locator.dart';
 import '/core/theme/styles.dart';
-import 'app_svg.dart';
 
-class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
+class DefaultAppBar extends StatelessWidget
+    implements PreferredSizeWidget {
   const DefaultAppBar({
     super.key,
     required this.title,
@@ -32,7 +32,12 @@ class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: () => context.pop(),
               icon: Transform.flip(
                 flipX: sl<PreferencesStorage>().isEnglish(),
-                child: const AppSVG(assetName: 'back'),
+                child: Icon(
+                  Directionality.of(context) == TextDirection.ltr
+                      ? Icons.arrow_forward_ios
+                      : Icons.arrow_back_ios_new_rounded,
+                  color: Colors.black,
+                ),
               ),
             )
           : null,

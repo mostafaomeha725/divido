@@ -1,6 +1,7 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/features/home/presentation/screens/main_navigation_screen.dart';
+import 'package:divido/features/how_divido_works.dart';
 import 'package:divido/features/profile/presentation/widgets/feature_profile.dart';
 import 'package:divido/features/public_content/public_content_screen.dart';
 import 'package:divido/generated/l10n.dart';
@@ -109,9 +110,7 @@ class AllFeatureProfile extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => PublicContentScreen(
-                        title: S.of(context).howDividoWorks,
-                      ),
+                      builder: (context) => HowDividoWorksScreen(),
                     ),
                   );
                 },
