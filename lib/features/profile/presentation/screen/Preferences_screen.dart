@@ -11,7 +11,7 @@ class PreferencesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: AppbarProfile(text: S().settings, iswidget: false),
+        title: AppbarProfile(text: S().preferences, iswidget: false),
       ),
       body: PreferencesScreenBody(),
     );

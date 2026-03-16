@@ -29,7 +29,7 @@ import 'package:divido/features/notification/presentation/screens/notification_s
 import 'package:divido/features/profile/data/model/account_info_response.dart';
 import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
 import 'package:divido/features/profile/presentation/cubits/favorites/favorites_cubit.dart';
-import 'package:divido/features/profile/presentation/screen/Preferences_screen.dart';
+import 'package:divido/features/profile/presentation/screen/preferences_screen.dart';
 import 'package:divido/features/profile/presentation/screen/account_info_screen.dart';
 import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
 import 'package:divido/features/profile/presentation/screen/divido_voice_screen.dart';
