@@ -1,9 +1,9 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/home/presentation/screens/widgets/profile_completed_card.dart';
-import 'package:divido/features/profile/presentation/screen/remove_account_request_sheet_screen.dart';
 import 'package:divido/features/profile/presentation/widgets/all_feature_profile.dart';
 import 'package:divido/features/profile/presentation/widgets/divido_voice_card.dart';
 import 'package:divido/features/profile/presentation/widgets/profile_change_image.dart';
@@ -13,6 +13,7 @@ import 'package:divido/features/setup_profile/presentation/screen/widgets/button
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class ProfileTabSection extends StatelessWidget {
   const ProfileTabSection({super.key});
@@ -41,22 +42,34 @@ class ProfileTabSection extends StatelessWidget {
             text: S.of(context).logout,
             textSize: 10.sp,
             textWeight: FontWeight.w400,
-            onPressed: () {
-              RemoveAccountRequestSheetScreen.removeAccountRequestSheetScreen(
-                context: context,
-              );
-            },
+            onPressed: () => context.go(Routes.loginScreen),
             child: AppSVG(assetName: Assets.logout),
           ),
           SizedBox(height: 24.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SocialBorder(assetName: Assets.hugeiconsfacebook),
-              SocialBorder(assetName: Assets.hugeiconsInstagram),
-              SocialBorder(assetName: Assets.hugeiconslinkedin),
-              SocialBorder(assetName: Assets.hugeiconsNewTwitter),
-              SocialBorder(assetName: Assets.hugeiconsYoutube),
+              SocialBorder(
+                assetName: Assets.hugeiconsfacebook,
+                url: 'https://www.facebook.com/projectdivido/',
+              ),
+              SocialBorder(
+                assetName: Assets.hugeiconsInstagram,
+                url:
+                    'https://www.instagram.com/projectdivido/?utm_source=ig_web_button_share_sheet',
+              ),
+              SocialBorder(
+                assetName: Assets.hugeiconslinkedin,
+                url: 'https://www.linkedin.com/company/107747051',
+              ),
+              SocialBorder(
+                assetName: Assets.hugeiconsNewTwitter,
+                url: 'https://x.com/projectdivido',
+              ),
+              SocialBorder(
+                assetName: Assets.hugeiconsYoutube,
+                url: '',
+              ),
             ],
           ),
           SizedBox(height: 24.h),
