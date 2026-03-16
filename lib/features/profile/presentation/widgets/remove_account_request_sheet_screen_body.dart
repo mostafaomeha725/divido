@@ -53,7 +53,9 @@ class RemoveAccountRequestSheetScreenBody extends StatelessWidget {
             text: S().deleteMyAccount,
             textColor: Colors.black,
             onPressed: () {
-              GoRouter.of(context).pushReplacement(Routes.loginScreen);
+              GoRouter.of(
+                context,
+              ).pushReplacement(Routes.loginScreen);
             },
             color: Colors.white,
             borderColor: const Color(0xffD3D3D3),

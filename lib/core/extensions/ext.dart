@@ -12,9 +12,10 @@ extension ResponsiveRadiuse on num {
 
 extension StringColor on String {
   Color toColor() {
-    var hexString = this;
+    var hexString = isEmpty ? '#000000' : this;
     final buffer = StringBuffer();
-    if (hexString.length == 6 || hexString.length == 7) buffer.write('ff');
+    if (hexString.length == 6 || hexString.length == 7)
+      buffer.write('ff');
     buffer.write(hexString.replaceFirst('#', ''));
     return Color(int.parse(buffer.toString(), radix: 16));
   }
@@ -57,10 +58,12 @@ extension TimeConverter on int {
 }
 
 extension BorderRadiusAnyWidget on Widget {
-  ClipRRect borderRadius(int borderRadius, [Clip clip = Clip.antiAlias]) =>
-      ClipRRect(
-        clipBehavior: clip,
-        borderRadius: borderRadius.bRadius,
-        child: this,
-      );
+  ClipRRect borderRadius(
+    int borderRadius, [
+    Clip clip = Clip.antiAlias,
+  ]) => ClipRRect(
+    clipBehavior: clip,
+    borderRadius: borderRadius.bRadius,
+    child: this,
+  );
 }

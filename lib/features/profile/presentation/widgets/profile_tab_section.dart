@@ -66,10 +66,10 @@ class ProfileTabSection extends StatelessWidget {
                 assetName: Assets.hugeiconsNewTwitter,
                 url: 'https://x.com/projectdivido',
               ),
-              SocialBorder(
-                assetName: Assets.hugeiconsYoutube,
-                url: '',
-              ),
+              // SocialBorder(
+              //   assetName: Assets.hugeiconsYoutube,
+              //   url: '',
+              // ),
             ],
           ),
           SizedBox(height: 24.h),

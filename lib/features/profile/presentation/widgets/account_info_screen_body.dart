@@ -1,6 +1,7 @@
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/profile/presentation/cubits/account_info/account_info_cubit.dart';
+import 'package:divido/features/profile/presentation/screen/remove_account_request_sheet_screen.dart';
 import 'package:divido/features/profile/presentation/widgets/profile_details_card.dart';
 import 'package:divido/features/setup_profile/presentation/screen/widgets/button_left_icon.dart';
 import 'package:divido/generated/l10n.dart';
@@ -32,10 +33,14 @@ class AccountInfoScreenBody extends StatelessWidget {
                 width: double.infinity,
                 textColor: const Color(0xffFB4E4E),
                 borderColor: const Color(0xffD3D3D3),
-                text: S().deactivateAccount,
+                text: S().deleteMyAccount,
                 textSize: 14.sp,
                 textWeight: FontWeight.w400,
-                onPressed: () {},
+                onPressed: () {
+                  RemoveAccountRequestSheetScreen.removeAccountRequestSheetScreen(
+                    context: context,
+                  );
+                },
                 child: Icon(
                   Icons.delete_outline,
                   color: const Color(0xffFF6567),
