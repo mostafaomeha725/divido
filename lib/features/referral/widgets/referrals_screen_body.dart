@@ -30,16 +30,16 @@ class ReferralsScreenBody extends StatelessWidget {
             ),
           );
         }
-        final data = state is ReferralStatsSuccess
-            ? state.data
-            : null;
+        final data = state is ReferralStatsSuccess ? state.data : null;
         return Padding(
           padding: EdgeInsets.symmetric(horizontal: 22.w),
           child: SingleChildScrollView(
             child: Column(
               children: [
                 SizedBox(height: 30.h),
-                AbsorbPointer(child: const ReferAndEarnCard()),
+                AbsorbPointer(
+                  child: const ReferAndEarnCard(showReferNowButton: false),
+                ),
                 SizedBox(height: 30.h),
                 AppText(
                   S().yourReferralStats,
