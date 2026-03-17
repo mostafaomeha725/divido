@@ -74,7 +74,7 @@ dependencies:
   file_picker: ^10.2.0
 
   #---------------------Utils---------------------
-  share_plus: ^11.0.0
+  share_plus: ^12.0.1
   url_launcher: ^6.3.1
   dartz: ^0.10.1
 

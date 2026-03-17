@@ -1,4 +1,5 @@
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/utils/safe_print.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/referral/cubit/referral_stats_cubit.dart';
 import 'package:divido/features/referral/widgets/referral_stats..dart';
@@ -63,6 +64,8 @@ class ReferralsScreenBody extends StatelessWidget {
                   textWeight: FontWeight.w400,
                   onPressed: () {
                     final link = data?.referralLink ?? '';
+
+                    safePrint('link: $link');
 
                     SharePlus.instance.share(
                       ShareParams(
