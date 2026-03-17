@@ -28,13 +28,19 @@ class BalanceCardButton extends StatelessWidget {
           Expanded(
             child: ButtonLeftIcon.icon(
               onPressed: () {
-                GoRouter.of(context).push(
-                  Routes.depositScreen,
-                  extra: DepositArgs(
-                    amount: price,
-                    walletCubit: context.read<WalletCubit>(),
-                  ),
-                );
+                GoRouter.of(context)
+                    .push(
+                      Routes.depositScreen,
+                      extra: DepositArgs(
+                        amount: price,
+                        walletCubit: context.read<WalletCubit>(),
+                      ),
+                    )
+                    .then((value) {
+                      if (context.mounted) {
+                        context.read<WalletCubit>().getWalletData();
+                      }
+                    });
               },
               text: S().deposit,
               textSize: 16.sp,

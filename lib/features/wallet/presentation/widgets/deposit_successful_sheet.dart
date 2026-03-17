@@ -1,14 +1,13 @@
 import 'package:divido/core/constants/app_assets.dart';
-import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/setup_profile/presentation/screen/widgets/show_custom_sheet.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:divido/features/setup_profile/presentation/screen/widgets/show_custom_sheet.dart';
 
 class DepositSuccessfulSheet {
   static Future<void> depositSuccessfulSheet({
@@ -16,8 +15,12 @@ class DepositSuccessfulSheet {
   }) async {
     await ShowCustomBottomSheet.showCustomBottomSheet(
       context: context,
+
       widgets: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.w),
+        padding: EdgeInsets.symmetric(
+          horizontal: 32.w,
+          vertical: 16.w,
+        ),
         child: Column(
           children: [
             AppSVG(assetName: Assets.success),
@@ -57,7 +60,9 @@ class DepositSuccessfulSheet {
               textSize: 18.sp,
               textWeight: FontWeight.w500,
               onPressed: () {
-                GoRouter.of(context).push(Routes.currencyScreen);
+                // GoRouter.of(context).push(Routes.currencyScreen);
+                GoRouter.of(context).pop();
+                GoRouter.of(context).pop();
               },
               color: Color(0xffFF7000),
             ),

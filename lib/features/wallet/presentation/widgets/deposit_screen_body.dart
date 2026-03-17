@@ -1,7 +1,7 @@
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
-import 'package:divido/features/wallet/presentation/widgets/credit_card_selection.dart';
 import 'package:divido/features/wallet/presentation/widgets/withdrawal_amount_widget.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +18,7 @@ class DepositScreenBody extends StatefulWidget {
 
 class _DepositScreenBodyState extends State<DepositScreenBody> {
   late final WalletCubit walletCubit;
+  int amount = 0;
 
   @override
   void initState() {
@@ -46,15 +47,22 @@ class _DepositScreenBodyState extends State<DepositScreenBody> {
             SizedBox(height: 8.h),
             WithdrawalAmountWidget(
               onSelect: (amount) {
-                if (amount == null) return;
-
-                walletCubit.deposit(amount: amount);
+                this.amount = amount ?? 0;
               },
             ),
             SizedBox(height: 16.h),
-            AppText(S().paymentMethod, style: font18w700),
-            SizedBox(height: 18.h),
-            CreditCardSelection(),
+            // AppText(S().paymentMethod, style: font18w700),
+            // SizedBox(height: 18.h),
+            // CreditCardSelection(),
+            AppButton(
+              text: S().continueText,
+              onPressed: () {
+                if (amount == 0) return;
+
+                walletCubit.deposit(amount: amount);
+              },
+              color: const Color(0xffFF7000),
+            ),
           ],
         ),
       ),

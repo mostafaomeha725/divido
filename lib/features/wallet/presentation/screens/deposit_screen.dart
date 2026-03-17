@@ -2,10 +2,10 @@ import 'package:divido/features/setup_profile/presentation/screen/widgets/appbar
 import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
 import 'package:divido/features/wallet/presentation/screens/webview_pay_screen.dart';
 import 'package:divido/features/wallet/presentation/widgets/deposit_screen_body.dart';
+import 'package:divido/features/wallet/presentation/widgets/deposit_successful_sheet.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 class DepositScreen extends StatelessWidget {
   const DepositScreen({super.key, required this.price});
@@ -21,14 +21,18 @@ class DepositScreen extends StatelessWidget {
             context,
             MaterialPageRoute(
               builder: (context) {
-                return WebviewPayScreen(redirectUrl: state.redirectUrl);
+                return WebviewPayScreen(
+                  redirectUrl: state.redirectUrl,
+                );
               },
             ),
           ).then((value) {
             if (context.mounted) {
               context.read<WalletCubit>().getWalletData();
               if (value == true) {
-                context.pop();
+                DepositSuccessfulSheet.depositSuccessfulSheet(
+                  context: context,
+                );
               }
             }
           });

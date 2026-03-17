@@ -11,7 +11,8 @@ class CreditCardSelection extends StatefulWidget {
   const CreditCardSelection({super.key});
 
   @override
-  State<CreditCardSelection> createState() => _CreditCardSelectionState();
+  State<CreditCardSelection> createState() =>
+      _CreditCardSelectionState();
 }
 
 class _CreditCardSelectionState extends State<CreditCardSelection> {
@@ -47,7 +48,7 @@ class _CreditCardSelectionState extends State<CreditCardSelection> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CardTabsBar(
-          tabs: tabs,
+        tabs: tabs,
           selectedIndex: selectedTab,
           onTabSelected: (i) => setState(() => selectedTab = i),
         ),
