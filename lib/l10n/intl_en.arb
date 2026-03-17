@@ -497,7 +497,9 @@
   "weeklyLedger": "The Weekly Ledger",
   "curatedInsights": "Get curated insights delivered directly to your inbox every Monday.",
   "subscribe": "SUBSCRIBE",
-  "investmentTips": "Investment Tips"
+  "investmentTips": "Investment Tips",
+  "comingSoon": "Coming Soon",
+  "thisFeatureIsComingSoon": "This feature is coming soon"
 
 
 }

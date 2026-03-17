@@ -5031,6 +5031,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Coming Soon`
+  String get comingSoon {
+    return Intl.message(
+      'Coming Soon',
+      name: 'comingSoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This feature is coming soon`
+  String get thisFeatureIsComingSoon {
+    return Intl.message(
+      'This feature is coming soon',
+      name: 'thisFeatureIsComingSoon',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

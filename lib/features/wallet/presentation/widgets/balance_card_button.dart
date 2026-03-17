@@ -41,14 +41,26 @@ class BalanceCardButton extends StatelessWidget {
               textWeight: FontWeight.w400,
               color: const Color(0xffFF7000),
               height: 52.h,
-              child: AppSVG(assetName: Assets.withdrawal, color: Colors.white),
+              child: AppSVG(
+                assetName: Assets.withdrawal,
+                color: Colors.white,
+              ),
             ),
           ),
           SizedBox(width: 16.w),
           Expanded(
             child: ButtonLeftIcon.icon(
               onPressed: () {
-                GoRouter.of(context).push(Routes.withdrawScreen, extra: price);
+                // GoRouter.of(
+                //   context,
+                // ).push(Routes.withdrawScreen, extra: price);
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Text(S().comingSoon),
+                    content: Text(S().thisFeatureIsComingSoon),
+                  ),
+                );
               },
               text: S().withdraw,
               textColor: const Color(0xffFF7000),

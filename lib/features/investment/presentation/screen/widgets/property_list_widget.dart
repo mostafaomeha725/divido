@@ -47,6 +47,7 @@ class PropertyListWidget extends StatelessWidget {
             itemBuilder: (context, index) {
               final p = list[index];
               return PropertyCardWidget(
+                id: p.id,
                 image: Assets.propertyimage,
                 title: p.title,
                 location: p.status.title,

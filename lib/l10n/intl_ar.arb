@@ -501,7 +501,9 @@
   "weeklyLedger": "النشرة الأسبوعية",
   "curatedInsights": "احصل على تحليلات مختارة تصل مباشرة إلى بريدك كل يوم اثنين.",
   "subscribe": "اشترك",
-  "investmentTips": "نصائح استثمارية"
+  "investmentTips": "نصائح استثمارية",
+  "comingSoon": "قريبا",
+  "thisFeatureIsComingSoon": "هذه الميزة قريبا"
 
 
 }

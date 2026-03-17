@@ -12,7 +12,8 @@ part 'single_property_state.dart';
 class SinglePropertyCubit extends Cubit<SinglePropertyState> {
   final SinglePropertyRepository repository;
 
-  SinglePropertyCubit(this.repository) : super(SinglePropertyInitial());
+  SinglePropertyCubit(this.repository)
+    : super(SinglePropertyInitial());
 
   Future<void> getSingleProperty(String propertyId) async {
     emit(SinglePropertyLoading());
@@ -25,14 +26,18 @@ class SinglePropertyCubit extends Cubit<SinglePropertyState> {
     if (result.isRight()) {
       if (result.getRight()?.success == true &&
           result.getRight()?.data != null) {
-        emit(SinglePropertySuccess(property: result.getRight()!.data!));
+        emit(
+          SinglePropertySuccess(property: result.getRight()!.data!),
+        );
       } else {
-        final errorMessage = result.getRight()?.message ?? 'An error occurred';
+        final errorMessage =
+            result.getRight()?.message ?? 'An error occurred';
         showError(errorMessage);
         emit(SinglePropertyFailure(message: errorMessage));
       }
     } else {
-      final errorMessage = result.getLeft()?.message ?? 'An error occurred';
+      final errorMessage =
+          result.getLeft()?.message ?? 'An error occurred';
       showError(errorMessage);
       emit(SinglePropertyFailure(message: errorMessage));
     }
@@ -47,22 +52,21 @@ class SinglePropertyCubit extends Cubit<SinglePropertyState> {
     hideLoading();
 
     if (result.isRight()) {
-      if (result.getRight()?.success == true &&
-          result.getRight()?.data.isNotEmpty == true) {
-        emit(FundingTimelineSuccess(events: result.getRight()!.eventsList));
-      } else {
-        final errorMessage = result.getRight()?.message ?? 'An error occurred';
-        showError(errorMessage);
-        emit(FundingTimelineFailure(message: errorMessage));
-      }
+      emit(
+        FundingTimelineSuccess(events: result.getRight()!.eventsList),
+      );
     } else {
-      final errorMessage = result.getLeft()?.message ?? 'An error occurred';
+      final errorMessage =
+          result.getLeft()?.message ?? 'An error occurred';
       showError(errorMessage);
       emit(FundingTimelineFailure(message: errorMessage));
     }
   }
 
-  Future<void> getSimilarProperties(String propertyId, {int limit = 5}) async {
+  Future<void> getSimilarProperties(
+    String propertyId, {
+    int limit = 5,
+  }) async {
     emit(SimilarPropertiesLoading());
     showLoading();
 
@@ -89,7 +93,8 @@ class SinglePropertyCubit extends Cubit<SinglePropertyState> {
       // emit(SimilarPropertiesFailure(message: errorMessage));
       // }
     } else {
-      final errorMessage = result.getLeft()?.message ?? 'An error occurred';
+      final errorMessage =
+          result.getLeft()?.message ?? 'An error occurred';
       showError(errorMessage);
       emit(SimilarPropertiesFailure(message: errorMessage));
     }

@@ -149,6 +149,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "We have sent a verification code to"),
         "codeVerification":
             MessageLookupByLibrary.simpleMessage("Code Verification"),
+        "comingSoon": MessageLookupByLibrary.simpleMessage("Coming Soon"),
         "communityGrowth":
             MessageLookupByLibrary.simpleMessage("Community Growth"),
         "complete": MessageLookupByLibrary.simpleMessage("Complete"),
@@ -714,6 +715,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "When they sign up and complete onboarding."),
         "theyGet150Title":
             MessageLookupByLibrary.simpleMessage("They get 150 EGP"),
+        "thisFeatureIsComingSoon":
+            MessageLookupByLibrary.simpleMessage("This feature is coming soon"),
         "thisFieldIsRequired":
             MessageLookupByLibrary.simpleMessage("This field is required"),
         "tipsTitle":

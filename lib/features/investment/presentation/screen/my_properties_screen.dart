@@ -14,60 +14,73 @@ class MyPropertiesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => sl<AvailablePropertiesCubit>()..loadAvailableProperties(),
+      create: (_) =>
+          sl<AvailablePropertiesCubit>()..loadAvailableProperties(),
       child: Scaffold(
         appBar: DefaultAppBar(title: S().myProperties),
-        body: BlocBuilder<AvailablePropertiesCubit, AvailablePropertiesState>(
-          builder: (context, state) {
-            if (state is AvailablePropertiesLoading) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (state is AvailablePropertiesFailure) {
-              return Center(
-                child: Padding(
-                  padding: EdgeInsets.all(16.w),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(state.message, textAlign: TextAlign.center),
-                      SizedBox(height: 16.h),
-                      TextButton(
-                        onPressed: () => context
-                            .read<AvailablePropertiesCubit>()
-                            .loadAvailableProperties(),
-                        child: const Text('Retry'),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            }
-            if (state is AvailablePropertiesSuccess) {
-              final list = state.properties;
-              if (list.isEmpty) {
-                return Center(child: Text(S().noSavedProperties));
-              }
-              return ListView.separated(
-                padding: EdgeInsets.all(16.w),
-                itemCount: list.length,
-                separatorBuilder: (_, __) => SizedBox(height: 16.h),
-                itemBuilder: (context, index) {
-                  final p = list[index];
-                  return PropertyCardWidget(
-                    image: Assets.propertyimage,
-                    title: p.title,
-                    location: p.status.title,
-                    amount: _formatAmount(p.investedAmount),
-                    percentage: '${(p.netYield * 100).toStringAsFixed(1)}%',
-                    isUp: true,
-                    chartAsset: Assets.graphup,
+        body:
+            BlocBuilder<
+              AvailablePropertiesCubit,
+              AvailablePropertiesState
+            >(
+              builder: (context, state) {
+                if (state is AvailablePropertiesLoading) {
+                  return const Center(
+                    child: CircularProgressIndicator(),
                   );
-                },
-              );
-            }
-            return const SizedBox.shrink();
-          },
-        ),
+                }
+                if (state is AvailablePropertiesFailure) {
+                  return Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(16.w),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            state.message,
+                            textAlign: TextAlign.center,
+                          ),
+                          SizedBox(height: 16.h),
+                          TextButton(
+                            onPressed: () => context
+                                .read<AvailablePropertiesCubit>()
+                                .loadAvailableProperties(),
+                            child: const Text('Retry'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+                if (state is AvailablePropertiesSuccess) {
+                  final list = state.properties;
+                  if (list.isEmpty) {
+                    return Center(child: Text(S().noSavedProperties));
+                  }
+                  return ListView.separated(
+                    padding: EdgeInsets.all(16.w),
+                    itemCount: list.length,
+                    separatorBuilder: (_, _) =>
+                        SizedBox(height: 16.h),
+                    itemBuilder: (context, index) {
+                      final p = list[index];
+                      return PropertyCardWidget(
+                        id: p.id,
+                        image: Assets.propertyimage,
+                        title: p.title,
+                        location: p.status.title,
+                        amount: _formatAmount(p.investedAmount),
+                        percentage:
+                            '${(p.netYield * 100).toStringAsFixed(1)}%',
+                        isUp: true,
+                        chartAsset: Assets.graphup,
+                      );
+                    },
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
       ),
     );
   }

@@ -150,6 +150,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("لقد أرسلنا رمز التحقق إلى"),
         "codeVerification":
             MessageLookupByLibrary.simpleMessage("التحقق من الرمز"),
+        "comingSoon": MessageLookupByLibrary.simpleMessage("قريبا"),
         "communityGrowth": MessageLookupByLibrary.simpleMessage("نمو المجتمع"),
         "complete": MessageLookupByLibrary.simpleMessage("اكتمال"),
         "completeAccountSetup":
@@ -703,6 +704,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "عند التسجيل وإكمال الانضمام."),
         "theyGet150Title":
             MessageLookupByLibrary.simpleMessage("سيحصل على 150 جنيهًا"),
+        "thisFeatureIsComingSoon":
+            MessageLookupByLibrary.simpleMessage("هذه الميزة قريبا"),
         "thisFieldIsRequired":
             MessageLookupByLibrary.simpleMessage("هذا الحقل مطلوب"),
         "tipsTitle":
