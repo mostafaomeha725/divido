@@ -45,11 +45,14 @@ class _InvestmentTabSectionState extends State<InvestmentTabSection> {
         .toList();
   }
 
+  final ScrollController _scrollController = ScrollController();
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<PortfolioCubit>()..loadPortfolio(range: '1M'),
       child: SingleChildScrollView(
+        controller: _scrollController,
         child: BlocBuilder<PortfolioCubit, PortfolioState>(
           builder: (context, portfolioState) {
             final portfolioData = portfolioState is PortfolioSuccess
@@ -68,7 +71,16 @@ class _InvestmentTabSectionState extends State<InvestmentTabSection> {
                   height: 80.h,
                   color: const Color(0xfffff7ef),
                 ),
-                PortfolioValueCard(portfolioData: portfolioData),
+                PortfolioValueCard(
+                  portfolioData: portfolioData,
+                  onTap: () {
+                    _scrollController.animateTo(
+                      _scrollController.position.maxScrollExtent,
+                      duration: const Duration(milliseconds: 1000),
+                      curve: Curves.easeInOut,
+                    );
+                  },
+                ),
                 SizedBox(height: 30.h),
                 TopNumbersRow(),
                 SizedBox(height: 20.h),

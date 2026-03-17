@@ -1,16 +1,15 @@
-import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 class MiniCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final String icon;
   final bool isearn;
+  final VoidCallback? onTap;
 
   const MiniCard({
     super.key,
@@ -18,6 +17,7 @@ class MiniCard extends StatelessWidget {
     required this.subtitle,
     required this.icon,
     this.isearn = false,
+    this.onTap,
   });
 
   @override
@@ -25,7 +25,8 @@ class MiniCard extends StatelessWidget {
     return Expanded(
       child: GestureDetector(
         onTap: () {
-          GoRouter.of(context).push(Routes.portofolioDetailsScreen);
+          // GoRouter.of(context).push(Routes.portofolioDetailsScreen);
+          onTap?.call();
         },
         child: Container(
           width: 150.w,

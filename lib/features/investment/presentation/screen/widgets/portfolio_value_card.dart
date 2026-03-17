@@ -10,9 +10,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PortfolioValueCard extends StatelessWidget {
-  const PortfolioValueCard({super.key, this.portfolioData});
+  const PortfolioValueCard({super.key, this.portfolioData, this.onTap});
 
   final PortfolioData? portfolioData;
+  final VoidCallback? onTap;
 
   static String _formatNumber(int value) {
     if (value >= 1000000) {
@@ -83,6 +84,7 @@ class PortfolioValueCard extends StatelessWidget {
                   title: '$propertiesOwned items',
                   subtitle: S().propertiesOwned,
                   icon: Assets.building,
+                  onTap: onTap,
                 ),
                 SizedBox(width: 12.w),
                 MiniCard(
