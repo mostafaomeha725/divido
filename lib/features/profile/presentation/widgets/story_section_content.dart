@@ -51,7 +51,9 @@ class _StorySectionBody extends StatelessWidget {
             ),
           );
         }
-        final items = state is AcademyStoriesSuccess ? state.items : <AcademyStory>[];
+        final items = state is AcademyStoriesSuccess
+            ? state.items
+            : <AcademyStory>[];
         return Column(
           children: [
             StoryWithDividoCard(
@@ -68,6 +70,7 @@ class _StorySectionBody extends StatelessWidget {
                 name: story.authorName,
                 role: story.authorTitle,
                 authorAvatarUrl: story.authorAvatarUrl,
+                videoUrl: story.videoUrl,
               ),
             ),
             SizedBox(height: 48.h),
