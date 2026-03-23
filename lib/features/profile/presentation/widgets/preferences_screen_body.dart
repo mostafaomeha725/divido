@@ -1,6 +1,7 @@
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/currency/currency_cubit.dart';
 import 'package:divido/core/di/services_locator.dart';
+import 'package:divido/core/extensions/extensions.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
@@ -20,7 +21,9 @@ class PreferencesScreenBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentLang = Localizations.localeOf(context).languageCode;
-    final String otherLangText = currentLang == 'en' ? 'English' : 'Arabic';
+    final String otherLangText = currentLang == 'en'
+        ? 'English'
+        : 'Arabic';
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -52,7 +55,9 @@ class PreferencesScreenBody extends StatelessWidget {
                       context: context,
                       currencies: state.currencies.values.toList(),
                       onChooseCurrency: (currency) {
-                        context.read<CurrenciesCubit>().setCurrency(-2026);
+                        context.read<CurrenciesCubit>().setCurrency(
+                          currency.id.toInt(),
+                        );
                       },
                     );
                   }
@@ -71,7 +76,10 @@ class PreferencesScreenBody extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Container(
-            padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 6.w),
+            padding: EdgeInsets.symmetric(
+              vertical: 5.h,
+              horizontal: 6.w,
+            ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12.r),
               color: Colors.grey.shade200,
