@@ -1,6 +1,9 @@
 import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/deeplink/deep_link_handler.dart';
+import 'package:divido/core/deeplink/handlers/property_deep_link_handler.dart';
 import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/utils/safe_print.dart';
 import 'package:divido/features/home/presentation/screens/home_screen.dart';
 import 'package:divido/features/home/presentation/screens/widgets/all_appbar_main_navigation_screen.dart';
 import 'package:divido/features/home/presentation/screens/widgets/icon_main_navigation_screen.dart';
@@ -12,6 +15,7 @@ import 'package:divido/features/rewards/presentation/screen/rewards_screen.dart'
 import 'package:divido/features/single_property/presentation/cubit/investment_cubit.dart';
 import 'package:divido/features/wallet/presentation/screens/wallet_screen.dart';
 import 'package:divido/generated/l10n.dart';
+import 'package:divido/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -30,6 +34,23 @@ class MainNavigationScreen extends StatefulWidget {
 }
 
 class MainNavigationScreenState extends State<MainNavigationScreen> {
+  void handleDeppLink() {
+    final coordinator = DeepLinkCoordinator([
+      PropertyDeepLinkHandler(context),
+    ]);
+
+    appLinks.uriLinkStream.listen((uri) {
+      safePrint("DeepLink: $uri");
+      coordinator.handle(uri);
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    handleDeppLink();
+  }
+
   int _currentIndex = 0;
 
   /// Switch to tab by index (0: Home, 1: Wallet, 2: Investment, 3: Rewards, 4: Profile).

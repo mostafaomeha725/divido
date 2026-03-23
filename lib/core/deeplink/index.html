@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Open App</title>
+    <script>
+      function isAndroid() {
+        return /Android/i.test(navigator.userAgent);
+      }
+
+      function isIOS() {
+        return /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      }
+
+      function openApp() {
+        const fallbackTimeout = 500; 
+
+        if (isAndroid()) {
+          window.location.href =
+            "intent://yourpath#Intent;scheme=https;package=sa.divido;end";
+
+          setTimeout(() => {
+            window.location.href =
+              "https://play.google.com/store/apps/details?id=sa.divido";
+          }, fallbackTimeout);
+        } else if (isIOS()) {
+          window.location.href = "https://app.divido.sa/";
+          setTimeout(() => {
+            window.location.href = "https://apps.apple.com/app/id6744399137";
+          }, fallbackTimeout);
+        } else {
+          window.location.href = "https://divido.sa";
+        }
+      }
+
+      window.onload = openApp;
+    </script>
+  </head>
+  <body>
+    <p>جارٍ فتح التطبيق...</p>
+  </body>
+</html>
