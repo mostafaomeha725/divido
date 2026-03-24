@@ -4,7 +4,7 @@
       "details": [
         {
           "appIDs": [
-            "6QWDM8A3HZ.com.projectdivido"
+            "2D72CLHX98.com.projectdivido"
           ],
           "paths": [
             "*"
@@ -19,7 +19,7 @@
     },
     "webcredentials": {
       "apps": [
-        "6QWDM8A3HZ.com.projectdivido"
+        "2D72CLHX98.com.projectdivido"
       ]
     }
 }
