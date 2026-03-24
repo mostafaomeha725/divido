@@ -45,8 +45,14 @@ class RewardsCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              AppText(S().bronze, style: font12w400.copyWith(fontSize: 12.sp)),
-              AppText(S().silver, style: font12w400.copyWith(fontSize: 12.sp)),
+              AppText(
+                S().bronze,
+                style: font12w400.copyWith(fontSize: 12.sp),
+              ),
+              AppText(
+                S().silver,
+                style: font12w400.copyWith(fontSize: 12.sp),
+              ),
             ],
           ),
           SizedBox(height: 4.h),
@@ -70,7 +76,9 @@ class RewardsCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: 12.h),
-          RewardsCardLine(widthFactor: tierData.value / 100),
+          RewardsCardLine(
+            widthFactor: tierData.amountFrom / tierData.amountTo,
+          ),
         ],
       ),
     );
