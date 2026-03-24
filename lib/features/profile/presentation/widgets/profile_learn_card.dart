@@ -38,10 +38,9 @@ class _ProfileLearnsCardState extends State<ProfileLearnsCard> {
                     Row(
                       children: [
                         AppSVG(
-                          assetName: Assets.investmentPotentialCalculator,
-                          color: Colors.white,
-                          width: 24.w,
-                          height: 24.h,
+                          assetName: Assets.learnwithdivido,
+                          width: 44.w,
+                          height: 36.h,
                         ),
                         AppText(
                           S.of(context).learnWithDivido,

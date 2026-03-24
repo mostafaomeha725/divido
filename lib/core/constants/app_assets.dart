@@ -137,6 +137,12 @@ class Assets {
   static const String monthlyIncome = "assets/svg/MonthlyIncome.svg";
   static const String addtolist = "assets/svg/addtolist.svg";
   static const String getStarted = "assets/svg/getStarted.png";
+  static const String noActivity = "assets/svg/noactivity.svg";
+  static const String investmentSuccessful =
+      "assets/svg/investmentsuccessful.svg";
+
+  static const String hugeiconssecuritylock =
+      "assets/svg/hugeicons_security-lock.svg";
 
   static const String mail = "assets/svg/mail.png";
   static const String dividoShare = "assets/svg/DividoShare.svg";
@@ -189,6 +195,15 @@ class Assets {
   static const String storyup = "assets/svg/storyup.svg";
   static const String storydown = "assets/svg/storydown.svg";
   static const String storygirlimage = "assets/svg/story_girl_image.jpg";
+  static const String one = "assets/svg/1.svg";
+  static const String two = "assets/svg/2.svg";
+  static const String three = "assets/svg/3.svg";
+  static const String link = "assets/svg/hugeicons_link-04.svg";
+  static const String charted = "assets/svg/hugeicons_chart-03.svg";
+  static const String referandearn = "assets/svg/referandearn.svg";
+  static const String isolationMode = "assets/svg/Isolation_Mode.svg";
+  static const String learnwithdivido = "assets/svg/learnwithdivido.svg";
+  static const String getstarted = "assets/svg/getstarted.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg

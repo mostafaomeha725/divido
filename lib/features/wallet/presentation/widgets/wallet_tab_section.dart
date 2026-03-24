@@ -2,6 +2,7 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/extensions/extensions.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
+import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
@@ -67,8 +68,33 @@ class WalletTabSection extends StatelessWidget {
                     ),
                   )
                 else
-                  // Show placeholder when no transactions
-                  const Text('No transactions yet'),
+                  Padding(
+                    padding: EdgeInsets.only(top: 16.h),
+                    child: Center(
+                      child: Column(
+                        children: [
+                          AppSVG(assetName: Assets.noActivity),
+                          SizedBox(height: 16.h),
+                          AppText(
+                            S().noActivityYet,
+                            style: font20w700.copyWith(
+                              color: const Color(0xFF1E1E1E),
+                            ),
+                            alignment: AlignmentDirectional.center,
+                          ),
+                          SizedBox(height: 8.h),
+                          AppText(
+                            S().recentTransactionsPlaceholder,
+                            style: font16w400.copyWith(
+                              color: const Color(0xFF8A8A8A),
+                            ),
+                            textAlign: TextAlign.center,
+                            alignment: AlignmentDirectional.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
 
                 if (walletData?.recentTransactions.isNotEmpty == true)
                   Padding(

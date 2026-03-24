@@ -52,7 +52,7 @@ class ProtectingFinancialCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: 12.w),
-          AppSVG(assetName: Assets.securitylock),
+          AppSVG(assetName: Assets.hugeiconssecuritylock),
         ],
       ),
     );

@@ -20,7 +20,9 @@ class InvestmentAmountSuccessfulSheetScreenBody extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            AppSVG(assetName: Assets.success),
+            SizedBox(height: 12.h),
+
+            AppSVG(assetName: Assets.investmentSuccessful),
             SizedBox(height: 24.h),
             AppText(
               S().congratulations,
