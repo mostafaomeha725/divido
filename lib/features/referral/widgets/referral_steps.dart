@@ -1,3 +1,5 @@
+import 'package:divido/core/constants/app_assets.dart';
+import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/referral/data/model/referral_stats_response.dart';
@@ -7,23 +9,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ReferralSteps extends StatelessWidget {
-  const ReferralSteps({
-    super.key,
-    this.steps = const [],
-    this.note,
-  });
+  const ReferralSteps({super.key, this.steps = const [], this.note});
 
   final List<ReferralStep> steps;
   final String? note;
 
   @override
   Widget build(BuildContext context) {
+    final stepIcons = [Assets.one, Assets.two, Assets.three];
     final displaySteps = steps.isNotEmpty
         ? steps
         : [
-            ReferralStep(title: S().inviteAFriendTitle, description: S().inviteAFriendDesc),
-            ReferralStep(title: S().theyGet150Title, description: S().theyGet150Desc),
-            ReferralStep(title: S().theyGet150Title, description: S().youGet150Desc),
+            ReferralStep(
+              title: S().inviteAFriendTitle,
+              description: S().inviteAFriendDesc,
+            ),
+            ReferralStep(
+              title: S().theyGet150Title,
+              description: S().theyGet150Desc,
+            ),
+            ReferralStep(
+              title: S().theyGet150Title,
+              description: S().youGet150Desc,
+            ),
           ];
     final displayNote = note ?? S().bonusNote;
 
@@ -41,27 +49,44 @@ class ReferralSteps extends StatelessWidget {
             final step = entry.value;
             return StepItemReferralCard(
               number: '${i + 1}',
+              iconAsset: i < stepIcons.length ? stepIcons[i] : null,
               title: step.title,
               description: step.description,
               showLine: i < displaySteps.length - 1,
             );
           }),
           SizedBox(height: 16.h),
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(12.w),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12.r),
-            ),
-            child: AppText(
-              displayNote,
-              style: font12w400.copyWith(
-                fontSize: 12.sp,
-                color: const Color(0XFF8A8A8A),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                width: double.infinity,
+                padding: EdgeInsetsDirectional.only(
+                  start: 16.w,
+                  end: 108.w,
+                  top: 16.h,
+                  bottom: 16.h,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF3E7DC),
+                  borderRadius: BorderRadius.circular(18.r),
+                ),
+                child: AppText(
+                  displayNote,
+                  style: font12w500.copyWith(color: const Color(0xFFFF6F00)),
+                  overflow: TextOverflow.visible,
+                ),
               ),
-              overflow: TextOverflow.visible,
-            ),
+              PositionedDirectional(
+                end: 1.w,
+                top: -28.h,
+                child: AppSVG(
+                  assetName: Assets.isolationMode,
+                  width: 108.w,
+                  height: 132.h,
+                ),
+              ),
+            ],
           ),
         ],
       ),

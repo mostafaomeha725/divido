@@ -33,29 +33,40 @@ class BalanceCardRewards extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
         child: Row(
           children: [
-            Row(
-              children: [
-                AppSVG(
-                  assetName: Assets.rewardsblack,
-                  color: Colors.black,
-                  width: 20,
-                  height: 20,
-                ),
-                SizedBox(width: 12.w),
-                Column(
-                  children: [
-                    Row(
+            Expanded(
+              child: Row(
+                children: [
+                  AppSVG(
+                    assetName: Assets.rewardsblack,
+                    color: Colors.black,
+                    width: 20,
+                    height: 20,
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        AppText(title, style: font16w400),
-                        AppText(' $currencyCode', style: font12w400),
+                        AppText(
+                          '$title $currencyCode',
+                          style: font16w400,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        AppText(
+                          subtitle,
+                          style: font10w400,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ],
                     ),
-                    AppText(subtitle, style: font10w400),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
-            SizedBox(width: 14.w),
+            SizedBox(width: 8.w),
             Container(
               width: 20.w,
               height: 20.w,

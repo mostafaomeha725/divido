@@ -2,6 +2,7 @@ import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_asset.dart';
+import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -23,16 +24,7 @@ class GetStartedCardDetails extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image/Icon
-            Container(
-              width: 60.w,
-              height: 60.h,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14.r),
-                color: Colors.grey[200],
-              ),
-              child: AppAsset(assetName: Assets.getStarted),
-            ),
+            AppSVG(assetName: Assets.getstarted),
             SizedBox(width: 16.w),
 
             // Texts
@@ -49,9 +41,7 @@ class GetStartedCardDetails extends StatelessWidget {
                   SizedBox(height: 2),
                   AppText(
                     S().firstInvestmentPrompt,
-                    style: font14w400.copyWith(
-                      color: const Color(0xff8A8A8A),
-                    ),
+                    style: font14w400.copyWith(color: const Color(0xff8A8A8A)),
                     overflow: TextOverflow.visible,
                   ),
                 ],
