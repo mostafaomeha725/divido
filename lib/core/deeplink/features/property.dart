@@ -12,9 +12,10 @@ class PropertyDeepLink implements DeepLinkShare {
   @override
   void share({
     required String merchantName,
-    required Map<String, dynamic> params,
+    required String propertyId,
   }) {
-    final deepLink = 'https://app.divido.sa/property/$params';
+    final deepLink =
+        'https://app.projectdivido.com/property/$propertyId';
 
     final message = messageBuilder.build(
       sl<PreferencesStorage>().getCurrentLanguage(),
@@ -35,8 +36,7 @@ class ReelArabicMessageStrategy implements MessageStrategy {
 أشارك معكم وحدة عقارية متاحة حالياً عبر تطبيق استثمار عقاري، بموقع مميز وعائد جيد.
 
 📊 التفاصيل من هنا:
-$deepLink
-    ''';
+$deepLink''';
   }
 }
 
@@ -49,7 +49,6 @@ Real Estate Investment Opportunity 🏡
 Sharing a real estate unit available on an investment platform, with a great location and solid returns.
 
 📊 Check details here:
-$deepLink
-    ''';
+$deepLink''';
   }
 }

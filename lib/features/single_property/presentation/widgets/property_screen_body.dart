@@ -16,7 +16,8 @@ class PropertyScreenBody extends StatefulWidget {
   final String propertyId;
 
   @override
-  State<PropertyScreenBody> createState() => _PropertyScreenBodyState();
+  State<PropertyScreenBody> createState() =>
+      _PropertyScreenBodyState();
 }
 
 class _PropertyScreenBodyState extends State<PropertyScreenBody> {
@@ -43,10 +44,12 @@ class _PropertyScreenBodyState extends State<PropertyScreenBody> {
         Expanded(
           child: SingleChildScrollView(
             child: Column(
-              children: const [
-                ImagePropertyScreenBodyWidget(),
-                AllWidgetPropertyScreenBody(),
-                SimilarPropertiesSection(),
+              children: [
+                ImagePropertyScreenBodyWidget(
+                  propertyId: widget.propertyId,
+                ),
+                const AllWidgetPropertyScreenBody(),
+                const SimilarPropertiesSection(),
               ],
             ),
           ),
@@ -54,7 +57,10 @@ class _PropertyScreenBodyState extends State<PropertyScreenBody> {
         Container(
           margin: EdgeInsets.only(bottom: 10.h),
           color: Colors.white,
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: 16.w,
+            vertical: 12.h,
+          ),
           child: Row(
             children: [
               // Expanded(
