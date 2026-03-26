@@ -10,9 +10,12 @@ class Assets {
   static const String forbes = "assets/svg/forbes.svg";
   static const String onboardingOne = "assets/svg/onboardingone.svg";
   static const String onboardingTwo = "assets/svg/onboardingtwo.svg";
-  static const String onboardingThree = "assets/svg/onboardingthree.svg";
-  static const String onboardingFour = "assets/svg/onboardingfour.svg";
-  static const String onboardingFive = "assets/svg/onboardingfive.svg";
+  static const String onboardingThree =
+      "assets/svg/onboardingthree.svg";
+  static const String onboardingFour =
+      "assets/svg/onboardingfour.svg";
+  static const String onboardingFive =
+      "assets/svg/onboardingfive.svg";
   // Assets for Login Screen
   static const String google = "assets/svg/google.svg";
   static const String facebook = "assets/svg/facebook.svg";
@@ -34,13 +37,16 @@ class Assets {
   static const String camera = "assets/svg/camera.svg";
   static const String notCroppedId = "assets/svg/notCroppedId.svg";
   static const String notBlurrtId = "assets/svg/notBlurryId.svg";
-  static const String noreflectionsId = "assets/svg/noReflectionsId.svg";
+  static const String noreflectionsId =
+      "assets/svg/noReflectionsId.svg";
   static const String idCardId = "assets/svg/idCardId.svg";
   static const String success = "assets/svg/success.svg";
   static const String profile = "assets/svg/profile.svg";
   static const String passpord = "assets/svg/passpord.svg";
-  static const String nationalIdFront = "assets/svg/nationalIdFront.svg";
-  static const String nationalIdBack = "assets/svg/nationalIdBack.svg";
+  static const String nationalIdFront =
+      "assets/svg/nationalIdFront.svg";
+  static const String nationalIdBack =
+      "assets/svg/nationalIdBack.svg";
   //Assets for setup home screen
   static const String wallet = "assets/svg/wallet.svg";
   static const String walletOrange = "assets/svg/wallet_orange.svg";
@@ -49,30 +55,40 @@ class Assets {
   static const String rewards = "assets/svg/rewards.svg";
   static const String rewardsOrange = "assets/svg/rewards_orange.svg";
   static const String logo = "assets/svg/logo.svg";
-  static const String investimentsOrange = "assets/svg/investiments_orange.svg";
+  static const String investimentsOrange =
+      "assets/svg/investiments_orange.svg";
   static const String investiments = "assets/svg/investements.svg";
   static const String house = "assets/svg/house.svg";
   static const String homeOrange = "assets/svg/home_orange.svg";
   static const String home = "assets/svg/home.svg";
   static const String coines = "assets/svg/coines.svg";
-  static const String annualizedReturn = "assets/svg/annualized Return.svg";
+  static const String annualizedReturn =
+      "assets/svg/annualized Return.svg";
   static const String bed = "assets/svg/bed.svg";
   static const String clock = "assets/svg/clock.svg";
   static const String egypt = "assets/svg/egypt.svg";
   static const String totalReturn = "assets/svg/totalReturn.svg";
   static const String money = "assets/svg/money.svg";
   static const String investors = "assets/svg/investors.svg";
-  static const String investmentTerm = "assets/svg/Investment Term.svg";
+  static const String investmentTerm =
+      "assets/svg/Investment Term.svg";
   static const String properties = "assets/svg/Properties.svg";
-  static const String checkmarkcircle = "assets/svg/checkmarkcircle.svg";
+  static const String checkmarkcircle =
+      "assets/svg/checkmarkcircle.svg";
   static const String electric = "assets/svg/electric.svg";
-  static const String turnOnNotification = "assets/svg/turnOnNotification.svg";
+  static const String turnOnNotification =
+      "assets/svg/turnOnNotification.svg";
   //Assets for setup Notification screen
-  static const String newNotification = "assets/svg/newNotification.svg";
-  static const String addNotification = "assets/svg/addNotification.svg";
-  static const String agreementIcon = "assets/svg/hugeicons_agreement-03.svg";
-  static const String smartPhone = "assets/svg/hugeicons_smart-phone-01.svg";
-  static const String studentCard = "assets/svg/hugeicons_student-card.svg";
+  static const String newNotification =
+      "assets/svg/newNotification.svg";
+  static const String addNotification =
+      "assets/svg/addNotification.svg";
+  static const String agreementIcon =
+      "assets/svg/hugeicons_agreement-03.svg";
+  static const String smartPhone =
+      "assets/svg/hugeicons_smart-phone-01.svg";
+  static const String studentCard =
+      "assets/svg/hugeicons_student-card.svg";
   static const String userQuestion =
       "assets/svg/hugeicons_user-question-02.svg";
   //Assets for setup wallet screen
@@ -87,13 +103,16 @@ class Assets {
   static const String bank = "assets/svg/bank.svg";
   static const String bankCIB = "assets/svg/bank CIB.svg";
   static const String bankMisr = "assets/svg/bank misr.svg";
-  static const String mastercardLogo = "assets/svg/Mastercard-logo.svg";
+  static const String mastercardLogo =
+      "assets/svg/Mastercard-logo.svg";
   static const String visaLogo = "assets/svg/Visa-logo.svg";
   static const String moneyExchange = "assets/svg/money-exchange.svg";
   //Assets for property screen
-  static const String singleProperty = "assets/svg/singleProperty.png";
+  static const String singleProperty =
+      "assets/svg/singleProperty.png";
   static const String propertyimage = "assets/svg/propertImage.jpg";
-  static const String propertyimage2 = "assets/svg/propertyimage2.jpg";
+  static const String propertyimage2 =
+      "assets/svg/propertyimage2.jpg";
   static const String certificate = "assets/svg/certificate.svg";
   static const String department = "assets/svg/department.svg";
   static const String locationCheck = "assets/svg/location-check.svg";
@@ -122,17 +141,22 @@ class Assets {
   static const String copy = "assets/svg/copy.svg";
   static const String bookmark = "assets/svg/bookmark.svg";
   static const String noteshare = "assets/svg/noteshare.png";
-  static const String messageshareicon = "assets/svg/messageshareicon.png";
+  static const String messageshareicon =
+      "assets/svg/messageshareicon.png";
   static const String messageShare = "assets/svg/messageShare.png";
   static const String earnMoney = "assets/svg/earnMoney.svg";
-  static const String investmentGrow = "assets/svg/investment grow.svg";
+  static const String investmentGrow =
+      "assets/svg/investment grow.svg";
   static const String chart = "assets/svg/chart.svg";
   //Assets for investment screen
   static const String building = "assets/svg/building.svg";
-  static const String portfolioValue = "assets/svg/PortfolioValue.svg";
+  static const String portfolioValue =
+      "assets/svg/PortfolioValue.svg";
   static const String graphup = "assets/svg/Total Appreciation.svg";
-  static const String totalRentalIncome = "assets/svg/TotalRentalIncome.svg";
-  static const String totalAppreciation = "assets/svg/TotalAppreciation.svg";
+  static const String totalRentalIncome =
+      "assets/svg/TotalRentalIncome.svg";
+  static const String totalAppreciation =
+      "assets/svg/TotalAppreciation.svg";
   static const String graph = "assets/svg/graph.svg";
   static const String monthlyIncome = "assets/svg/MonthlyIncome.svg";
   static const String addtolist = "assets/svg/addtolist.svg";
@@ -153,35 +177,43 @@ class Assets {
   static const String love = "assets/svg/love.png";
   static const String gold = "assets/svg/gold.png";
   static const String discount = "assets/svg/discount.svg";
-  static const String hugeiconsDiscount = "assets/svg/hugeicons_discount.svg";
+  static const String hugeiconsDiscount =
+      "assets/svg/hugeicons_discount.svg";
 
   static const String bronze = "assets/svg/bronze.png";
 
   //Assets for profile screen
   static const String aboutDivido = "assets/svg/About Divido.svg";
-  static const String feedbackSurvey = "assets/svg/Feedback survey.svg";
-  static const String helpAndSupport = "assets/svg/Help & Support.svg";
-  static const String howDividoWorks = "assets/svg/How Divido Works.svg";
+  static const String feedbackSurvey =
+      "assets/svg/Feedback survey.svg";
+  static const String helpAndSupport =
+      "assets/svg/Help & Support.svg";
+  static const String howDividoWorks =
+      "assets/svg/How Divido Works.svg";
   static const String hugeiconsfacebook =
       "assets/svg/hugeicons_facebook-02.svg";
-  static const String hugeiconsInstagram = "assets/svg/hugeicons_instagram.svg";
+  static const String hugeiconsInstagram =
+      "assets/svg/hugeicons_instagram.svg";
   static const String hugeiconslinkedin =
       "assets/svg/hugeicons_linkedin-02.svg";
   static const String hugeiconsNewTwitter =
       "assets/svg/hugeicons_new-twitter.svg";
-  static const String hugeiconsYoutube = "assets/svg/hugeicons_youtube.svg";
+  static const String hugeiconsYoutube =
+      "assets/svg/hugeicons_youtube.svg";
   static const String investmentPotentialCalculator =
       "assets/svg/Investment Potential Calculator.svg";
   static const String logout = "assets/svg/logout.svg";
   static const String preferences = "assets/svg/Preferences.svg";
   static const String rateUs = "assets/svg/Rate Us.svg";
   static const String referAfriend = "assets/svg/Refer a friend.svg";
-  static const String savedProperties = "assets/svg/Saved Properties.svg";
+  static const String savedProperties =
+      "assets/svg/Saved Properties.svg";
   static const String emailAddress = "assets/svg/emailAddress.svg";
   static const String hugeiconsCall = "assets/svg/hugeicons_call.svg";
   static const String hugeiconsPermanentJob =
       "assets/svg/hugeicons_permanent-job.svg";
-  static const String privacyPolicy = "assets/svg/hugeicons_certificate-01.svg";
+  static const String privacyPolicy =
+      "assets/svg/hugeicons_certificate-01.svg";
   static const String language = "assets/svg/hugeicons_global.svg";
   static const String currency = "assets/svg/hugeicons_money-02.svg";
   static const String pushNotification =
@@ -189,12 +221,15 @@ class Assets {
   static const String starup = "assets/svg/starup.svg";
   static const String stardown = "assets/svg/stardown.svg";
   static const String medicalHub = "assets/svg/medical.webp";
-  static const String hugeiconsVideo = "assets/svg/hugeicons_video-02 (1).svg";
-  static const String usergroup = "assets/svg/hugeicons_user-group.svg";
+  static const String hugeiconsVideo =
+      "assets/svg/hugeicons_video-02 (1).svg";
+  static const String usergroup =
+      "assets/svg/hugeicons_user-group.svg";
   static const String successstory = "assets/svg/success story.svg";
   static const String storyup = "assets/svg/storyup.svg";
   static const String storydown = "assets/svg/storydown.svg";
-  static const String storygirlimage = "assets/svg/story_girl_image.jpg";
+  static const String storygirlimage =
+      "assets/svg/story_girl_image.jpg";
   static const String one = "assets/svg/1.svg";
   static const String two = "assets/svg/2.svg";
   static const String three = "assets/svg/3.svg";
@@ -202,12 +237,14 @@ class Assets {
   static const String charted = "assets/svg/hugeicons_chart-03.svg";
   static const String referandearn = "assets/svg/referandearn.svg";
   static const String isolationMode = "assets/svg/Isolation_Mode.svg";
-  static const String learnwithdivido = "assets/svg/learnwithdivido.svg";
+  static const String learnwithdivido =
+      "assets/svg/learnwithdivido.svg";
   static const String getstarted = "assets/svg/getstarted.svg";
 
   /// Assets for svgsAddressMarker
   /// assets/svgs/address_marker.svg
-  static const String svgsAddressMarker = "assets/svgs/address_marker.svg";
+  static const String svgsAddressMarker =
+      "assets/svgs/address_marker.svg";
 
   /// Assets for svgsArea
   /// assets/svgs/area.svg
@@ -223,11 +260,13 @@ class Assets {
 
   /// Assets for svgsBahrainFlag
   /// assets/svgs/bahrain_flag.svg
-  static const String svgsBahrainFlag = "assets/svgs/bahrain_flag.svg";
+  static const String svgsBahrainFlag =
+      "assets/svgs/bahrain_flag.svg";
 
   /// Assets for svgsBottomRectangle
   /// assets/svgs/bottom_rectangle.svg
-  static const String svgsBottomRectangle = "assets/svgs/bottom_rectangle.svg";
+  static const String svgsBottomRectangle =
+      "assets/svgs/bottom_rectangle.svg";
 
   /// Assets for svgsBottomRectangleCuontries
   /// assets/svgs/bottom_rectangle_cuontries.svg
@@ -244,7 +283,8 @@ class Assets {
 
   /// Assets for svgsCalendarOrder
   /// assets/svgs/calendar_order.svg
-  static const String svgsCalendarOrder = "assets/svgs/calendar_order.svg";
+  static const String svgsCalendarOrder =
+      "assets/svgs/calendar_order.svg";
 
   /// Assets for svgsCallUs
   /// assets/svgs/call_us.svg
@@ -265,7 +305,8 @@ class Assets {
 
   /// Assets for svgsDeleteMyAccount
   /// assets/svgs/delete_my_account.svg
-  static const String svgsDeleteMyAccount = "assets/svgs/delete_my_account.svg";
+  static const String svgsDeleteMyAccount =
+      "assets/svgs/delete_my_account.svg";
 
   /// Assets for svgsDelivered
   /// assets/svgs/delivered.svg
@@ -285,7 +326,8 @@ class Assets {
 
   /// Assets for svgsEmirateFlag
   /// assets/svgs/emirate_flag.svg
-  static const String svgsEmirateFlag = "assets/svgs/emirate_flag.svg";
+  static const String svgsEmirateFlag =
+      "assets/svgs/emirate_flag.svg";
 
   /// Assets for svgsExitIcon
   /// assets/svgs/exit_icon.svg
@@ -305,11 +347,13 @@ class Assets {
 
   /// Assets for svgsFilterWomen
   /// assets/svgs/filter_women.svg
-  static const String svgsFilterWomen = "assets/svgs/filter_women.svg";
+  static const String svgsFilterWomen =
+      "assets/svgs/filter_women.svg";
 
   /// Assets for svgsGridItemsIcon
   /// assets/svgs/grid_items_icon.svg
-  static const String svgsGridItemsIcon = "assets/svgs/grid_items_icon.svg";
+  static const String svgsGridItemsIcon =
+      "assets/svgs/grid_items_icon.svg";
 
   /// Assets for svgsHelp
   /// assets/svgs/help.svg
@@ -321,11 +365,13 @@ class Assets {
 
   /// Assets for svgsHomeEducation
   /// assets/svgs/home_education.svg
-  static const String svgsHomeEducation = "assets/svgs/home_education.svg";
+  static const String svgsHomeEducation =
+      "assets/svgs/home_education.svg";
 
   /// Assets for svgsHomeFashion
   /// assets/svgs/home_fashion.svg
-  static const String svgsHomeFashion = "assets/svgs/home_fashion.svg";
+  static const String svgsHomeFashion =
+      "assets/svgs/home_fashion.svg";
 
   /// Assets for svgsHomeHealth
   /// assets/svgs/home_health.svg
@@ -333,11 +379,13 @@ class Assets {
 
   /// Assets for svgsHomeKitchen
   /// assets/svgs/home_kitchen.svg
-  static const String svgsHomeKitchen = "assets/svgs/home_kitchen.svg";
+  static const String svgsHomeKitchen =
+      "assets/svgs/home_kitchen.svg";
 
   /// Assets for svgsHomeLocation
   /// assets/svgs/home_location.svg
-  static const String svgsHomeLocation = "assets/svgs/home_location.svg";
+  static const String svgsHomeLocation =
+      "assets/svgs/home_location.svg";
 
   /// Assets for svgsHomeNotification
   /// assets/svgs/home_notification.svg
@@ -387,7 +435,8 @@ class Assets {
 
   /// Assets for svgsLogoOpacity
   /// assets/svgs/logo_opacity.svg
-  static const String svgsLogoOpacity = "assets/svgs/logo_opacity.svg";
+  static const String svgsLogoOpacity =
+      "assets/svgs/logo_opacity.svg";
 
   /// Assets for svgsMail
   /// assets/svgs/mail.svg
@@ -395,7 +444,8 @@ class Assets {
 
   /// Assets for svgsManageMyAccount
   /// assets/svgs/manage_my_account.svg
-  static const String svgsManageMyAccount = "assets/svgs/manage_my_account.svg";
+  static const String svgsManageMyAccount =
+      "assets/svgs/manage_my_account.svg";
 
   /// Assets for svgsMaster
   /// assets/svgs/master.svg
@@ -403,7 +453,8 @@ class Assets {
 
   /// Assets for svgsMyAccountArrow
   /// assets/svgs/my_account_arrow.svg
-  static const String svgsMyAccountArrow = "assets/svgs/my_account_arrow.svg";
+  static const String svgsMyAccountArrow =
+      "assets/svgs/my_account_arrow.svg";
 
   /// Assets for svgsNavCart
   /// assets/svgs/nav_cart.svg
@@ -411,7 +462,8 @@ class Assets {
 
   /// Assets for svgsNavCartSelected
   /// assets/svgs/nav_cart_selected.svg
-  static const String svgsNavCartSelected = "assets/svgs/nav_cart_selected.svg";
+  static const String svgsNavCartSelected =
+      "assets/svgs/nav_cart_selected.svg";
 
   /// Assets for svgsNavFav
   /// assets/svgs/nav_fav.svg
@@ -419,7 +471,8 @@ class Assets {
 
   /// Assets for svgsNavFavSelected
   /// assets/svgs/nav_fav_selected.svg
-  static const String svgsNavFavSelected = "assets/svgs/nav_fav_selected.svg";
+  static const String svgsNavFavSelected =
+      "assets/svgs/nav_fav_selected.svg";
 
   /// Assets for svgsNavHome
   /// assets/svgs/nav_home.svg
@@ -427,7 +480,8 @@ class Assets {
 
   /// Assets for svgsNavHomeSelected
   /// assets/svgs/nav_home_selected.svg
-  static const String svgsNavHomeSelected = "assets/svgs/nav_home_selected.svg";
+  static const String svgsNavHomeSelected =
+      "assets/svgs/nav_home_selected.svg";
 
   /// Assets for svgsNavProfile
   /// assets/svgs/nav_profile.svg
@@ -440,7 +494,8 @@ class Assets {
 
   /// Assets for svgsNavSections
   /// assets/svgs/nav_sections.svg
-  static const String svgsNavSections = "assets/svgs/nav_sections.svg";
+  static const String svgsNavSections =
+      "assets/svgs/nav_sections.svg";
 
   /// Assets for svgsNavSectionsSelected
   /// assets/svgs/nav_sections_selected.svg
@@ -457,7 +512,8 @@ class Assets {
 
   /// Assets for svgsNotifications
   /// assets/svgs/notifications.svg
-  static const String svgsNotifications = "assets/svgs/notifications.svg";
+  static const String svgsNotifications =
+      "assets/svgs/notifications.svg";
 
   /// Assets for svgsPattern
   /// assets/svgs/pattern.svg
@@ -473,7 +529,8 @@ class Assets {
 
   /// Assets for svgsPrivacyPolicy
   /// assets/svgs/privacy_policy.svg
-  static const String svgsPrivacyPolicy = "assets/svgs/privacy_policy.svg";
+  static const String svgsPrivacyPolicy =
+      "assets/svgs/privacy_policy.svg";
 
   /// Assets for svgsQatarFlag
   /// assets/svgs/qatar_flag.svg
@@ -481,15 +538,18 @@ class Assets {
 
   /// Assets for svgsReturnPolicy
   /// assets/svgs/return_policy.svg
-  static const String svgsReturnPolicy = "assets/svgs/return_policy.svg";
+  static const String svgsReturnPolicy =
+      "assets/svgs/return_policy.svg";
 
   /// Assets for svgsReturnPolicyBox
   /// assets/svgs/return_policy_box.svg
-  static const String svgsReturnPolicyBox = "assets/svgs/return_policy_box.svg";
+  static const String svgsReturnPolicyBox =
+      "assets/svgs/return_policy_box.svg";
 
   /// Assets for svgsRowItemsIcon
   /// assets/svgs/row_items_icon.svg
-  static const String svgsRowItemsIcon = "assets/svgs/row_items_icon.svg";
+  static const String svgsRowItemsIcon =
+      "assets/svgs/row_items_icon.svg";
 
   /// Assets for svgsSaudiFlag
   /// assets/svgs/saudi_flag.svg
@@ -505,7 +565,8 @@ class Assets {
 
   /// Assets for svgsSelectRadio
   /// assets/svgs/select_radio.svg
-  static const String svgsSelectRadio = "assets/svgs/select_radio.svg";
+  static const String svgsSelectRadio =
+      "assets/svgs/select_radio.svg";
 
   /// Assets for svgsSms
   /// assets/svgs/sms.svg
@@ -525,7 +586,8 @@ class Assets {
 
   /// Assets for svgsStarUnActive
   /// assets/svgs/star_un_active.svg
-  static const String svgsStarUnActive = "assets/svgs/star_un_active.svg";
+  static const String svgsStarUnActive =
+      "assets/svgs/star_un_active.svg";
 
   /// Assets for svgsTermsOfUse
   /// assets/svgs/terms_of_use.svg
@@ -533,7 +595,7 @@ class Assets {
 
   /// Assets for svgsTiktok
   /// assets/svgs/tiktok.svg
-  static const String svgsTiktok = "assets/svgs/tiktok.svg";
+  static const String svgsTiktok = "assets/svg/tiktok.svg";
 
   /// Assets for svgsTwitter
   /// assets/svgs/twitter.svg
@@ -541,7 +603,8 @@ class Assets {
 
   /// Assets for svgsUnSelectRadio
   /// assets/svgs/un_select_radio.svg
-  static const String svgsUnSelectRadio = "assets/svgs/un_select_radio.svg";
+  static const String svgsUnSelectRadio =
+      "assets/svgs/un_select_radio.svg";
 
   /// Assets for svgsUsFlag
   /// assets/svgs/us_flag.svg
@@ -573,4 +636,8 @@ class Assets {
   /// assets/svgs/youDoNotHaveAnyTransactions.svg
   static const String svgsYouDoNotHaveAnyTransactions =
       "assets/svgs/youDoNotHaveAnyTransactions.svg";
+
+  /// Assets for svgsPintrest
+  /// assets/svgs/pintrest.svg
+  static const String svgsPintrest = "assets/svg/pintrest.svg";
 }
