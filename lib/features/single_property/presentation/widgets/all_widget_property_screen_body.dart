@@ -300,7 +300,13 @@ class AllWidgetPropertyScreenBody extends StatelessWidget {
                       SizedBox(height: 16.h),
                       FundingTimelineSection(),
                       ExitOptionsCard(),
-                      DeveloperCard(),
+                      DeveloperCard(
+                        imageUrl: state.property.developer.icon ?? '',
+                        title: state.property.developer.name ?? '',
+                        description:
+                            state.property.developer.description ??
+                            '',
+                      ),
                       MapCard(),
                       SizedBox(height: 12.h),
                       Padding(
