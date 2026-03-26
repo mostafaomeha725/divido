@@ -59,17 +59,21 @@ class ProfileTabSection extends StatelessWidget {
                     'https://www.instagram.com/projectdivido/?utm_source=ig_web_button_share_sheet',
               ),
               SocialBorder(
-                assetName: Assets.hugeiconslinkedin,
-                url: 'https://www.linkedin.com/company/107747051',
-              ),
-              SocialBorder(
                 assetName: Assets.hugeiconsNewTwitter,
                 url: 'https://x.com/projectdivido',
               ),
-              // SocialBorder(
-              //   assetName: Assets.hugeiconsYoutube,
-              //   url: '',
-              // ),
+              SocialBorder(
+                assetName: Assets.svgsPintrest,
+                url: 'https://www.pinterest.com/projectdivido/',
+              ),
+              SocialBorder(
+                assetName: Assets.svgsTiktok,
+                url: 'https://www.tiktok.com/@project.divido',
+              ),
+              SocialBorder(
+                assetName: Assets.hugeiconslinkedin,
+                url: 'https://www.linkedin.com/company/107747051',
+              ),
             ],
           ),
           SizedBox(height: 24.h),

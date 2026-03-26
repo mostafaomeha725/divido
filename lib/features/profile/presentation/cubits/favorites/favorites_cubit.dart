@@ -1,3 +1,4 @@
+import 'package:divido/core/extensions/extensions.dart';
 import 'package:divido/core/network/endpoints.dart';
 import 'package:divido/core/network/network_service.dart';
 import 'package:divido/core/utils/easy_loading.dart';
@@ -28,9 +29,8 @@ class FavoritesCubit extends Cubit<FavoritesState> {
         emit(FavoritesFailure(failure.message));
       },
       (response) {
-        final savedPropertiesResponse = SavedPropertiesResponse.fromJson(
-          response,
-        );
+        final savedPropertiesResponse =
+            SavedPropertiesResponse.fromJson(response);
         if (savedPropertiesResponse.success) {
           emit(FavoritesSuccess(savedPropertiesResponse.data.items));
         } else {
@@ -39,5 +39,19 @@ class FavoritesCubit extends Cubit<FavoritesState> {
         }
       },
     );
+  }
+
+  Future<bool> updateSavedProperty({required int propertyId}) async {
+    final response = await networkService.postData(
+      endPoint: EndPoints.savedProperties,
+      data: {'property_id': propertyId},
+    );
+
+    if (response.isRight()) {
+      return true;
+    } else {
+      showError(response.getLeft()?.message ?? '');
+      return false;
+    }
   }
 }

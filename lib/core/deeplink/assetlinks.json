@@ -1,0 +1,9 @@
+[{
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.projectdivido",
+      "sha256_cert_fingerprints":
+      ["34:D1:F5:6F:AD:78:25:12:86:A3:82:26:0E:D2:31:5B:CE:1B:5A:52:15:09:9F:F4:6E:6B:E6:3F:7F:DB:24:2B"]
+    }
+}]

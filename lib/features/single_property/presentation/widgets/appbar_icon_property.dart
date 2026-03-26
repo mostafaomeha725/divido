@@ -1,8 +1,9 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class AppbarIconProperty extends StatelessWidget {
+class AppbarIconProperty extends StatefulWidget {
   const AppbarIconProperty({
     super.key,
     this.icon,
@@ -17,12 +18,18 @@ class AppbarIconProperty extends StatelessWidget {
   final void Function()? onTap;
 
   @override
+  State<AppbarIconProperty> createState() =>
+      _AppbarIconPropertyState();
+}
+
+class _AppbarIconPropertyState extends State<AppbarIconProperty> {
+  @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: widget.onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16.r),
-        child: color == null
+        child: widget.color == null
             ? Stack(
                 alignment: Alignment.center,
                 children: [
@@ -35,8 +42,10 @@ class AppbarIconProperty extends StatelessWidget {
                     ),
                   ),
                   Icon(
-                    icon,
-                    color: isgalary ? Colors.white : Colors.black,
+                    widget.icon,
+                    color: widget.isgalary
+                        ? Colors.white
+                        : Colors.black,
                     size: 22.sp,
                   ),
                 ],
@@ -44,11 +53,13 @@ class AppbarIconProperty extends StatelessWidget {
             : Container(
                 width: 40.w,
                 height: 40.h,
-                color: color,
+                color: widget.color,
                 alignment: Alignment.center,
                 child: Icon(
-                  icon,
-                  color: isgalary ? Colors.white : Colors.black,
+                  widget.icon,
+                  color: widget.isgalary
+                      ? Colors.white
+                      : Colors.black,
                   size: 22.sp,
                 ),
               ),

@@ -350,6 +350,9 @@ final routes = GoRouter(
             BlocProvider(
               create: (context) => sl<InvestmentCalculatorCubit>(),
             ),
+            BlocProvider(
+              create: (context) => sl<FavoritesCubit>(),
+            ),
           ],
           child: PropertyScreen(propertyId: propertyId),
         );
