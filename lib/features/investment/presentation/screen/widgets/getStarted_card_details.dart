@@ -1,13 +1,11 @@
 import 'package:divido/core/constants/app_assets.dart';
-import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
-import 'package:divido/core/widgets/app_asset.dart';
 import 'package:divido/core/widgets/app_svg.dart';
 import 'package:divido/core/widgets/custom_text.dart';
+import 'package:divido/features/home/presentation/screens/main_navigation_screen.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 class GetStartedCardDetails extends StatelessWidget {
   const GetStartedCardDetails({super.key});
@@ -16,7 +14,9 @@ class GetStartedCardDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.push(Routes.learnWithDividoScreen);
+        mainNavigationKey.currentState?.goToTab(0);
+
+        // context.push(Routes.learnWithDividoScreen);
         // GoRouter.of(context).push(Routes.getStartedPortofolioScreen);
       },
       child: Padding(
@@ -41,7 +41,9 @@ class GetStartedCardDetails extends StatelessWidget {
                   SizedBox(height: 2),
                   AppText(
                     S().firstInvestmentPrompt,
-                    style: font14w400.copyWith(color: const Color(0xff8A8A8A)),
+                    style: font14w400.copyWith(
+                      color: const Color(0xff8A8A8A),
+                    ),
                     overflow: TextOverflow.visible,
                   ),
                 ],
