@@ -9,6 +9,7 @@ import 'package:divido/features/home/presentation/screens/widgets/all_appbar_mai
 import 'package:divido/features/home/presentation/screens/widgets/icon_main_navigation_screen.dart';
 import 'package:divido/features/investment/presentation/cubit/calculator_with_net_cubit.dart';
 import 'package:divido/features/investment/presentation/screen/investment_screen.dart';
+import 'package:divido/features/profile/presentation/cubits/favorites/favorites_cubit.dart';
 import 'package:divido/features/profile/presentation/screen/profile_screen.dart';
 import 'package:divido/features/rewards/presentation/cubit/reward_tier_cubit.dart';
 import 'package:divido/features/rewards/presentation/screen/rewards_screen.dart';
@@ -63,7 +64,10 @@ class MainNavigationScreenState extends State<MainNavigationScreen> {
   }
 
   final List<Widget> _screens = [
-    HomeScreen(),
+    BlocProvider(
+      create: (context) => sl<FavoritesCubit>(),
+      child: HomeScreen(),
+    ),
     WalletScreen(),
     MultiBlocProvider(
       providers: [
