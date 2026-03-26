@@ -17,7 +17,9 @@ class SinglePropertyResponse {
     return SinglePropertyResponse(
       success: json['success'] ?? false,
       message: json['message'] ?? '',
-      data: json['data'] != null ? SingleProperty.fromJson(json['data']) : null,
+      data: json['data'] != null
+          ? SingleProperty.fromJson(json['data'])
+          : null,
       errors: json['errors'] ?? {},
       meta: json['meta'] ?? {},
     );
@@ -55,6 +57,7 @@ class SingleProperty {
   final String? deadline;
   final int? daysLeft;
   final bool isActive;
+  bool isSaved;
   final PropertyCountry country;
   final PropertyRegion region;
   final PropertyCategory category;
@@ -86,6 +89,7 @@ class SingleProperty {
     this.deadline,
     this.daysLeft,
     required this.isActive,
+    required this.isSaved,
     required this.country,
     required this.region,
     required this.category,
@@ -104,7 +108,8 @@ class SingleProperty {
       totalPrice: (json['total_price'] ?? 0).toDouble(),
       investedPrice: (json['invested_price'] ?? 0).toDouble(),
       percentageFunded: (json['percentage_funded'] ?? 0).toDouble(),
-      availableToInvest: (json['available_to_invest'] ?? 0).toDouble(),
+      availableToInvest: (json['available_to_invest'] ?? 0)
+          .toDouble(),
       investorCount: json['investor_count'] ?? 0,
       investorCountLastDay: json['investor_count_last_day'] ?? 0,
       sharePrice: (json['share_price'] ?? 0).toDouble(),
@@ -115,12 +120,14 @@ class SingleProperty {
       investmentTerm: json['investment_term'],
       annualCapitalGrowth: json['annual_capital_growth']?.toDouble(),
       netYield: json['net_yield']?.toDouble(),
-      yearlyInvestmentReturn: json['yearly_investment_return']?.toDouble(),
+      yearlyInvestmentReturn: json['yearly_investment_return']
+          ?.toDouble(),
       deadline: json['deadline'],
       daysLeft: json['days_left'] is int
           ? json['days_left']
           : (json['days_left'] as num?)?.toInt(),
       isActive: json['is_active'] ?? false,
+      isSaved: json['is_saved'] ?? false,
       country: PropertyCountry.fromJson(json['country'] ?? {}),
       region: PropertyRegion.fromJson(json['region'] ?? {}),
       category: PropertyCategory.fromJson(json['category'] ?? {}),
@@ -276,7 +283,12 @@ class PropertyDeveloper {
   final String? icon;
   final String? description;
 
-  PropertyDeveloper({required this.id, this.name, this.icon, this.description});
+  PropertyDeveloper({
+    required this.id,
+    this.name,
+    this.icon,
+    this.description,
+  });
 
   factory PropertyDeveloper.fromJson(Map<String, dynamic> json) {
     return PropertyDeveloper(
@@ -288,7 +300,12 @@ class PropertyDeveloper {
   }
 
   Map<String, dynamic> toJson() {
-    return {'id': id, 'name': name, 'icon': icon, 'description': description};
+    return {
+      'id': id,
+      'name': name,
+      'icon': icon,
+      'description': description,
+    };
   }
 }
 

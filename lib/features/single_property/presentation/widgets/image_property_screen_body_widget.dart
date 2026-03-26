@@ -2,11 +2,11 @@ import 'package:divido/core/deeplink/features/property.dart';
 import 'package:divido/core/deeplink/message_builder.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/widgets/app_image.dart';
+import 'package:divido/features/profile/presentation/cubits/favorites/favorites_cubit.dart';
 import 'package:divido/features/single_property/data/models/full_image_viewer_args.dart';
 import 'package:divido/features/single_property/presentation/cubit/single_property_cubit.dart';
 import 'package:divido/features/single_property/presentation/widgets/appbar_icon_property.dart';
 import 'package:divido/features/single_property/presentation/widgets/property_galary.dart';
-import 'package:divido/features/single_property/presentation/widgets/wishlist_message.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -172,9 +172,25 @@ class _ImagePropertyScreenBodyWidgetState
                           Row(
                             children: [
                               AppbarIconProperty(
-                                icon: Icons.bookmark_border_sharp,
-                                onTap: () =>
-                                    showWishlistMessage(context),
+                                icon: state.property.isSaved
+                                    ? Icons.bookmark
+                                    : Icons.bookmark_border_sharp,
+                                onTap: () {
+                                  setState(() {
+                                    state.property.isSaved =
+                                        !state.property.isSaved;
+                                  });
+
+                                  context
+                                      .read<FavoritesCubit>()
+                                      .updateSavedProperty(
+                                        propertyId: int.parse(
+                                          state.property.id,
+                                        ),
+                                      );
+
+                                  // showWishlistMessage(context);
+                                },
                               ),
                               SizedBox(width: 12.w),
                               AppbarIconProperty(
