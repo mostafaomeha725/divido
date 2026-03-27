@@ -36,7 +36,7 @@ class InvestmentStarategy extends StatelessWidget {
               children: [
                 AppSVG(assetName: assetName),
                 SizedBox(width: 10.w),
-                AppText(title, style: font14w500),
+                AppText(title, style: font12w500),
               ],
             ),
             Icon(icon ?? Icons.arrow_forward_ios, size: 18.sp),

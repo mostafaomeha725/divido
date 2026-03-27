@@ -56,7 +56,6 @@ class FeaturePreferences extends StatelessWidget {
                           style: font12w500.copyWith(
                             color: const Color(0xff8A8A8A),
                           ),
-                          textPadding: EdgeInsets.only(top: 2.h),
                         )
                       : SizedBox.shrink(),
                   Icon(Icons.chevron_right_outlined, size: 20.sp),

@@ -44,9 +44,15 @@ class _LearnSectionBody extends StatelessWidget {
             ),
           );
         }
-        final items = state is AcademyLessonsSuccess ? state.items : <AcademyLesson>[];
-        final completedCount = state is AcademyLessonsSuccess ? state.completedCount : 0;
-        final totalCount = state is AcademyLessonsSuccess ? state.totalCount : 0;
+        final items = state is AcademyLessonsSuccess
+            ? state.items
+            : <AcademyLesson>[];
+        final completedCount = state is AcademyLessonsSuccess
+            ? state.completedCount
+            : 0;
+        final totalCount = state is AcademyLessonsSuccess
+            ? state.totalCount
+            : 0;
         return Column(
           children: [
             const LearnWithDividoCard(),
@@ -90,7 +96,9 @@ class _LearnSectionBody extends StatelessWidget {
                 videoUrl: lesson.videoUrl,
                 onMarkComplete: lesson.completed
                     ? null
-                    : () => context.read<AcademyLessonsCubit>().completeLesson(lesson.id),
+                    : () => context.read<AcademyLessonsCubit>().completeLesson(
+                        lesson.id,
+                      ),
               ),
             ),
           ],

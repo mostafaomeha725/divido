@@ -64,15 +64,8 @@ class AddedNewCard extends StatelessWidget {
             textSize: 14.sp,
             textWeight: FontWeight.w400,
             color: Colors.white,
-            height: 40.h,
-            child: Padding(
-              padding: EdgeInsets.only(bottom: 4.h),
-              child: Icon(
-                Icons.add,
-                color: const Color(0XFF8A8A8A),
-                size: 16.sp,
-              ),
-            ),
+            height: 46.h,
+            child: Icon(Icons.add, color: const Color(0XFF8A8A8A), size: 16.sp),
           ),
         ],
       ),

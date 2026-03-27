@@ -25,10 +25,7 @@ class BankView extends StatelessWidget {
           textWeight: FontWeight.w400,
           color: Colors.white,
           height: 48.h,
-          child: Padding(
-            padding: EdgeInsets.only(bottom: 4.h),
-            child: Icon(Icons.add, color: const Color(0XFF8A8A8A), size: 16.sp),
-          ),
+          child: Icon(Icons.add, color: const Color(0XFF8A8A8A), size: 16.sp),
         ),
         SizedBox(height: 32.h),
       ],

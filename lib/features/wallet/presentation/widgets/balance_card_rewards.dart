@@ -22,7 +22,7 @@ class BalanceCardRewards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 180.w,
+      width: 190.w,
       margin: EdgeInsets.symmetric(vertical: 4.h),
       decoration: BoxDecoration(
         color: const Color(0XFFEBEBEB),
@@ -39,8 +39,8 @@ class BalanceCardRewards extends StatelessWidget {
                   AppSVG(
                     assetName: Assets.rewardsblack,
                     color: Colors.black,
-                    width: 20,
-                    height: 20,
+                    width: 20.w,
+                    height: 20.h,
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
@@ -54,11 +54,12 @@ class BalanceCardRewards extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        AppText(
-                          subtitle,
-                          style: font10w400,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                        FittedBox(
+                          child: AppText(
+                            subtitle,
+                            style: font10w400,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ],
                     ),

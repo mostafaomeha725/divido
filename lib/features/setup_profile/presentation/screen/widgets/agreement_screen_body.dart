@@ -72,7 +72,7 @@ class _AgreementScreenBodyState extends State<AgreementScreenBody> {
                   children: [
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 24.w),
-                      child: AppText(S().regulationMessage),
+                      child: AppText(S().regulationMessage, maxLines: 2),
                     ),
                     SizedBox(height: 24.h),
                     MainStepsWidget(progressone: 1, progresstwo: 1),

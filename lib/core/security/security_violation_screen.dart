@@ -77,6 +77,8 @@ class SsevurityVailoationScreenState extends State<SecurityViolationScreen> {
               'securityViolationMsg',
               textAlign: TextAlign.center,
               style: TextStyle(
+                fontFamily: 'Poppins',
+
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
                 color: Colors.black,
@@ -123,6 +125,8 @@ class SsevurityVailoationScreenState extends State<SecurityViolationScreen> {
                       style: TextStyle(
                         color: Colors.black,
                         fontWeight: FontWeight.w700,
+                        fontFamily: 'Poppins',
+
                         fontSize: 13.sp,
                       ),
                       maxLines: 2,
@@ -142,6 +146,8 @@ class SsevurityVailoationScreenState extends State<SecurityViolationScreen> {
                           '${index + 1} - $message',
                           style: TextStyle(
                             color: Colors.black,
+                            fontFamily: 'Poppins',
+
                             fontWeight: FontWeight.w400,
                             fontSize: 14.sp,
                           ),

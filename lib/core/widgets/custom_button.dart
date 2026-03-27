@@ -79,7 +79,7 @@ class AppButton extends StatelessWidget implements Equatable {
         margin: margin,
         decoration: BoxDecoration(
           color: color,
-          borderRadius: BorderRadius.circular(radius ?? 12.r),
+          borderRadius: BorderRadius.circular(radius ?? 16.r),
           border: Border.all(color: borderColor ?? Colors.transparent),
         ),
         child: TextButton(

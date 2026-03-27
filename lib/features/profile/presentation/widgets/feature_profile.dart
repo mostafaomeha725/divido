@@ -23,29 +23,32 @@ class FeatureProfile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(8.w),
-                  decoration: const BoxDecoration(
-                    color: Color(0x1F787880),
-                    shape: BoxShape.circle,
-                  ),
-                  child: AppSVG(
-                    assetName: assetName,
-                    width: 24.w,
-                    height: 24.h,
-                    color: const Color(0xffFF7000),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(left: 12.w, right: 12.w),
-                  child: AppText(title, style: font16w600),
-                ),
-              ],
+            Container(
+              padding: EdgeInsets.all(8.w),
+              decoration: const BoxDecoration(
+                color: Color(0x1F787880),
+                shape: BoxShape.circle,
+              ),
+              child: AppSVG(
+                assetName: assetName,
+                width: 24.w,
+                height: 24.h,
+                color: const Color(0xffFF7000),
+              ),
             ),
+
+            SizedBox(width: 12.w),
+
+            Expanded(
+              child: AppText(
+                title,
+                style: font16w600,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+
             Icon(Icons.chevron_right_outlined, size: 20.sp),
           ],
         ),

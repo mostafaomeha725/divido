@@ -48,7 +48,6 @@ class CardTabsBar extends StatelessWidget {
                   SizedBox(width: 8.w),
                   AppText(
                     tabs[index],
-                    textPadding: EdgeInsets.only(top: 4.h),
                     style: font18w500.copyWith(
                       color: isSelected ? Colors.white : Colors.black,
                     ),

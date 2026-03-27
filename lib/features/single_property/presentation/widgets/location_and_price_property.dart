@@ -38,22 +38,16 @@ class LocationAndPriceProperty extends StatelessWidget {
             children: [
               AppSVG(assetName: Assets.egypt),
               SizedBox(width: 6.w),
-              Padding(
-                padding: EdgeInsets.only(top: 4.h),
-                child: AppText(
-                  '${property.region.title}, ${property.country.title}',
-                  style: font12w400,
-                  overflow: TextOverflow.ellipsis,
-                ),
+              AppText(
+                '${property.region.title}, ${property.country.title}',
+                style: font12w400,
+                overflow: TextOverflow.ellipsis,
               ),
               SizedBox(width: 12.w),
 
               Icon(Icons.apartment_outlined, size: 18.sp),
               SizedBox(width: 4.w),
-              Padding(
-                padding: EdgeInsets.only(top: 4.h),
-                child: AppText(property.type.title, style: font12w400),
-              ),
+              AppText(property.type.title, style: font12w400),
 
               SizedBox(width: 10.w),
             ],
@@ -71,12 +65,9 @@ class LocationAndPriceProperty extends StatelessWidget {
                   children: [
                     Icon(Icons.bed_outlined, size: 16.sp),
                     SizedBox(width: 4.w),
-                    Padding(
-                      padding: EdgeInsets.only(top: 4.h),
-                      child: AppText(
-                        '${property.beds} Beds',
-                        style: font12w400,
-                      ),
+                    AppText(
+                      '${property.beds} Beds',
+                      style: font12w400,
                     ),
                   ],
                 ),
@@ -85,12 +76,9 @@ class LocationAndPriceProperty extends StatelessWidget {
                   children: [
                     Icon(Icons.bathtub_outlined, size: 16.sp),
                     SizedBox(width: 4.w),
-                    Padding(
-                      padding: EdgeInsets.only(top: 4.h),
-                      child: AppText(
-                        '${property.bathrooms} Baths',
-                        style: font12w400,
-                      ),
+                    AppText(
+                      '${property.bathrooms} Baths',
+                      style: font12w400,
                     ),
                   ],
                 ),

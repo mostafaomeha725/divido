@@ -16,7 +16,11 @@ class DividerWidget extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 12.w),
             child: Text(
               S().or,
-              style: TextStyle(fontSize: 14.sp, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.grey,
+                fontFamily: 'Poppins',
+              ),
             ),
           ),
           Expanded(child: Divider(color: Colors.grey, thickness: 1)),

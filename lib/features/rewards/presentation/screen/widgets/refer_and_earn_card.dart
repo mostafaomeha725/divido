@@ -80,13 +80,10 @@ class ReferAndEarnCard extends StatelessWidget {
                                     alignment: AlignmentDirectional.center,
                                   ),
                                   SizedBox(width: 4.w),
-                                  Padding(
-                                    padding: EdgeInsets.only(bottom: 2.h),
-                                    child: Icon(
-                                      Icons.chevron_right_rounded,
-                                      size: 22.sp,
-                                      color: Colors.white,
-                                    ),
+                                  Icon(
+                                    Icons.chevron_right_rounded,
+                                    size: 22.sp,
+                                    color: Colors.white,
                                   ),
                                 ],
                               ),

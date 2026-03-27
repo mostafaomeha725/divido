@@ -34,10 +34,7 @@ class InvestorStoryCard extends StatelessWidget {
         launchUrl(Uri.parse(videoUrl));
       },
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 22.w,
-          vertical: 12.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
         child: SizedBox(
           height: 460.h,
           child: ClipRRect(
@@ -116,10 +113,7 @@ class InvestorStoryCard extends StatelessWidget {
                           ),
                           child: AppText(
                             type.tagText,
-                            textPadding: EdgeInsets.only(top: 4.h),
-                            style: font12w700.copyWith(
-                              color: Colors.white,
-                            ),
+                            style: font12w700.copyWith(color: Colors.white),
                           ),
                         ),
                       ),
@@ -127,9 +121,7 @@ class InvestorStoryCard extends StatelessWidget {
                       AppText(
                         '"$title"',
                         maxLines: 3,
-                        style: font24w700.copyWith(
-                          color: Colors.white,
-                        ),
+                        style: font24w700.copyWith(color: Colors.white),
                       ),
                       SizedBox(height: 20.h),
                       Row(
@@ -146,14 +138,11 @@ class InvestorStoryCard extends StatelessWidget {
                           ),
                           SizedBox(width: 14.w),
                           Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               AppText(
                                 name,
-                                style: font14w500.copyWith(
-                                  color: Colors.white,
-                                ),
+                                style: font14w500.copyWith(color: Colors.white),
                               ),
                               AppText(
                                 role,

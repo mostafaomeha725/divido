@@ -54,6 +54,8 @@ class _AgreeAndConditionState extends State<AgreeAndCondition> {
                     text: S().termsAndConditions,
                     style: TextStyle(
                       color: const Color(0xffFF7000),
+                      fontFamily: 'Poppins',
+
                       decoration: TextDecoration.underline,
                       decorationThickness: 2.h,
                     ),
@@ -81,6 +83,8 @@ class _AgreeAndConditionState extends State<AgreeAndCondition> {
                     text: S().privacyPolicy,
                     style: TextStyle(
                       color: const Color(0xffFF7000),
+                      fontFamily: 'Poppins',
+
                       fontSize: 14.sp,
                     ),
                   ),

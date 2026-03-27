@@ -73,8 +73,7 @@ import 'route_paths.dart';
 
 GlobalKey<NavigatorState>? navigatorKey = GlobalKey<NavigatorState>();
 
-final CustomGoRouterObserver customGoRouterObserver =
-    CustomGoRouterObserver();
+final CustomGoRouterObserver customGoRouterObserver = CustomGoRouterObserver();
 
 final routes = GoRouter(
   initialLocation: Routes.splashScreen,
@@ -343,16 +342,10 @@ final routes = GoRouter(
 
         return MultiBlocProvider(
           providers: [
-            BlocProvider(
-              create: (context) => sl<SinglePropertyCubit>(),
-            ),
+            BlocProvider(create: (context) => sl<SinglePropertyCubit>()),
             BlocProvider(create: (context) => sl<InvestmentCubit>()),
-            BlocProvider(
-              create: (context) => sl<InvestmentCalculatorCubit>(),
-            ),
-            BlocProvider(
-              create: (context) => sl<FavoritesCubit>(),
-            ),
+            BlocProvider(create: (context) => sl<InvestmentCalculatorCubit>()),
+            BlocProvider(create: (context) => sl<FavoritesCubit>()),
           ],
           child: PropertyScreen(propertyId: propertyId),
         );
@@ -366,13 +359,9 @@ final routes = GoRouter(
         return CustomTransitionPage(
           opaque: false,
           barrierColor: Colors.black.withValues(alpha: 0.5),
-          transitionsBuilder:
-              (context, animation, secondaryAnimation, child) {
-                return FadeTransition(
-                  opacity: animation,
-                  child: child,
-                );
-              },
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
           child: FullImageViewerOverlay(
             images: args.images,
             initialImage: args.initialImage,
@@ -441,8 +430,7 @@ final routes = GoRouter(
       path: Routes.referralsScreen,
       builder: (context, state) {
         return BlocProvider(
-          create: (context) =>
-              sl<ReferralStatsCubit>()..getReferralStats(),
+          create: (context) => sl<ReferralStatsCubit>()..getReferralStats(),
           child: const ReferralsScreen(),
         );
       },

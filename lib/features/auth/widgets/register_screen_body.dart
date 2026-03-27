@@ -160,6 +160,8 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
                       condition,
                       style: TextStyle(
                         color: isMet ? Colors.green : Colors.grey,
+                        fontFamily: 'Poppins',
+
                         fontWeight: isMet ? FontWeight.w600 : FontWeight.normal,
                       ),
                     ),

@@ -41,23 +41,17 @@ class GetStartedCardDetails extends StatelessWidget {
                   SizedBox(height: 2),
                   AppText(
                     S().firstInvestmentPrompt,
-                    style: font14w400.copyWith(
-                      color: const Color(0xff8A8A8A),
-                    ),
+                    style: font14w400.copyWith(color: const Color(0xff8A8A8A)),
                     overflow: TextOverflow.visible,
                   ),
                 ],
               ),
             ),
 
-            // Arrow Icon
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Icon(
-                Icons.arrow_forward_ios,
-                size: 18.sp,
-                color: Color(0xffFF7000),
-              ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 18.sp,
+              color: Color(0xffFF7000),
             ),
           ],
         ),

@@ -20,10 +20,7 @@ class ClassificationCard extends StatelessWidget {
       child: Row(
         children: [
           AppAsset(assetName: Assets.sliver),
-          Padding(
-            padding: EdgeInsets.only(top: 4.h),
-            child: AppText(' ${S().bronzeLevel}', style: font12w400),
-          ),
+          AppText(' ${S().bronzeLevel}', style: font12w400),
         ],
       ),
     );

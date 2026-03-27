@@ -59,7 +59,10 @@ class StepIndicator extends StatelessWidget {
             Flexible(
               child: Text(
                 label,
-                style: font14w400.copyWith(fontSize: 14.spMin),
+                style: font14w400.copyWith(
+                  fontSize: 12.spMin,
+                  fontFamily: 'Poppins',
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),

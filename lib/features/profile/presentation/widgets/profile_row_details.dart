@@ -49,7 +49,6 @@ class ProfileRowDetails extends StatelessWidget {
                   children: [
                     AppText(
                       S().update,
-                      textPadding: EdgeInsets.only(top: 4.h),
                       style: font12w500.copyWith(
                         color: const Color(0xff8A8A8A),
                       ),

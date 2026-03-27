@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 final font8w500 = TextStyle(fontWeight: FontWeight.w500, fontSize: 8.sp);
+final font9w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 9.sp);
+
 final font10w500 = TextStyle(fontWeight: FontWeight.w500, fontSize: 10.sp);
 final font10w400 = TextStyle(fontWeight: FontWeight.w400, fontSize: 10.sp);
 final font10w700 = TextStyle(fontWeight: FontWeight.w700, fontSize: 10.sp);

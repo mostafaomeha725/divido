@@ -65,12 +65,13 @@ class _BouncingSocialButtonState extends State<BouncingSocialButton>
                       ),
                     ),
                   ),
-                  SizedBox(width: 16.w),
-                  Flexible(
+                  SizedBox(width: 14.w),
+                  Expanded(
                     child: Text(
                       widget.text,
-                      style: font16w500.copyWith(
+                      style: font14w500.copyWith(
                         color: const Color(0xff8A8A8A),
+                        fontFamily: 'Poppins',
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

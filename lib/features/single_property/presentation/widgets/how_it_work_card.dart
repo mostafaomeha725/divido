@@ -147,15 +147,12 @@ class HowItWorkCard extends StatelessWidget {
                             ),
                             SizedBox(width: 8.w),
                             Expanded(
-                              child: Padding(
-                                padding: EdgeInsets.only(top: 4.h),
-                                child: AppText(
-                                  step['actionText'],
-                                  style: font12w700.copyWith(
-                                    color: const Color(0xFFFF7000),
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: const Color(0xFFFF7000),
-                                  ),
+                              child: AppText(
+                                step['actionText'],
+                                style: font12w700.copyWith(
+                                  color: const Color(0xFFFF7000),
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: const Color(0xFFFF7000),
                                 ),
                               ),
                             ),

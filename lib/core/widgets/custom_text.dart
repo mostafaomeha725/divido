@@ -56,11 +56,21 @@ class AppText extends StatelessWidget {
       child: Text(
         text,
         key: key,
-        maxLines: maxLines,
+        maxLines: maxLines ?? 2,
         overflow: overflow ?? TextOverflow.ellipsis,
         textAlign: textAlign,
         textDirection: textDirection,
-        style: style,
+        style: (style ?? const TextStyle()).copyWith(
+          fontFamily: 'Poppins',
+          fontSize: fontSize ?? style?.fontSize,
+          color: color ?? style?.color,
+          fontWeight: fontWeight ?? style?.fontWeight,
+          fontStyle: fontStyle ?? style?.fontStyle,
+          letterSpacing: letterSpacing ?? style?.letterSpacing,
+          wordSpacing: wordSpacing ?? style?.wordSpacing,
+          height: textHeight ?? style?.height,
+          decoration: decoration ?? style?.decoration,
+        ),
       ),
     );
   }

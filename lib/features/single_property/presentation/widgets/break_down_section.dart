@@ -51,15 +51,12 @@ class _BreakdownSectionState extends State<BreakdownSection> {
                 style: font14w400.copyWith(color: const Color(0xffFF7000)),
               ),
               SizedBox(width: 4.w),
-              Padding(
-                padding: EdgeInsets.only(bottom: 2.w),
-                child: Icon(
-                  isExpanded
-                      ? Icons.keyboard_arrow_up
-                      : Icons.keyboard_arrow_down,
-                  size: 18.sp,
-                  color: const Color(0xffFF7000),
-                ),
+              Icon(
+                isExpanded
+                    ? Icons.keyboard_arrow_up
+                    : Icons.keyboard_arrow_down,
+                size: 18.sp,
+                color: const Color(0xffFF7000),
               ),
             ],
           ),
@@ -105,13 +102,10 @@ class _BreakdownSectionState extends State<BreakdownSection> {
                           ),
                           if (!isNetIncome) ...[
                             SizedBox(width: 4.w),
-                            Padding(
-                              padding: EdgeInsets.only(bottom: 4.w),
-                              child: Icon(
-                                Icons.info_outline,
-                                size: 18.sp,
-                                color: Colors.black,
-                              ),
+                            Icon(
+                              Icons.info_outline,
+                              size: 18.sp,
+                              color: Colors.black,
                             ),
                           ],
                         ],

@@ -57,7 +57,11 @@ class _DividosVoicesCardState extends State<DividosVoicesCard> {
               ],
             ),
             SizedBox(height: 8.h),
-            AppText(S.of(context).seeOthersGoals, style: font16w400),
+            AppText(
+              S.of(context).seeOthersGoals,
+              style: font16w400,
+              maxLines: 2,
+            ),
           ],
         ),
       ),

@@ -70,9 +70,7 @@ class VideoGuideCard extends StatelessWidget {
                       color: Colors.white.withOpacity(.2),
                       borderRadius: BorderRadius.circular(30.r),
                       // ignore: deprecated_member_use
-                      border: Border.all(
-                        color: Colors.white.withOpacity(.3),
-                      ),
+                      border: Border.all(color: Colors.white.withOpacity(.3)),
                     ),
                     child: Row(
                       children: [
@@ -84,7 +82,6 @@ class VideoGuideCard extends StatelessWidget {
                         SizedBox(width: 6.w),
                         AppText(
                           S().videoGuide,
-                          textPadding: EdgeInsets.only(top: 4.h),
                           style: font12w700.copyWith(
                             color: Colors.white,
                             letterSpacing: 0.5,
@@ -131,9 +128,7 @@ class VideoGuideCard extends StatelessWidget {
                             duration,
                             textPadding: EdgeInsets.only(top: 6.h),
 
-                            style: font12w400.copyWith(
-                              color: Colors.white70,
-                            ),
+                            style: font12w400.copyWith(color: Colors.white70),
                           ),
                         ],
                       ),

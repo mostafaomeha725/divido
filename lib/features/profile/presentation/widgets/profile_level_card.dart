@@ -30,7 +30,6 @@ class _ProfileLevelCardState extends State<ProfileLevelCard> {
           AppText(
             S.of(context).bronze,
             style: font14w400.copyWith(color: const Color(0xffFF7000)),
-            textPadding: EdgeInsets.only(top: 2.h),
           ),
         ],
       ),

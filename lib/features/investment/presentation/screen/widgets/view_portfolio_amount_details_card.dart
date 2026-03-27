@@ -63,7 +63,6 @@ class ViewPortfolioAmountDetailsCard extends StatelessWidget {
                             SizedBox(width: 4.w),
                             AppText(
                               'Cairo,Egypt',
-                              textPadding: EdgeInsets.only(top: 2.h),
                               style: font12w400.copyWith(color: Colors.grey),
                             ),
                           ],
@@ -138,7 +137,6 @@ class ViewPortfolioAmountDetailsCard extends StatelessWidget {
                   SizedBox(width: 12.w),
                   AppText(
                     S().remove,
-                    textPadding: EdgeInsets.only(top: 4.h),
                     style: font12w400.copyWith(color: const Color(0xffFF6567)),
                   ),
                 ],

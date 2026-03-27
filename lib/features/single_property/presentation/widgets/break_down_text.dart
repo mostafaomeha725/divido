@@ -32,13 +32,10 @@ class BreakdownText extends StatelessWidget {
               style: font14w400.copyWith(color: const Color(0xffFF7000)),
             ),
             SizedBox(width: 4.w),
-            Padding(
-              padding: EdgeInsets.only(bottom: 4.h),
-              child: Icon(
-                Icons.keyboard_arrow_down_rounded,
-                size: 18.sp,
-                color: const Color(0xffFF7000),
-              ),
+            Icon(
+              Icons.keyboard_arrow_down_rounded,
+              size: 18.sp,
+              color: const Color(0xffFF7000),
             ),
           ],
         ),

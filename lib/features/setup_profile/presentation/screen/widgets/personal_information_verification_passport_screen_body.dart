@@ -124,14 +124,11 @@ class _PersonalInformationVerificationPassportScreenBodyState
                     width: double.infinity,
                     onPressed: _captureImage,
                     text: _hasCapturedImage ? 'Retake' : S().capture,
-                    textSize: 20.sp,
+
+                    textSize: 18.sp,
                     color: const Color(0xffFF7000),
                     height: 52.h,
-                    child: AppSVG(
-                      assetName: Assets.camera,
-                      width: 25.w,
-                      height: 25.h,
-                    ),
+                    child: AppSVG(assetName: Assets.camera),
                   ),
                 ),
                 SizedBox(height: 32.h),
