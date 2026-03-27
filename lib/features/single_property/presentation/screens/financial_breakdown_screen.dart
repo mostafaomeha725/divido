@@ -16,10 +16,7 @@ class FinancialBreakdownScreen extends StatelessWidget {
       appBar: AppBar(
         title: Row(
           children: [
-            Padding(
-              padding: EdgeInsets.only(bottom: 2.w),
-              child: AppSVG(assetName: Assets.coines, color: Colors.black),
-            ),
+            AppSVG(assetName: Assets.coines, color: Colors.black),
             SizedBox(width: 8.w),
             AppText(S().financialBreakdown, style: font18w700),
           ],

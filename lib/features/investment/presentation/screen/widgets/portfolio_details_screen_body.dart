@@ -121,10 +121,7 @@ class PortfolioDetailsScreenBody extends StatelessWidget {
                     color: const Color(0xfffff1e5),
                     textWeight: FontWeight.w700,
                     height: 48.h,
-                    child: Padding(
-                      padding: EdgeInsets.only(bottom: 4.h),
-                      child: const AppSVG(assetName: Assets.addtolist),
-                    ),
+                    child: const AppSVG(assetName: Assets.addtolist),
                   ),
                   SizedBox(height: 48.h),
                   AppText(

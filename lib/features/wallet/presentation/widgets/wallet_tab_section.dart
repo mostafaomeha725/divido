@@ -69,7 +69,7 @@ class WalletTabSection extends StatelessWidget {
                   )
                 else
                   Padding(
-                    padding: EdgeInsets.only(top: 16.h),
+                    padding: EdgeInsets.only(top: 16.h, bottom: 16.h),
                     child: Center(
                       child: Column(
                         children: [

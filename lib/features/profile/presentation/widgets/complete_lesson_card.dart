@@ -25,8 +25,7 @@ class CompleteLessonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasVideoUrl =
-        videoUrl != null && videoUrl!.trim().isNotEmpty;
+    final hasVideoUrl = videoUrl != null && videoUrl!.trim().isNotEmpty;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 12.h),
       child: ClipRRect(
@@ -42,9 +41,7 @@ class CompleteLessonCard extends StatelessWidget {
                 } catch (_) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Could not open video'),
-                      ),
+                      const SnackBar(content: Text('Could not open video')),
                     );
                   }
                 }
@@ -86,7 +83,6 @@ class CompleteLessonCard extends StatelessWidget {
                           style: font14w700.copyWith(
                             color: const Color(0xffFF7000),
                           ),
-                          textPadding: EdgeInsets.only(top: 2.h),
                         ),
                       ],
                     ),
@@ -100,16 +96,12 @@ class CompleteLessonCard extends StatelessWidget {
                     children: [
                       AppText(
                         title ?? S().introToDivido,
-                        style: font14w700.copyWith(
-                          color: Colors.white,
-                        ),
+                        style: font14w700.copyWith(color: Colors.white),
                       ),
                       SizedBox(height: 4.h),
                       AppText(
                         description ?? S().meetTheFounders,
-                        style: font12w400.copyWith(
-                          color: Colors.white,
-                        ),
+                        style: font12w400.copyWith(color: Colors.white),
                       ),
                     ],
                   ),

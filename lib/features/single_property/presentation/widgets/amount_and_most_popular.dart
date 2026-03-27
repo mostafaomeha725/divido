@@ -71,21 +71,13 @@ class _AmountAndMostPopularState extends State<AmountAndMostPopular> {
                     child: _buildCounterButton(Icons.remove),
                   ),
                   SizedBox(width: 22.w),
-                  Padding(
-                    padding: EdgeInsets.only(top: 6.h),
-                    child: AppText(
-                      "EGP",
-                      style: font18w500.copyWith(
-                        color: const Color(0xff8A8A8A),
-                      ),
-                    ),
+                  AppText(
+                    "EGP",
+                    style: font18w500.copyWith(color: const Color(0xff8A8A8A)),
                   ),
                 ],
               ),
-              Padding(
-                padding: EdgeInsets.only(top: 8.h),
-                child: AppText(selectedAmount.toString(), style: font26w700),
-              ),
+              AppText(selectedAmount.toString(), style: font26w700),
               GestureDetector(
                 onTap: increaseAmount,
                 child: _buildCounterButton(Icons.add),

@@ -47,12 +47,20 @@ class MiniCardWithGraph extends StatelessWidget {
               SizedBox(height: 8.h),
               Text(
                 title,
-                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: 'Poppins',
+                ),
               ),
               SizedBox(height: 4.h),
               Text(
                 subtitle,
-                style: TextStyle(fontSize: 11.sp, color: Colors.grey),
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  color: Colors.grey,
+                  fontFamily: 'Poppins',
+                ),
               ),
               SizedBox(height: 12.h),
             ],

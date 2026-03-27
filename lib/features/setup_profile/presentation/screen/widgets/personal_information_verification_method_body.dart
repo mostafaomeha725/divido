@@ -22,7 +22,7 @@ class PersonalInformationVerificationMethodBody extends StatelessWidget {
             children: [
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
-                child: AppText(S().regulationMessage),
+                child: AppText(S().regulationMessage, maxLines: 2),
               ),
               SizedBox(height: 24.h),
               MainStepsWidget(progressone: 1),
@@ -37,6 +37,7 @@ class PersonalInformationVerificationMethodBody extends StatelessWidget {
                 child: AppText(
                   S().chooseVerificationDescription,
                   style: font14w400.copyWith(color: Color(0xff8A8A8A)),
+                  maxLines: 2,
                 ),
               ),
               VerificationBox(

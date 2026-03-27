@@ -28,7 +28,7 @@ class CustomHomeIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 24,
+      height: 28.h,
       child: TextButton.icon(
         onPressed: () {},
         icon: isIcon
@@ -41,16 +41,14 @@ class CustomHomeIcon extends StatelessWidget {
             AppText(
               alignment: AlignmentDirectional.center,
               text,
-              style:
-                  style ??
-                  font14w700.copyWith(color: Colors.black, fontSize: 14.sp),
+              style: style ?? font12w700.copyWith(color: Colors.black),
             ),
             AppText(
               alignment: AlignmentDirectional.center,
               text2,
               style:
                   style ??
-                  font14w400.copyWith(color: Colors.black, fontSize: 14.sp),
+                  font10w400.copyWith(color: Colors.black, fontSize: 12.sp),
             ),
           ],
         ),

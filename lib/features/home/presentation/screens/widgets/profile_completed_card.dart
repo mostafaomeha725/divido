@@ -15,12 +15,10 @@ class ProfileCompletionCard extends StatefulWidget {
   const ProfileCompletionCard({super.key});
 
   @override
-  State<ProfileCompletionCard> createState() =>
-      _ProfileCompletionCardState();
+  State<ProfileCompletionCard> createState() => _ProfileCompletionCardState();
 }
 
-class _ProfileCompletionCardState
-    extends State<ProfileCompletionCard> {
+class _ProfileCompletionCardState extends State<ProfileCompletionCard> {
   final int totalSteps = 4;
 
   @override
@@ -51,9 +49,7 @@ class _ProfileCompletionCardState
                       CustomPaint(
                         size: Size(75.w, 75.w),
                         painter: HomeProgressPainter(
-                          getCompletedProfileCurrentStep(
-                                state.accountInfo,
-                              ) /
+                          getCompletedProfileCurrentStep(state.accountInfo) /
                               totalSteps,
                         ),
                       ),
@@ -65,7 +61,7 @@ class _ProfileCompletionCardState
                             child: AppText(
                               "${getCompletedProfileCurrentStep(state.accountInfo)}/$totalSteps",
                               alignment: AlignmentDirectional.center,
-                              style: font22w700.copyWith(
+                              style: font18w700.copyWith(
                                 color: const Color(0xffFF7000),
                               ),
                             ),
@@ -75,7 +71,7 @@ class _ProfileCompletionCardState
                             child: AppText(
                               S.of(context).complete,
                               alignment: AlignmentDirectional.center,
-                              style: font10w400.copyWith(
+                              style: font8w500.copyWith(
                                 color: const Color(0xffFF7000),
                               ),
                             ),

@@ -22,7 +22,7 @@ class TagIconPropertyCard extends StatelessWidget {
     return CustomHomeIcon(
       assetName: assetName,
       text: text,
-      style: font10w700.copyWith(color: Colors.black),
+      style: font9w700.copyWith(color: Colors.black),
       backgroundColor: Color(0xffF0F0F0),
       borderColor: Colors.black,
       isIcon: isIcon,

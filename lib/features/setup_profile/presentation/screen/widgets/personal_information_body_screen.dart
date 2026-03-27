@@ -49,7 +49,7 @@ class _PersonalInformationBodyScreenState
             children: [
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 22.w),
-                child: AppText(S().regulationMessage),
+                child: AppText(S().regulationMessage, maxLines: 2),
               ),
               SizedBox(height: 24.h),
 
@@ -86,6 +86,7 @@ class _PersonalInformationBodyScreenState
                               ? _dateFormat.format(_selectedDate!)
                               : 'YYYY-MM-DD',
                           style: TextStyle(
+                            fontFamily: 'Poppins',
                             fontSize: 16.sp,
                             color: Colors.black87,
                           ),

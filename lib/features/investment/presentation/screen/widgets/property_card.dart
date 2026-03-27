@@ -67,21 +67,17 @@ class PropertyCardWidget extends StatelessWidget {
                 children: [
                   AppText(
                     title,
-                    style: font14w700.copyWith(fontSize: 14.sp),
+                    style: font12w700.copyWith(fontSize: 14.sp),
                     overflow: TextOverflow.visible,
                   ),
                   SizedBox(height: 6.h),
                   Row(
                     children: [
-                      Icon(
-                        Icons.location_on,
-                        size: 14.sp,
-                        color: Colors.grey,
-                      ),
+                      Icon(Icons.location_on, size: 14.sp, color: Colors.grey),
                       SizedBox(width: 4.w),
                       AppText(
                         location,
-                        style: font12w400.copyWith(
+                        style: font10w400.copyWith(
                           color: Colors.grey,
                           fontSize: 12.sp,
                         ),
@@ -103,9 +99,7 @@ class PropertyCardWidget extends StatelessWidget {
                     ),
                     SizedBox(width: 4.w),
                     Icon(
-                      isUp
-                          ? Icons.arrow_upward
-                          : Icons.arrow_downward,
+                      isUp ? Icons.arrow_upward : Icons.arrow_downward,
                       size: 14.sp,
                       color: isUp ? Colors.green : Colors.red,
                     ),
@@ -129,11 +123,7 @@ class PropertyCardWidget extends StatelessWidget {
                 color: const Color(0xffF8F8F8),
                 borderRadius: BorderRadius.circular(16.r),
               ),
-              child: Icon(
-                Icons.chevron_right,
-                color: Colors.grey,
-                size: 16.sp,
-              ),
+              child: Icon(Icons.chevron_right, color: Colors.grey, size: 16.sp),
             ),
           ],
         ),

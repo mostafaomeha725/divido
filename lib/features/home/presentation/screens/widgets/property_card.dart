@@ -23,11 +23,7 @@ import 'package:go_router/go_router.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PropertyCard extends StatefulWidget {
-  const PropertyCard({
-    super.key,
-    this.issaved = false,
-    this.property,
-  });
+  const PropertyCard({super.key, this.issaved = false, this.property});
   final bool issaved;
   final Property? property;
 
@@ -82,10 +78,7 @@ class _PropertyCardState extends State<PropertyCard> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(20.r),
-              border: Border.all(
-                color: const Color(0xFFE6E6E6),
-                width: 1,
-              ),
+              border: Border.all(color: const Color(0xFFE6E6E6), width: 1),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,10 +95,7 @@ class _PropertyCardState extends State<PropertyCard> {
                           controller: _pageController,
                           children:
                               widget.property?.images
-                                  .map(
-                                    (e) =>
-                                        AppImage(imageUrl: e.image),
-                                  )
+                                  .map((e) => AppImage(imageUrl: e.image))
                                   .toList() ??
                               [],
                         ),
@@ -115,15 +105,10 @@ class _PropertyCardState extends State<PropertyCard> {
                       top: 16.h,
                       left: 18.w,
                       child: CustomHomeIcon(
-                        assetName:
-                            widget.property?.strategy.icon ?? '',
-                        backgroundColor: widget
-                            .property
-                            ?.strategy
-                            .color
+                        assetName: widget.property?.strategy.icon ?? '',
+                        backgroundColor: widget.property?.strategy.color
                             .toColor(),
-                        borderColor: widget.property?.strategy.color
-                            .toColor(),
+                        borderColor: widget.property?.strategy.color.toColor(),
                         text: widget.property?.strategy.title ?? '',
                         text2: '',
                       ),
@@ -138,13 +123,9 @@ class _PropertyCardState extends State<PropertyCard> {
                                 !widget.property!.isSaved;
                           });
 
-                          context
-                              .read<FavoritesCubit>()
-                              .updateSavedProperty(
-                                propertyId: int.parse(
-                                  widget.property!.id,
-                                ),
-                              );
+                          context.read<FavoritesCubit>().updateSavedProperty(
+                            propertyId: int.parse(widget.property!.id),
+                          );
                         },
                         child: CircleAvatar(
                           backgroundColor: Colors.white,
@@ -174,9 +155,7 @@ class _PropertyCardState extends State<PropertyCard> {
                             dotWidth: 8.r,
                             spacing: 6.w,
                             activeDotColor: Colors.white,
-                            dotColor: Colors.white.withValues(
-                              alpha: 0.5,
-                            ),
+                            dotColor: Colors.white.withValues(alpha: 0.5),
                           ),
                         ),
                       ),
@@ -206,17 +185,13 @@ class _PropertyCardState extends State<PropertyCard> {
                       bedrooms: 0,
                       location: '',
                       price: '',
-                      investmentTerm:
-                          widget.property?.investmentTerm ?? '',
+                      investmentTerm: widget.property?.investmentTerm ?? '',
                       totalReturn:
-                          widget.property?.yearlyInvestmentReturn
-                              .toString() ??
+                          widget.property?.yearlyInvestmentReturn.toString() ??
                           '0',
-                      netYield:
-                          widget.property?.netYield.toString() ?? '0',
+                      netYield: widget.property?.netYield.toString() ?? '0',
                       annualizedReturn:
-                          widget.property?.annualCapitalGrowth
-                              .toString() ??
+                          widget.property?.annualCapitalGrowth.toString() ??
                           '0',
                       investors: '',
                       daysLeft: '',
@@ -238,8 +213,7 @@ class _PropertyCardState extends State<PropertyCard> {
                         ),
                         TextSpan(
                           text:
-                              widget.property?.totalPrice
-                                  .toStringAsFixed(2) ??
+                              widget.property?.totalPrice.toStringAsFixed(2) ??
                               '0',
                           style: font18w700.copyWith(
                             color: const Color(0xffFF7000),
@@ -268,16 +242,12 @@ class _PropertyCardState extends State<PropertyCard> {
                       TagIconPropertyCard(
                         text2: ' ${S().investor}',
                         assetName: Assets.investors,
-                        text:
-                            widget.property?.investorCount
-                                .toString() ??
-                            '0',
+                        text: widget.property?.investorCount.toString() ?? '0',
                       ),
                       TagIconPropertyCard(
                         text2: ' ${S().daysLeft}',
                         text:
-                            widget.property?.daysLeft
-                                ?.toStringAsFixed(0) ??
+                            widget.property?.daysLeft?.toStringAsFixed(0) ??
                             '0',
                         assetName: Assets.clock,
                       ),
@@ -286,7 +256,7 @@ class _PropertyCardState extends State<PropertyCard> {
                           AppSVG(assetName: Assets.electric),
                           AppText(
                             '${widget.property?.yearlyInvestmentReturn}% ${S().funded}',
-                            style: font14w400.copyWith(
+                            style: font12w400.copyWith(
                               color: const Color(0xffFF7000),
                             ),
                           ),
@@ -302,7 +272,7 @@ class _PropertyCardState extends State<PropertyCard> {
                     text: S().investNow,
                     onPressed: _openDetails,
                     height: 36.h,
-                    textSize: 14.sp,
+                    textSize: 12.sp,
                     textWeight: FontWeight.w500,
                     color: const Color(0xffFF7000),
                   ),

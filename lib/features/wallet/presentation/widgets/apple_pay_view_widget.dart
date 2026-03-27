@@ -22,10 +22,7 @@ class ApplePayView extends StatelessWidget {
           textWeight: FontWeight.w400,
           color: Colors.white,
           height: 48.h,
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 4),
-            child: Icon(Icons.add, color: Color(0XFF8A8A8A), size: 16),
-          ),
+          child: Icon(Icons.add, color: Color(0XFF8A8A8A), size: 16.sp),
         ),
         SizedBox(height: 32.h),
       ],

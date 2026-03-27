@@ -54,14 +54,7 @@ class WithdrawScreenBody extends StatelessWidget {
               textWeight: FontWeight.w400,
               color: Colors.white,
               height: 48.h,
-              child: Padding(
-                padding: EdgeInsets.only(bottom: 4.h),
-                child: const Icon(
-                  Icons.add,
-                  color: Color(0XFF8A8A8A),
-                  size: 16,
-                ),
-              ),
+              child: const Icon(Icons.add, color: Color(0XFF8A8A8A), size: 16),
             ),
             SizedBox(height: 84.h),
             AppButton(

@@ -45,14 +45,11 @@ class PriceCardMostPopular extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 alignment: Alignment.center,
-                child: Padding(
-                  padding: EdgeInsets.only(top: 2.h),
-                  child: AppText(
-                    '${formatCurrency(amount)} EGP',
-                    alignment: AlignmentDirectional.center,
-                    style: font14w400.copyWith(
-                      color: isSelected ? Colors.white : Colors.black54,
-                    ),
+                child: AppText(
+                  '${formatCurrency(amount)} EGP',
+                  alignment: AlignmentDirectional.center,
+                  style: font14w400.copyWith(
+                    color: isSelected ? Colors.white : Colors.black54,
                   ),
                 ),
               ),

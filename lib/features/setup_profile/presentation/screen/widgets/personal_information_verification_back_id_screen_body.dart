@@ -134,7 +134,7 @@ class _PersonalInformationVerificationBackIdScreenBodyState
                     width: double.infinity,
                     onPressed: _captureImage,
                     text: _hasCapturedImage ? 'Retake' : S().capture,
-                    textSize: 20.sp,
+                    textSize: 18.sp,
                     color: const Color(0xffFF7000),
                     height: 52.h,
                     child: AppSVG(

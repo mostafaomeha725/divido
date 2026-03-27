@@ -32,15 +32,12 @@ class AppbarProfile extends StatelessWidget {
                 onTap: () {
                   GoRouter.of(context).pop();
                 },
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: 4.w),
-                  child: AppSVG(
-                    assetName: Directionality.of(context) == TextDirection.rtl
-                        ? Assets.arrowRight
-                        : Assets.chevronLeft,
-                    width: 24.w,
-                    height: 24.h,
-                  ),
+                child: AppSVG(
+                  assetName: Directionality.of(context) == TextDirection.rtl
+                      ? Assets.arrowRight
+                      : Assets.chevronLeft,
+                  width: 24.w,
+                  height: 24.h,
                 ),
               ),
               SizedBox(width: 22.w),

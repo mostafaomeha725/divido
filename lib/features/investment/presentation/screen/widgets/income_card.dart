@@ -62,9 +62,11 @@ class _IncomeCardState extends State<IncomeCard> {
               style: font14w700.copyWith(color: const Color(0xff503E2B)),
             ),
             SizedBox(height: 4.h),
-            AppText(
-              widget.subtitle,
-              style: font10w400.copyWith(color: const Color(0xff8A8A8A)),
+            FittedBox(
+              child: AppText(
+                widget.subtitle,
+                style: font10w400.copyWith(color: const Color(0xff8A8A8A)),
+              ),
             ),
           ],
         ),
