@@ -1,4 +1,3 @@
-import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/utils/easy_loading.dart';
@@ -7,8 +6,6 @@ import 'package:divido/core/widgets/app_form_field.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/auth/register/cubit/register_cubit.dart';
-import 'package:divido/features/auth/widgets/Bouncing_Social_Button.dart';
-import 'package:divido/features/auth/widgets/divider_widget.dart';
 import 'package:divido/features/auth/widgets/phone_number_text_field.dart';
 import 'package:divido/features/auth/widgets/title_textfield.dart';
 import 'package:divido/generated/l10n.dart';
@@ -21,14 +18,19 @@ class RegisterScreenBody extends StatefulWidget {
   const RegisterScreenBody({super.key});
 
   @override
-  State<RegisterScreenBody> createState() => _RegisterScreenBodyState();
+  State<RegisterScreenBody> createState() =>
+      _RegisterScreenBodyState();
 }
 
 class _RegisterScreenBodyState extends State<RegisterScreenBody> {
-  final TextEditingController phoneController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  final TextEditingController fullnameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
+  final TextEditingController phoneController =
+      TextEditingController();
+  final TextEditingController passwordController =
+      TextEditingController();
+  final TextEditingController fullnameController =
+      TextEditingController();
+  final TextEditingController emailController =
+      TextEditingController();
 
   bool obscurePassword = true;
   String countryCode = '20'; // Default to Egypt
@@ -53,7 +55,9 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
   @override
   Widget build(BuildContext context) {
     final password = passwordController.text;
-    final passwordErrors = Validators.getPasswordValidationErrors(password);
+    final passwordErrors = Validators.getPasswordValidationErrors(
+      password,
+    );
     final allConditions = PasswordConditions.getAllConditions();
 
     return Padding(
@@ -65,7 +69,10 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
             SizedBox(height: 22.h),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w),
-              child: AppText(S.of(context).createAccount, style: font24w700),
+              child: AppText(
+                S.of(context).createAccount,
+                style: font24w700,
+              ),
             ),
             SizedBox(height: 8.h),
             AppText(S().startOwningRealEstate, style: font18w500),
@@ -125,7 +132,9 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
               keyboardType: TextInputType.visiblePassword,
               suffixIcon: IconButton(
                 icon: Icon(
-                  obscurePassword ? Icons.visibility_off : Icons.visibility,
+                  obscurePassword
+                      ? Icons.visibility_off
+                      : Icons.visibility,
                   color: Colors.grey,
                 ),
                 onPressed: () {
@@ -151,7 +160,9 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
                 child: Row(
                   children: [
                     Icon(
-                      isMet ? Icons.check_circle : Icons.radio_button_unchecked,
+                      isMet
+                          ? Icons.check_circle
+                          : Icons.radio_button_unchecked,
                       color: isMet ? Colors.green : Colors.grey,
                       size: 18,
                     ),
@@ -162,7 +173,9 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
                         color: isMet ? Colors.green : Colors.grey,
                         fontFamily: 'Poppins',
 
-                        fontWeight: isMet ? FontWeight.w600 : FontWeight.normal,
+                        fontWeight: isMet
+                            ? FontWeight.w600
+                            : FontWeight.normal,
                       ),
                     ),
                   ],
@@ -189,7 +202,9 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
               children: [
                 AppText(
                   "${S().alreadyhaveaccount} ",
-                  style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
+                  style: font18w400.copyWith(
+                    color: const Color(0xff8a8a8a),
+                  ),
                 ),
                 GestureDetector(
                   onTap: () {
@@ -208,25 +223,26 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
               ],
             ),
 
-            SizedBox(height: 16.h),
-            DividerWidget(),
-            SizedBox(height: 16.h),
-            Column(
-              children: [
-                BouncingSocialButton(
-                  text: S().continueWithGoogle,
-                  assetName: Assets.google,
-                  onTap: () {},
-                ),
-                SizedBox(height: 16.h),
-                BouncingSocialButton(
-                  text: S().continueWithFacebook,
-                  assetName: Assets.facebook,
-                  onTap: () {},
-                ),
-              ],
-            ),
-            SizedBox(height: 32.h),
+            SizedBox(height: 25.h),
+
+            // DividerWidget(),
+            // SizedBox(height: 16.h),
+            // Column(
+            //   children: [
+            //     BouncingSocialButton(
+            //       text: S().continueWithGoogle,
+            //       assetName: Assets.google,
+            //       onTap: () {},
+            //     ),
+            //     SizedBox(height: 16.h),
+            //     BouncingSocialButton(
+            //       text: S().continueWithFacebook,
+            //       assetName: Assets.facebook,
+            //       onTap: () {},
+            //     ),
+            //   ],
+            // ),
+            // SizedBox(height: 32.h),
           ],
         ),
       ),
@@ -251,7 +267,10 @@ class _RegisterScreenBodyState extends State<RegisterScreenBody> {
       showError(S.of(context).phoneNumberRequired);
       return false;
     }
-    if (!Validators.isPhoneNumberValid(phoneController.text, countryCode)) {
+    if (!Validators.isPhoneNumberValid(
+      phoneController.text,
+      countryCode,
+    )) {
       showError(S.of(context).invalidPhoneNumber);
       return false;
     }

@@ -1,12 +1,9 @@
-import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/app_form_field.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/auth/login/cubit/login_cubit.dart';
-import 'package:divido/features/auth/widgets/Bouncing_Social_Button.dart';
-import 'package:divido/features/auth/widgets/divider_widget.dart';
 import 'package:divido/features/auth/widgets/phone_number_text_field.dart';
 import 'package:divido/features/auth/widgets/title_textfield.dart';
 import 'package:divido/generated/l10n.dart';
@@ -24,8 +21,10 @@ class LoginScreenBody extends StatefulWidget {
 
 class _LoginScreenBodyState extends State<LoginScreenBody> {
   String countryCode = '20';
-  final TextEditingController phoneController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController phoneController =
+      TextEditingController();
+  final TextEditingController passwordController =
+      TextEditingController();
 
   late LoginCubit loginCubit;
 
@@ -52,7 +51,10 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
             SizedBox(height: 22.h),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w),
-              child: AppText(S.of(context).welcomeBack, style: font24w700),
+              child: AppText(
+                S.of(context).welcomeBack,
+                style: font24w700,
+              ),
             ),
             SizedBox(height: 26.h),
 
@@ -86,12 +88,16 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
             SizedBox(height: 16.h),
             GestureDetector(
               onTap: () {
-                GoRouter.of(context).push(Routes.forgetPassowrdScreen);
+                GoRouter.of(
+                  context,
+                ).push(Routes.forgetPassowrdScreen);
               },
               child: AppText(
                 alignment: AlignmentDirectional.center,
                 S().forgotPassword,
-                style: font16w400.copyWith(color: const Color(0xffFF7000)),
+                style: font16w400.copyWith(
+                  color: const Color(0xffFF7000),
+                ),
               ),
             ),
 
@@ -115,7 +121,9 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
               children: [
                 AppText(
                   "${S().dontHaveAccount} ",
-                  style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
+                  style: font18w400.copyWith(
+                    color: const Color(0xff8a8a8a),
+                  ),
                 ),
                 GestureDetector(
                   onTap: () {
@@ -135,24 +143,25 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
             ),
 
             SizedBox(height: 16.h),
-            DividerWidget(),
-            SizedBox(height: 16.h),
 
-            Column(
-              children: [
-                BouncingSocialButton(
-                  text: S().continueWithGoogle,
-                  assetName: Assets.google,
-                  onTap: () {},
-                ),
-                SizedBox(height: 16.h),
-                BouncingSocialButton(
-                  text: S().continueWithFacebook,
-                  assetName: Assets.facebook,
-                  onTap: () {},
-                ),
-              ],
-            ),
+            // DividerWidget(),
+            // SizedBox(height: 16.h),
+
+            // Column(
+            //   children: [
+            //     BouncingSocialButton(
+            //       text: S().continueWithGoogle,
+            //       assetName: Assets.google,
+            //       onTap: () {},
+            //     ),
+            //     SizedBox(height: 16.h),
+            //     BouncingSocialButton(
+            //       text: S().continueWithFacebook,
+            //       assetName: Assets.facebook,
+            //       onTap: () {},
+            //     ),
+            //   ],
+            // ),
           ],
         ),
       ),
