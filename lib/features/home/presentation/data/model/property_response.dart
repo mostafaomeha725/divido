@@ -59,6 +59,7 @@ class Property {
   final double? yearlyInvestmentReturn;
   final String? deadline;
   final double? daysLeft;
+  final double? percentageFunded;
   final bool isFunded;
   final bool isActive;
   bool isSaved;
@@ -83,6 +84,7 @@ class Property {
     this.yearlyInvestmentReturn,
     this.deadline,
     this.daysLeft,
+    this.percentageFunded,
     required this.isFunded,
     required this.isActive,
     this.isSaved = false,
@@ -109,6 +111,7 @@ class Property {
       yearlyInvestmentReturn: json['yearly_investment_return']?.toDouble(),
       deadline: json['deadline'],
       daysLeft: json['days_left']?.toDouble(),
+      percentageFunded: json['percentage_funded']?.toDouble(),
       isFunded: json['is_funded'] ?? false,
       isActive: json['is_active'] ?? false,
       isSaved: json['is_saved'] ?? false,
