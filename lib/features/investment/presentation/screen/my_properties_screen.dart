@@ -1,3 +1,4 @@
+import 'package:divido/core/cache/preferences_storage.dart';
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/di/services_locator.dart';
 import 'package:divido/core/widgets/default_app_bar.dart';
@@ -68,7 +69,9 @@ class MyPropertiesScreen extends StatelessWidget {
                         id: p.id,
                         image: Assets.propertyimage,
                         title: p.title,
-                        location: p.status.title,
+                        location: sl<PreferencesStorage>().isEnglish()
+                            ? p.region?.titleEn ?? ''
+                            : p.region?.titleAr ?? '',
                         amount: _formatAmount(p.investedAmount),
                         percentage:
                             '${(p.netYield * 100).toStringAsFixed(1)}%',
