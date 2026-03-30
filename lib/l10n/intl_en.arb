@@ -502,7 +502,14 @@
   "subscribe": "SUBSCRIBE",
   "investmentTips": "Investment Tips",
   "comingSoon": "Coming Soon",
-  "thisFeatureIsComingSoon": "This feature is coming soon"
+  "thisFeatureIsComingSoon": "This feature is coming soon",
+  "feedbackYourName": "Your Name",
+  "feedbackUploadImage": "Upload Image",
+  "feedbackOptional": "(Optional)",
+  "feedbackYourFeedback": "Your Feedback",
+  "writeYourFeedbackHint": "Write your feedback...",
+  "feedbackSubmit": "Submit",
+  "tapToUploadImage": "Tap to upload image"
 
 
 }

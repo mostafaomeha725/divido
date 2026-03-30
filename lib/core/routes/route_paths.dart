@@ -15,8 +15,7 @@ class Routes {
   static const forgetPassowrdScreen = '/forget_password';
   static const resetPasswordScreen = '/reset-password';
   static const personalInformationScreen = '/personal-information';
-  static const personalInformationInfoScreen =
-      '/personal-information-info';
+  static const personalInformationInfoScreen = '/personal-information-info';
   static const personalInformationVerificationMethod =
       '/personal-information-verification-method';
   static const personalInformationVerificationFace =
@@ -44,17 +43,13 @@ class Routes {
   static const currencyScreen = '/Currency-screen';
   static const propertyScreen = '/Property-screen';
   static const fullImageViewerScreen = '/full-image-viewer-screen';
-  static const financialBreakdownScreen =
-      '/financial-Breakdown-screen';
+  static const financialBreakdownScreen = '/financial-Breakdown-screen';
   static const virtualTourScreen = '/virtual-tour-screen';
   static const investmentScreen = '/investment-screen';
-  static const viewInvestmentAmountScreen =
-      '/view-investment-Amount-screen';
+  static const viewInvestmentAmountScreen = '/view-investment-Amount-screen';
   static const portofolioDetailsScreen = '/portofolio-Details-screen';
-  static const getStartedPortofolioScreen =
-      '/Getstarted-portofolio-screen';
-  static const checkoutPortofolioScreen =
-      '/Checkout-portofolio-screen';
+  static const getStartedPortofolioScreen = '/Getstarted-portofolio-screen';
+  static const checkoutPortofolioScreen = '/Checkout-portofolio-screen';
   static const viewPortfolioAmountDetailsScreen =
       '/view-portofolio-amount-details-screen';
   static const myPropertiesScreen = '/my-properties-screen';
@@ -62,8 +57,7 @@ class Routes {
   static const accountInfoScreen = '/account-info-screen';
   static const bookMarksScreen = '/bookmark-screen';
   static const preferencesScreen = '/Preferences-screen';
-  static const securityAndPrivacyScreen =
-      '/Security-And-Privacy-screen';
+  static const securityAndPrivacyScreen = '/Security-And-Privacy-screen';
   static const learnWithDividoScreen = '/learn-With-Divido-screen';
   static const dividoVoiceScreen = '/Divido-Voice-screen';
 
@@ -75,25 +69,21 @@ class Routes {
   static const categoriesScreen = '/categories_screen';
   static const subCategoriesScreen = '/sub_categories_screen';
 
-  static const String securityViolationScreen =
-      '/security_vailoation';
+  static const String securityViolationScreen = '/security_vailoation';
   static const String fullPost = '/fullPost';
 
   static const String addStoryScreen = '/add_story';
   static const String myAdsScreen = '/my_ads';
-  static const String addStoryPreviewAdScreen =
-      '/add_story_preview_ad';
+  static const String addStoryPreviewAdScreen = '/add_story_preview_ad';
 
   static const String chatDetails = '/chatDetails';
 
   static const String searchScreen = '/searchScreen';
   static const String searchResultsScreen = '/searchResultsScreen';
 
-  static const String addAdSelectDepartment =
-      '/addAdSelectDepartment';
-  static const String addAdSelectSubDepartments =
-      '/addAdSelectSubDepartments';
+  static const String addAdSelectDepartment = '/addAdSelectDepartment';
+  static const String addAdSelectSubDepartments = '/addAdSelectSubDepartments';
   static const String addAdDetails = '/addAdDetails';
-  static const String allTransactionsScreen =
-      '/all-transactions-screen';
+  static const String allTransactionsScreen = '/all-transactions-screen';
+  static const String feedbackAndSurveyScreen = '/feedback-and-survey-screen';
 }

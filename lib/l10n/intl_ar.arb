@@ -506,7 +506,14 @@
   "subscribe": "اشترك",
   "investmentTips": "نصائح استثمارية",
   "comingSoon": "قريبا",
-  "thisFeatureIsComingSoon": "هذه الميزة قريبا"
+  "thisFeatureIsComingSoon": "هذه الميزة قريبا",
+  "feedbackYourName": "اسمك",
+  "feedbackUploadImage": "رفع صورة",
+  "feedbackOptional": "(اختياري)",
+  "feedbackYourFeedback": "ملاحظاتك",
+  "writeYourFeedbackHint": "اكتب ملاحظاتك...",
+  "feedbackSubmit": "إرسال",
+  "tapToUploadImage": "اضغط لرفع الصورة"
 
 
 }

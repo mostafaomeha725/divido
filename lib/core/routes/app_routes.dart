@@ -33,6 +33,7 @@ import 'package:divido/features/profile/presentation/screen/preferences_screen.d
 import 'package:divido/features/profile/presentation/screen/account_info_screen.dart';
 import 'package:divido/features/profile/presentation/screen/book_marks_screen.dart';
 import 'package:divido/features/profile/presentation/screen/divido_voice_screen.dart';
+import 'package:divido/features/profile/presentation/screen/feedback_and_survey_screen.dart';
 import 'package:divido/features/profile/presentation/screen/learn_with_divido_screen.dart';
 import 'package:divido/features/profile/presentation/screen/security_and_privacy_screen.dart';
 import 'package:divido/features/referral/cubit/referral_stats_cubit.dart';
@@ -463,6 +464,12 @@ final routes = GoRouter(
       path: Routes.securityAndPrivacyScreen,
       builder: (context, state) {
         return SecurityAndPrivacyScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.feedbackAndSurveyScreen,
+      builder: (context, state) {
+        return const FeedbackAndSurveyScreen();
       },
     ),
     GoRoute(
