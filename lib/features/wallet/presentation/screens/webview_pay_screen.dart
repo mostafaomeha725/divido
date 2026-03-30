@@ -38,9 +38,13 @@ class _WebviewPayScreenState extends State<WebviewPayScreen> {
                   final html = value as String;
                   safePrint('=>=>=> ${html.contains("success")}');
 
-                  safePrint('=>=>=> ${html.contains("\"success\":true")}');
+                  safePrint(
+                    '=>=>=> ${html.contains("\"success\":true")}',
+                  );
                   if (html.contains("success")) {
-                    final success = html.contains("\"success\":true");
+                    final success =
+                        html.contains("success") ||
+                        html.contains("\"success\":true");
                     if (mounted) {
                       Navigator.pop(context, success);
                     }
