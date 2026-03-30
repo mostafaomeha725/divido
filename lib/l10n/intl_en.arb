@@ -398,6 +398,17 @@
     "securityPrivacy": "Security & Privacy",
   "settings": "Settings",
   "learnWithDivido": "Learn with Divido",
+  "lessonsCompletedProgress": "{completed} of {total} lessons completed",
+  "@lessonsCompletedProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "savedProperties": "Saved Properties",
   "myAccount": "My Account",
   "sendUsMessage": "Send us a message",

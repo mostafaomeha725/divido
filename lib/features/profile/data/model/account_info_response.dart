@@ -68,6 +68,24 @@ class SetupSteps {
   }
 }
 
+class AccountLessons {
+  final int completed;
+  final int total;
+
+  const AccountLessons({this.completed = 0, this.total = 0});
+
+  factory AccountLessons.fromJson(Map<String, dynamic> json) {
+    return AccountLessons(
+      completed: (json['completed'] as num?)?.toInt() ?? 0,
+      total: (json['total'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'completed': completed, 'total': total};
+  }
+}
+
 class AccountInfoData {
   final int id;
   final String fullName;
@@ -81,6 +99,7 @@ class AccountInfoData {
   final String? idBack;
   final String? passport;
   final SetupSteps setupSteps;
+  final AccountLessons lessons;
 
   AccountInfoData({
     required this.id,
@@ -95,6 +114,7 @@ class AccountInfoData {
     this.idBack,
     this.passport,
     this.setupSteps = const SetupSteps(),
+    this.lessons = const AccountLessons(),
   });
 
   factory AccountInfoData.fromJson(Map<String, dynamic> json) {
@@ -115,6 +135,11 @@ class AccountInfoData {
               Map<String, dynamic>.from(json['setup_steps'] as Map),
             )
           : const SetupSteps(),
+      lessons: json['lessons'] != null
+          ? AccountLessons.fromJson(
+              Map<String, dynamic>.from(json['lessons'] as Map),
+            )
+          : const AccountLessons(),
     );
   }
 
@@ -132,6 +157,7 @@ class AccountInfoData {
       'id_back': idBack,
       'passport': passport,
       'setup_steps': setupSteps.toJson(),
+      'lessons': lessons.toJson(),
     };
   }
 }

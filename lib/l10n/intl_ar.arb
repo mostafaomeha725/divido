@@ -369,6 +369,17 @@
    "securityPrivacy": "الأمان والخصوصية",
   "settings": "الإعدادات",
   "learnWithDivido": "تعلّم مع Divido",
+  "lessonsCompletedProgress": "اكتمل {completed} من {total} دروس",
+  "@lessonsCompletedProgress": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "savedProperties": "العقارات المحفوظة",
   "myAccount": "حسابي",
   "sendUsMessage": "راسلنا",
