@@ -10,7 +10,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AvailableSectionContent extends StatefulWidget {
-  const AvailableSectionContent({super.key, required this.selectedIndex});
+  const AvailableSectionContent({
+    super.key,
+    required this.selectedIndex,
+  });
   final int selectedIndex;
 
   @override
@@ -18,7 +21,8 @@ class AvailableSectionContent extends StatefulWidget {
       _AvailableSectionContentState();
 }
 
-class _AvailableSectionContentState extends State<AvailableSectionContent> {
+class _AvailableSectionContentState
+    extends State<AvailableSectionContent> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -62,7 +66,11 @@ class _AvailableSectionContentState extends State<AvailableSectionContent> {
           padding: const EdgeInsets.all(20.0),
           child: Column(
             children: [
-              Icon(Icons.error_outline, size: 48.sp, color: Colors.red),
+              Icon(
+                Icons.error_outline,
+                size: 48.sp,
+                color: Colors.red,
+              ),
               SizedBox(height: 16.h),
               AppText(
                 'Failed to load properties',
@@ -87,7 +95,11 @@ class _AvailableSectionContentState extends State<AvailableSectionContent> {
             padding: const EdgeInsets.all(20.0),
             child: Column(
               children: [
-                Icon(Icons.home_outlined, size: 48.sp, color: Colors.grey),
+                Icon(
+                  Icons.home_outlined,
+                  size: 48.sp,
+                  color: Colors.grey,
+                ),
                 SizedBox(height: 16.h),
                 AppText(
                   'No properties available',

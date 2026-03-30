@@ -1,9 +1,11 @@
+import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/core/theme/styles.dart';
 import 'package:divido/core/widgets/custom_button.dart';
 import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class TextHouseCard extends StatelessWidget {
   const TextHouseCard({super.key});
@@ -20,7 +22,9 @@ class TextHouseCard extends StatelessWidget {
           SizedBox(height: 8.h),
           AppText(
             S().realEstateJourney,
-            style: font10w400.copyWith(color: const Color(0XFF1E1710)),
+            style: font10w400.copyWith(
+              color: const Color(0XFF1E1710),
+            ),
             overflow: TextOverflow.visible,
           ),
           SizedBox(height: 12.h),
@@ -29,7 +33,9 @@ class TextHouseCard extends StatelessWidget {
             child: AppButton(
               contentPadding: EdgeInsets.zero,
               text: S().learnMore,
-              onPressed: () {},
+              onPressed: () {
+                context.push(Routes.learnWithDividoScreen);
+              },
               height: 36.h,
               textSize: 14.sp,
               textWeight: FontWeight.w400,
