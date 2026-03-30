@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:divido/core/constants/app_assets.dart';
 import 'package:divido/core/routes/route_paths.dart';
 import 'package:divido/features/home/presentation/screens/main_navigation_screen.dart';
@@ -156,11 +154,7 @@ class AllFeatureProfile extends StatelessWidget {
                 assetName: Assets.rateUs,
                 onTap: () async {
                   if (await inAppReview.isAvailable()) {
-                    if (Platform.isIOS) {
-                      inAppReview.requestReview();
-                    } else {
-                      inAppReview.openStoreListing();
-                    }
+                    inAppReview.requestReview();
                   }
                 },
               ),
