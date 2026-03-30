@@ -8,7 +8,6 @@ import 'package:divido/core/widgets/custom_text.dart';
 import 'package:divido/features/profile/presentation/cubits/currencies/currencies_cubit.dart';
 import 'package:divido/features/wallet/data/model/wallet_response.dart';
 import 'package:divido/features/wallet/presentation/cubit/wallet_cubit.dart';
-import 'package:divido/features/wallet/presentation/widgets/added_new_card.dart';
 import 'package:divido/features/wallet/presentation/widgets/deposit_withdrawl_card.dart';
 import 'package:divido/features/wallet/presentation/widgets/latest_activity_card.dart';
 import 'package:divido/features/wallet/presentation/widgets/protecting_financial_card.dart';
@@ -64,7 +63,9 @@ class WalletTabSection extends StatelessWidget {
                       amount: transaction.amount.toStringAsFixed(2),
                       date: transaction.transactionDate,
                       type: transaction.type,
-                      isDeposit: transaction.type.toLowerCase() != 'withdraw',
+                      isDeposit:
+                          transaction.type.toLowerCase() !=
+                          'withdraw',
                     ),
                   )
                 else
@@ -105,7 +106,9 @@ class WalletTabSection extends StatelessWidget {
                     child: AppButton(
                       text: S().viewAllTransactions,
                       onPressed: () {
-                        GoRouter.of(context).push(Routes.allTransactionsScreen);
+                        GoRouter.of(
+                          context,
+                        ).push(Routes.allTransactionsScreen);
                       },
                       color: const Color(0xfffff1e5),
                       borderColor: const Color(0xffFF7000),
@@ -115,40 +118,39 @@ class WalletTabSection extends StatelessWidget {
                     ),
                   ),
 
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 16.h,
-                  ),
-                  child: AppText(S().myCards, style: font18w700),
-                ),
+                // Padding(
+                //   padding: EdgeInsets.symmetric(
+                //     horizontal: 16.w,
+                //     vertical: 16.h,
+                //   ),
+                //   child: AppText(S().myCards, style: font18w700),
+                // ),
 
-                AddedNewCard(
-                  text: S().addCardInfo,
-                  onpressed: () {
-                    GoRouter.of(context).push(Routes.addNewCardScreen);
-                  },
-                  textbutton: S().addNewCard,
-                  assetName: Assets.creditcard,
-                ),
+                // AddedNewCard(
+                //   text: S().addCardInfo,
+                //   onpressed: () {
+                //     GoRouter.of(context).push(Routes.addNewCardScreen);
+                //   },
+                //   textbutton: S().addNewCard,
+                //   assetName: Assets.creditcard,
+                // ),
 
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 16.h,
-                  ),
-                  child: AppText(S().myBankAccounts, style: font18w700),
-                ),
+                // Padding(
+                //   padding: EdgeInsets.symmetric(
+                //     horizontal: 16.w,
+                //     vertical: 16.h,
+                //   ),
+                //   child: AppText(S().myBankAccounts, style: font18w700),
+                // ),
 
-                AddedNewCard(
-                  text: S().addBankInfo,
-                  textbutton: S().addNewBankAccount,
-                  assetName: Assets.bank,
-                  onpressed: () {
-                    GoRouter.of(context).push(Routes.addNewBankScreen);
-                  },
-                ),
-
+                // AddedNewCard(
+                //   text: S().addBankInfo,
+                //   textbutton: S().addNewBankAccount,
+                //   assetName: Assets.bank,
+                //   onpressed: () {
+                //     GoRouter.of(context).push(Routes.addNewBankScreen);
+                //   },
+                // ),
                 SizedBox(height: 22.h),
               ],
             ),
