@@ -21,10 +21,9 @@ class LoginScreenBody extends StatefulWidget {
 
 class _LoginScreenBodyState extends State<LoginScreenBody> {
   String countryCode = '20';
-  final TextEditingController phoneController =
-      TextEditingController();
-  final TextEditingController passwordController =
-      TextEditingController();
+  bool obscurePassword = true;
+  final TextEditingController phoneController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   late LoginCubit loginCubit;
 
@@ -51,10 +50,7 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
             SizedBox(height: 22.h),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w),
-              child: AppText(
-                S.of(context).welcomeBack,
-                style: font24w700,
-              ),
+              child: AppText(S.of(context).welcomeBack, style: font24w700),
             ),
             SizedBox(height: 26.h),
 
@@ -75,8 +71,19 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
               controller: passwordController,
 
               hintText: '••••••••',
-              obsecureText: true,
-              keyboardType: TextInputType.text,
+              obsecureText: obscurePassword,
+              keyboardType: TextInputType.visiblePassword,
+              suffixIcon: IconButton(
+                icon: Icon(
+                  obscurePassword ? Icons.visibility_off : Icons.visibility,
+                  color: Colors.grey,
+                ),
+                onPressed: () {
+                  setState(() {
+                    obscurePassword = !obscurePassword;
+                  });
+                },
+              ),
               fillColor: Colors.grey.shade200,
               borderColor: Colors.transparent,
               contentPadding: EdgeInsets.symmetric(
@@ -88,16 +95,12 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
             SizedBox(height: 16.h),
             GestureDetector(
               onTap: () {
-                GoRouter.of(
-                  context,
-                ).push(Routes.forgetPassowrdScreen);
+                GoRouter.of(context).push(Routes.forgetPassowrdScreen);
               },
               child: AppText(
                 alignment: AlignmentDirectional.center,
                 S().forgotPassword,
-                style: font16w400.copyWith(
-                  color: const Color(0xffFF7000),
-                ),
+                style: font16w400.copyWith(color: const Color(0xffFF7000)),
               ),
             ),
 
@@ -121,9 +124,7 @@ class _LoginScreenBodyState extends State<LoginScreenBody> {
               children: [
                 AppText(
                   "${S().dontHaveAccount} ",
-                  style: font18w400.copyWith(
-                    color: const Color(0xff8a8a8a),
-                  ),
+                  style: font18w400.copyWith(color: const Color(0xff8a8a8a)),
                 ),
                 GestureDetector(
                   onTap: () {
